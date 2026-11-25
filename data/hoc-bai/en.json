@@ -684,6 +684,291 @@
     "How does AI learn from data?",
     "What is training data?"
    ]
+  },
+  "25-ai-doc-tai-lieu": {
+   "doan": {
+    "cau": "Take a guess: when you ask AI about your own contract, how do you stop it guessing?",
+    "lua_chon": [
+     "Ask in a very serious tone",
+     "Give AI the document so it finds the right chunk and reads it before answering",
+     "Wait for AI to update itself"
+    ],
+    "dung": 1,
+    "lo_o": "muc-4"
+   },
+   "kiem": [
+    {
+     "cau": "What is RAG?",
+     "lua_chon": [
+      "AI finds the right chunk in a document and reads it before answering",
+      "AI retrains from scratch on your document",
+      "AI deletes the document after reading"
+     ],
+     "dung": 0,
+     "goi_y": "In \"Read first, then answer\": what does AI rely on instead of guessing?",
+     "giai": "The system picks the chunks closest to your question on the map of meaning, and AI reads them before answering, so it makes less up.",
+     "sai": {
+      "1": "AI doesn't retrain. It just finds and reads the right chunks when you ask.",
+      "2": "RAG is about finding and reading, not deleting."
+     }
+    },
+    {
+     "cau": "AI answers from a washing machine manual and says \"page 12\". What next?",
+     "lua_chon": [
+      "Trust it, there's a page number",
+      "Open page 12 and check yourself",
+      "Ask AI if it's sure"
+     ],
+     "dung": 1,
+     "goi_y": "What does the \"Try it\" box remind you after AI cites a page?",
+     "giai": "The page is there so you can check. Open it and see if it matches; AI can still misread.",
+     "sai": {
+      "0": "The page can be wrong or misread. Open it.",
+      "2": "AI will usually say it's sure. The original page is the real check."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Explain to a coworker in one sentence: how does AI read a long document?",
+    "mau": "The system cuts the document into chunks, finds the ones closest to your question and has AI read them first, so it answers from the real text instead of guessing."
+   },
+   "thu": [
+    "Did AI cite a page, and does that page say it?",
+    "Answering outside the document? Repeat: \"Only use this document; if it's not there, say so.\""
+   ],
+   "hoi_bit": [
+    "What is RAG?",
+    "What is an embedding?",
+    "How do Claude Projects use documents?"
+   ]
+  },
+  "23-con-vet-thanh-tro-ly": {
+   "doan": {
+    "cau": "Take a guess: once AI has read a whole library, can it answer questions?",
+    "lua_chon": [
+     "Yes, it answers well right away",
+     "Not yet, it just continues text like a parrot",
+     "Not yet, it can't read"
+    ],
+    "dung": 1,
+    "lo_o": "muc-2"
+   },
+   "kiem": [
+    {
+     "cau": "Which step turns the \"parrot\" into an assistant that answers the question asked?",
+     "lua_chon": [
+      "Reading more books",
+      "Learning from sample conversations written by people, then being scored by people",
+      "Running on a faster computer"
+     ],
+     "dung": 1,
+     "goi_y": "What do \"Learning from sample conversations\" and \"People give scores\" say?",
+     "giai": "AI copies sample conversations, then people score its answers: helpful and honest gets rewarded, made-up gets penalized.",
+     "sai": {
+      "0": "More reading only makes it better at continuing text, not at answering people.",
+      "2": "A faster computer doesn't teach manners. People have to show and score."
+     }
+    },
+    {
+     "cau": "AI refuses to help with something dangerous. Why?",
+     "lua_chon": [
+      "It's a bug",
+      "During scoring, dangerous answers were penalized",
+      "It didn't understand the question"
+     ],
+     "dung": 1,
+     "goi_y": "Look at \"Why AI knows how to say no\".",
+     "giai": "While people scored its answers, AI learned to refuse harmful tasks and keep a polite tone.",
+     "sai": {
+      "0": "Refusing is taught on purpose, not a bug.",
+      "2": "It understood, but it was taught not to help with harm."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Tell a family member in one sentence: where does AI learn to answer politely?",
+    "mau": "After reading a whole library, AI copies sample conversations and gets scored by people, so helpful answers are rewarded and made-up or harmful ones are penalized."
+   },
+   "thu": [
+    "Does the answer use the tone and length you wrote?",
+    "Bad answer? Tap thumbs down and give a specific reason."
+   ],
+   "hoi_bit": [
+    "What is RLHF?",
+    "Why does AI refuse some questions?",
+    "Why do I get different answers when I ask twice?"
+   ]
+  },
+  "08-ao-giac": {
+   "doan": {
+    "cau": "Take a guess: why does AI invent a book that doesn't exist?",
+    "lua_chon": [
+     "It's lying on purpose",
+     "When it doesn't know, it still guesses a name that sounds real",
+     "The book was deleted from the internet"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Where do AI hallucinations show up most?",
+     "lua_chon": [
+      "Numbers, book titles, laws and links",
+      "Greetings",
+      "Jokes"
+     ],
+     "dung": 0,
+     "goi_y": "\"Where it happens most\" lists four things.",
+     "giai": "Numbers, book titles, laws and links are where AI makes things up most, because anything that sounds plausible gets written.",
+     "sai": {
+      "1": "There's nothing to get wrong in a greeting.",
+      "2": "Jokes are made up anyway; nobody checks them."
+     }
+    },
+    {
+     "cau": "AI gives you a link as a source, but it won't open. What do you do?",
+     "lua_chon": [
+      "Trust it, the site must be down",
+      "Don't trust that information; check another source",
+      "Ask AI for another link and trust that one"
+     ],
+     "dung": 1,
+     "goi_y": "What does \"Ask for sources, then check\" say about links that don't open?",
+     "giai": "If the link won't open, don't trust it. AI can invent links too; you're the final checker.",
+     "sai": {
+      "0": "An invented link never opens. Don't make excuses for the AI.",
+      "2": "The new link needs checking too before you trust it."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Give a family member one sentence of advice for asking AI about important numbers.",
+    "mau": "When AI doesn't know, it still guesses something that sounds real, so add \"if you're not sure, say so and give me sources\" and click the sources yourself."
+   },
+   "thu": [
+    "Did AI say \"I don't know\" where it wasn't sure?",
+    "Click each source. Drop anything whose link doesn't open."
+   ],
+   "hoi_bit": [
+    "Why does AI make things up?",
+    "How do I check what AI tells me?",
+    "What is AI temperature?"
+   ]
+  },
+  "02-bat-dau-dung-ai": {
+   "doan": {
+    "cau": "Take a guess: how should you write to AI the first time?",
+    "lua_chon": [
+     "A few keywords, like a Google search",
+     "Like talking to a smart person: who you are, what you need, how you want it",
+     "Very formal, like an official letter"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "AI's answer isn't quite right. What does step three say?",
+     "lua_chon": [
+      "Delete the chat and ask the same thing again",
+      "Keep replying in the chat: shorter, add an example",
+      "Switch to a different AI right away"
+     ],
+     "dung": 1,
+     "goi_y": "Look at \"Not happy? Keep replying\".",
+     "giai": "Not happy? Reply in the same chat; AI fixes it based on what you've already said.",
+     "sai": {
+      "0": "Asking the same thing in a new chat tends to give a similar result.",
+      "2": "No need to switch. More feedback is usually enough."
+     }
+    },
+    {
+     "cau": "Which should you NOT paste into a chatbot?",
+     "lua_chon": [
+      "A list of dishes your family likes",
+      "Your password and bank account number",
+      "This week's grocery budget"
+     ],
+     "dung": 1,
+     "goi_y": "Look at \"Don't paste private information\".",
+     "giai": "Passwords, account numbers and private documents never go into AI.",
+     "sai": {
+      "0": "Favorite dishes aren't sensitive.",
+      "2": "A budget helps AI plan better and isn't risky."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Show a family member in one sentence: how do you start using AI?",
+    "mau": "Open a free chatbot, write like you're talking to a smart person: who you are, what you need, how you want it; reply again if it's not right, and never paste passwords."
+   },
+   "thu": [
+    "Does the menu fit the budget? Add up a few dishes.",
+    "Over budget? Reply: \"swap the expensive dishes, more vegetables\"."
+   ],
+   "hoi_bit": [
+    "Which chatbot should I start with?",
+    "What is a prompt?",
+    "Is AI free?"
+   ]
+  },
+  "111-tin-nhan-lua-dao": {
+   "doan": {
+    "cau": "Take a guess: how do you spot a scam message now?",
+    "lua_chon": [
+     "Look for spelling mistakes",
+     "Look at what the message asks you to do",
+     "Check whether it uses your name"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Which is a red flag in a scam message?",
+     "lua_chon": [
+      "It uses your name and workplace",
+      "It asks you to read out an OTP code",
+      "The spelling is perfect"
+     ],
+     "dung": 1,
+     "goi_y": "\"Three dangerous requests\" lists three red flags.",
+     "giai": "Three red flags: click a link to log in, read out an OTP, install an unknown app. Real banks don't do this by message.",
+     "sai": {
+      "0": "Scammers use AI and know your name and workplace. Your name doesn't make it real.",
+      "2": "Scam messages are well written now. Spelling isn't a sign anymore."
+     }
+    },
+    {
+     "cau": "A message says your bank account is locked, with a link to unlock it. What's safe?",
+     "lua_chon": [
+      "Click the link to see",
+      "Open your installed bank app yourself or call the official hotline",
+      "Reply and ask"
+     ],
+     "dung": 1,
+     "goi_y": "Look at \"Don't click links\".",
+     "giai": "To check your account, open the bank app yourself or call the official number; never click links in messages.",
+     "sai": {
+      "0": "Clicking can take you to a fake page that steals your password.",
+      "2": "Replying means talking to the scammer, who will reassure you into clicking."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Tell your parents in one sentence about strange bank messages.",
+    "mau": "Scam messages look perfect now, so ignore spelling; any message asking you to click a link, read an OTP or install an app is a scam, so open the bank app or call the hotline yourself."
+   },
+   "thu": [
+    "Which red flags did AI find? Do they match the three in the lesson?",
+    "Hide your name and phone number before pasting the message."
+   ],
+   "hoi_bit": [
+    "How do I spot a fake call in a relative's voice?",
+    "What if I already clicked a scam link?",
+    "What is a deepfake?"
+   ]
   }
  },
  "lo_trinh_goi_y": {
