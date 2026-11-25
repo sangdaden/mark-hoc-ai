@@ -1,0 +1,114 @@
+/* Phần học trong trang bài (hoc-bai.js) và thẻ Ôn nhanh (on-nhanh.js). Dùng token màu của style.css nên tự theo nền tối.
+   Màu đúng/sai riêng ở đây đạt tương phản 4.5:1 trên cả hai nền; đúng/sai còn có dấu ✓ ✗ và gạch chân, không chỉ dựa vào màu. */
+:root { --hb-dung: #047857; --hb-dung-nen: #ECFDF5; --hb-sai: #B91C1C; --hb-sai-nen: #FEF2F2; --hb-vang: #FEF9C3; --hb-vang-chu: #713F12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hb-dung: #6EE7B7; --hb-dung-nen: #0B3B2E; --hb-sai: #FCA5A5; --hb-sai-nen: #3F1518; --hb-vang: #3A3010; --hb-vang-chu: #FDE68A; } }
+:root[data-theme="dark"] { --hb-dung: #6EE7B7; --hb-dung-nen: #0B3B2E; --hb-sai: #FCA5A5; --hb-sai-nen: #3F1518; --hb-vang: #3A3010; --hb-vang-chu: #FDE68A; }
+
+/* Dải tiến độ Đọc · Thử · Kiểm */
+.hbai-dai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.hbai-dai-nhan { font-weight: 600; }
+.hbai-dai ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hbai-dai li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 999px; background: var(--panel); border: 1.5px solid var(--edge); color: var(--ink); }
+.hbai-dai li i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); font: 700 11px/1 var(--f-body); font-style: normal; }
+.hbai-dai li.is-xong { border-color: var(--hb-dung); }
+.hbai-dai li.is-xong i { background: var(--hb-dung); border-color: var(--hb-dung); color: var(--panel); }
+
+/* Khung chung */
+.hbai-doan, .hbai-kiem, .hbai-bit, .hbai-on { margin: 22px 0; padding: 18px; border-radius: 18px; background: var(--panel); border: 2px solid var(--edge); }
+.hbai-nhan, .on-nhan { display: inline-block; margin: 0 0 8px; padding: 5px 10px; border-radius: 999px; background: #FACC15; color: #0F172A; font: 700 12px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase; }
+.hbai-meo { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.hbai-doan-cau, .hbai-cau, .on-cau { margin: 0 0 12px; font: 700 18px/1.4 var(--f-display); text-wrap: pretty; }
+
+/* Nút lựa chọn: chạm ≥ 44px */
+.hbai-chon, .on-chon { display: grid; gap: 8px; }
+.hbai-nut, .on-nut { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 12px; text-align: left; font: 500 16px/1.4 var(--f-body);
+  color: var(--ink); background: var(--bg); border: 2px solid var(--edge); border-radius: 12px; cursor: pointer; }
+.hbai-nut:hover:not(:disabled), .on-nut:hover:not(:disabled) { border-color: var(--blue); }
+.hbai-nut:disabled, .on-nut:disabled { cursor: default; }
+.hbai-chu { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--bg2); color: var(--blue-chu); font: 700 14px/1 var(--f-mono); }
+.hbai-nut.is-chon { border-color: var(--blue); background: var(--bg2); }
+.hbai-nut.is-dung, .on-nut.is-dung { border-color: var(--hb-dung); background: var(--hb-dung-nen); }
+.hbai-nut.is-dung .hbai-chu { background: var(--hb-dung); color: var(--panel); }
+.hbai-nut.is-sai, .on-nut.is-sai { border-color: var(--hb-sai); background: var(--hb-sai-nen); }
+.hbai-nut.is-sai > span:last-child, .on-nut.is-sai { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+/* Câu đoán trước */
+.hbai-doan { border-style: dashed; }
+.hbai-doan-fb { margin: 10px 0 0; }
+.hbai-doan-fb:empty { display: none; }
+.hbai-lo { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--hb-vang); color: var(--hb-vang-chu); font-size: 15px; }
+.hbai-lo.is-dung { background: var(--hb-dung-nen); color: var(--hb-dung); }
+
+/* Kiểm nhanh */
+.hbai-kiem { border-color: var(--blue); box-shadow: 4px 4px 0 var(--ink); }
+.hbai-kiem-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.hbai-kiem-dau h2 { margin: 0; }
+.hbai-kiem-tieu, .hbai-so, .on-so { font-size: 14px; color: var(--muted); }
+.hbai-so, .on-so { margin: 0 0 4px; font-family: var(--f-mono); }
+.hbai-fb, .on-fb { margin: 10px 0 0; font-size: 15px; }
+.hbai-fb:empty, .on-fb:empty { display: none; }
+.hbai-fb.is-dung b, .on-fb.is-dung b { color: var(--hb-dung); }
+.hbai-fb.is-sai b, .on-fb.is-sai b { color: var(--hb-sai); }
+.hbai-goi-y { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--hb-vang); color: var(--hb-vang-chu); }
+.hbai-goi-y b { color: inherit !important; }
+.hbai-tiep, .on-tiep, .on-bat-dau { margin-top: 12px; cursor: pointer; }
+.hbai-xong, .on-xong { margin: 0 0 10px; font-weight: 600; }
+
+/* Nút nhỏ dạng viên */
+.hbai-thu-nut { display: flex; flex-wrap: wrap; gap: 8px; }
+.hbai-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 999px; font: 600 15px/1.2 var(--f-body);
+  color: var(--ink); background: var(--panel); border: 2px solid var(--ink); cursor: pointer; text-decoration: none; }
+.hbai-chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.hbai-chip:disabled { opacity: .5; cursor: default; }
+
+/* Nói lại bằng lời của bạn */
+.hbai-noi { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--edge); display: grid; gap: 8px; }
+.hbai-noi .hbai-nhan { justify-self: start; }
+.hbai-noi-hoi { font-weight: 600; }
+.hbai-noi textarea { width: 100%; min-height: 64px; padding: 10px 12px; font: 400 16px/1.5 var(--f-body); color: var(--ink); background: var(--bg); border: 2px solid var(--edge); border-radius: 12px; resize: vertical; }
+.hbai-noi textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hbai-noi .hbai-chip { justify-self: start; }
+.hbai-noi-kq { display: grid; gap: 8px; }
+.hbai-noi-mau { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--bg2); }
+.hbai-noi-hoi2 { margin: 0; font-size: 15px; }
+
+/* "Đã thử chưa?" trong hộp Thử ngay (nền vàng cố định nên màu cố định) */
+.hbai-thu { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed #0F172A; }
+.hbai-thu-hoi { margin: 0 0 8px; font-weight: 700; color: #0F172A; }
+.hbai-thu .hbai-chip { color: #0F172A; background: #fff; border-color: #0F172A; }
+.hbai-thu .hbai-chip[aria-pressed="true"] { background: #0F172A; color: #fff; }
+.hbai-thu-fb { margin-top: 8px; color: #0F172A; font-size: 15px; }
+.hbai-thu-fb p, .hbai-thu-fb ul { margin: 4px 0 0; }
+.hbai-thu-fb ul { padding-left: 20px; }
+
+/* Hỏi Bit */
+.hbai-bit-dau { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; }
+.hbai-bit .hbai-meo { margin: 4px 0 10px; }
+.hbai-bit .hbai-chip { font-weight: 500; border-width: 1.5px; border-color: var(--edge); background: var(--bg); }
+.hbai-bit .hbai-chip:hover { border-color: var(--blue); }
+
+/* Ôn nhanh (cuối bài và trang chủ) */
+.on-nhanh { display: grid; gap: 4px; }
+.on-nhanh .on-nhan { justify-self: start; }
+.on-nhanh[hidden] { display: none; }
+.on-moi { margin: 0; font: 700 18px/1.4 var(--f-display); }
+.on-nho { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.on-ho-so { font-weight: 600; }
+#on-nhanh { max-width: 720px; margin: 18px auto; padding: 18px; border-radius: 18px; background: var(--panel); border: 2px solid var(--edge); }
+
+@media (max-width: 560px) {
+  .hbai-doan, .hbai-kiem, .hbai-bit, .hbai-on { padding: 16px 14px; }
+  .hbai-kiem { box-shadow: 3px 3px 0 var(--ink); }
+}
+
+/* Lộ trình 7 ngày: chỉ mở ngày đang học (NL1). Đầu ngày bấm được để mở/thu gọn. */
+.day-head { cursor: pointer; grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.day-mo { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .16); color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); font: 700 22px/1 var(--f-body); }
+.day-mo span { display: block; transform: rotate(180deg); margin-top: -6px; }
+.day.is-gon .day-mo span { transform: none; margin-top: -8px; }
+.day-mo:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+.day.is-gon .day-head { padding-block: 12px; }
+.day.is-gon .day-goal { display: none; }
+@media (max-width: 760px) { .day-head { grid-template-columns: auto minmax(0, 1fr) auto; } .day-head .day-mo { grid-column: 3; grid-row: 1; } }
+@media (prefers-reduced-motion: no-preference) { .day-mo span { transition: transform .2s; } }

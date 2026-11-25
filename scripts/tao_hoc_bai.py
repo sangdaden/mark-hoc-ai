@@ -1,0 +1,104 @@
+"""Phần học trong bài (hoc-bai.js): kiểm nguồn viết tay data/hoc-bai/vi.json + en.json rồi ghi
+data/hoc-bai.json và data/en/hoc-bai.json (trang bài tải file này khi mở, không cần tạo lại bai/*.html).
+
+    python3 scripts/tao_hoc_bai.py
+
+Kiểm: bài có thật (cả bai/ và en/bai/), đoạn lo_o có trong bài, đáp án đúng nằm trong danh sách, mỗi đáp án sai có
+giải thích, bản tiếng Anh đủ bài và cùng số lựa chọn. Thẻ "Thử 60 giây" (tro) chỉ ghi cho bài chưa có khối trò chơi
+(id="thu-choi"); tên, lời mời và đường dẫn lấy từ data/tro-choi/<tên>.json.
+"""
+import json, pathlib, sys
+
+R = pathlib.Path(__file__).resolve().parent.parent
+loi = []
+
+
+def doc(p):
+    return json.loads((R / p).read_text(encoding="utf-8"))
+
+
+def kiem_bai(lg, ten, b, goc):
+    trang = R / ("en/bai" if lg == "en" else "bai") / (ten + ".html")
+    if not trang.exists():
+        loi.append(f"{lg}: không có trang {trang.relative_to(R)}"); return
+    html = trang.read_text(encoding="utf-8")
+    d = b.get("doan")
+    if d:
+        if f'id="{d["lo_o"]}"' not in html: loi.append(f"{lg} {ten}: không có đoạn {d['lo_o']}")
+        if not 0 <= d["dung"] < len(d["lua_chon"]): loi.append(f"{lg} {ten}: doan.dung sai")
+    for i, q in enumerate(b.get("kiem", [])):
+        n = len(q["lua_chon"])
+        if not 0 <= q["dung"] < n: loi.append(f"{lg} {ten}: kiem[{i}].dung sai")
+        for k in range(n):
+            if k != q["dung"] and str(k) not in q.get("sai", {}): loi.append(f"{lg} {ten}: kiem[{i}] thiếu giải thích đáp án sai {k}")
+        for k in ("cau", "goi_y", "giai"):
+            if not q.get(k): loi.append(f"{lg} {ten}: kiem[{i}] thiếu {k}")
+    if goc:  # bản Anh phải khớp cấu trúc bản Việt
+        if len(b.get("kiem", [])) != len(goc.get("kiem", [])): loi.append(f"en {ten}: số câu kiểm khác bản Việt")
+        for q, g in zip(b.get("kiem", []), goc.get("kiem", [])):
+            if q["dung"] != g["dung"] or len(q["lua_chon"]) != len(g["lua_chon"]): loi.append(f"en {ten}: câu \"{q['cau'][:30]}\" khác đáp án bản Việt")
+        if (b.get("doan") or {}).get("dung") != (goc.get("doan") or {}).get("dung"): loi.append(f"en {ten}: câu đoán khác bản Việt")
+
+
+def the_tro(lg):
+    ra = {}
+    for ten, gia in VI.get("tro", {}).items():
+        file, _, q = gia.partition("?")
+        f = R / "data" / "tro-choi" / (file + ".json")
+        if not f.exists():
+            loi.append(f"tro {ten}: không có data/tro-choi/{file}.json"); continue
+        g = json.loads(f.read_text(encoding="utf-8"))
+        trang = R / ("en/bai" if lg == "en" else "bai") / (ten + ".html")
+        if not trang.exists():
+            loi.append(f"tro: không có trang {trang.relative_to(R)}"); continue
+        if 'id="thu-choi"' in trang.read_text(encoding="utf-8"):
+            continue  # bài đã có khối trò chơi tạo sẵn
+        url = g["url"].split("?")[0] if "{so}" in g["url"] else g["url"]
+        if q: url = url.split("?")[0] + "?" + q
+        ra[ten] = {"url": url, "ten": g["ten"][lg], "moi": g["moi"][lg]}
+    return ra
+
+
+def cau_on(lg):
+    """Câu ôn của Lộ trình 7 ngày + Kiến thức chung, giống scripts/trang/ho-so.py (_hs_cau_hoi), để thẻ "Ôn nhanh"
+    ở trang chủ và cuối bài (on-nhanh.js) dùng được mà không phải mở Hồ sơ học."""
+    lt, kt = doc("data/lo-trinh-7-ngay.json")["ngay"], doc("data/bo-kiem-tra.json")["bo"]
+    if lg == "en":
+        lt = [{**a, **b, "cau_hoi": {**a["cau_hoi"], **b["cau_hoi"]}} for a, b in zip(lt, doc("data/en/lo-trinh-7-ngay.json")["ngay"])]
+        kt = [{**a, "cau_hoi": [{**x, **y} for x, y in zip(a["cau_hoi"], b["cau_hoi"])]} for a, b in zip(kt, doc("data/en/bo-kiem-tra.json")["bo"])]
+    ra = [{"id": f"n{i}", "cau": d["cau_hoi"]["cau"], "lua_chon": d["cau_hoi"]["lua_chon"], "dung": d["cau_hoi"]["dung"],
+           "giai": d["cau_hoi"]["giai_thich"], "ngay": i} for i, d in enumerate(lt, 1)]
+    for b in kt:
+        if b.get("nhom") != "co-ban":
+            continue
+        for k, q in enumerate(b["cau_hoi"]):
+            vs = set(q.get("video", []))
+            x = {"id": f"{b['id']}-{k}", "cau": q["cau"], "giai": q["giai_thich"],
+                 "ngay": next((i for i, d in enumerate(lt, 1) if vs & set(d["video"])), 8)}
+            if q["loai"] == "dung-sai":
+                x["lua_chon"], x["dung"] = (["True", "False"] if lg == "en" else ["Đúng", "Sai"]), (0 if q["dung"] else 1)
+            else:
+                x["lua_chon"], x["dung"] = q["lua_chon"], q["dap_an"]
+            ra.append(x)
+    return ra
+
+
+VI, EN = doc("data/hoc-bai/vi.json"), doc("data/hoc-bai/en.json")
+for ten, b in VI["bai"].items():
+    kiem_bai("vi", ten, b, None)
+    if ten not in EN["bai"]: loi.append(f"en: thiếu bài {ten}")
+for ten, b in EN["bai"].items():
+    if ten not in VI["bai"]: loi.append(f"en: bài {ten} không có bản Việt"); continue
+    kiem_bai("en", ten, b, VI["bai"][ten])
+for lg, src in (("vi", VI), ("en", EN)):
+    if sorted(src.get("lo_trinh_goi_y", {})) != [str(i) for i in range(1, 8)]: loi.append(f"{lg}: lo_trinh_goi_y phải đủ 7 ngày")
+
+tro_vi, tro_en = the_tro("vi"), the_tro("en")
+if loi:
+    print("\n".join("LỖI " + x for x in loi)); sys.exit(1)
+
+GHI = "Tự tạo bởi scripts/tao_hoc_bai.py từ data/hoc-bai/{lg}.json. Đừng sửa tay."
+for lg, src, tro, dich in (("vi", VI, tro_vi, "data/hoc-bai.json"), ("en", EN, tro_en, "data/en/hoc-bai.json")):
+    (R / dich).write_text(json.dumps({"_ghi_chu": GHI.format(lg=lg), "bai": src["bai"], "tro": tro,
+                                      "lo_trinh_goi_y": src["lo_trinh_goi_y"], "on": cau_on(lg)}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+print(f"data/hoc-bai.json: {len(VI['bai'])} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây")

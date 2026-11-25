@@ -12,7 +12,8 @@
     dangVe: "Drawing…", taoLai: "Make it again", tao: "Make my certificate", anh: n => "Certificate of completion for " + n,
     chep: "Link copied. Paste it into a message to share.", chepTay: "Copy this to share: ",
     chiaSe: "I just finished the 7-day \"Mark học AI basics\" path: 21 short videos about AI. Learn with me:",
-    tieuDe: "The 7-day path: Mark học AI basics", tiep: n => "Next: day " + n + " ›", hetNgay: "Make your certificate ›"
+    tieuDe: "The 7-day path: Mark học AI basics", tiep: n => "Next: day " + n + " ›", hetNgay: "Make your certificate ›",
+    saiGoiY: "Not quite. Hint: ", dapAn: c => "The answer is: " + c + ". Read why below, then mark the day done.", mo: n => "Open day " + n, gon: n => "Collapse day " + n
   } : {
     tienDo: (a, b) => "Đã xong " + a + "/" + b + " ngày", dung: "Chính xác!", sai: "Chưa đúng. Xem lại video rồi chọn đáp án khác nhé.",
     xong: "Đã xong", conLai: n => "Hoàn thành đủ 7 ngày để mở khóa giấy chứng nhận có tên bạn. Còn " + n + " ngày nữa.",
@@ -20,7 +21,8 @@
     dangVe: "Đang vẽ…", taoLai: "Tạo lại", tao: "Tạo giấy chứng nhận", anh: n => "Giấy chứng nhận hoàn thành của " + n,
     chep: "Đã chép link, dán vào tin nhắn để chia sẻ.", chepTay: "Chép đoạn này để chia sẻ: ",
     chiaSe: "Mình vừa hoàn thành Lộ trình 7 ngày \"Mark học AI cơ bản\": 21 video ngắn về AI. Học cùng mình nhé:",
-    tieuDe: "Lộ trình 7 ngày: Mark học AI cơ bản", tiep: n => "Tiếp: ngày " + n + " ›", hetNgay: "Tạo giấy chứng nhận ›"
+    tieuDe: "Lộ trình 7 ngày: Mark học AI cơ bản", tiep: n => "Tiếp: ngày " + n + " ›", hetNgay: "Tạo giấy chứng nhận ›",
+    saiGoiY: "Chưa đúng. Gợi ý: ", dapAn: c => "Đáp án đúng: " + c + ". Đọc giải thích bên dưới rồi đánh dấu xong ngày nhé.", mo: n => "Mở ngày " + n, gon: n => "Thu gọn ngày " + n
   };
 
   // Lưu trữ: localStorage có thể bị chặn (chế độ riêng tư, iframe); khi đó vẫn chạy, chỉ không nhớ sau khi đóng trang
@@ -29,6 +31,47 @@
   const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(nho)); } catch (e) {} };
 
   const days = Array.from(document.querySelectorAll(".day"));
+
+  // Gợi ý khi sai lần đầu (GY1): data/hoc-bai.json "lo_trinh_goi_y", tạo bằng scripts/tao_hoc_bai.py
+  const goiYNgay = {};
+  fetch(goc + (EN ? "data/en/" : "data/") + "hoc-bai.json").then(r => r.json()).then(d => Object.assign(goiYNgay, d.lo_trinh_goi_y || {})).catch(() => {});
+
+  // NL1 (Sang chọn 25/11): chỉ mở ngày đang học, các ngày khác thu thành một dòng (bấm đầu ngày để mở).
+  // Trang trên điện thoại từ ~15 màn hình còn ~4. Link #ngay-N (nút "Tiếp: ngày N", trang chủ) mở đúng ngày đó.
+  (function () {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = goc + "assets/hoc-bai.css" + (document.currentScript && document.currentScript.src.indexOf("?") > 0 ? document.currentScript.src.slice(document.currentScript.src.indexOf("?")) : "");
+    document.head.appendChild(css);
+  })();
+  function moNgay(li, mo, dem) {
+    const body = li.querySelector(".day-body"), nutMo = li.querySelector(".day-mo");
+    li.classList.toggle("is-gon", !mo);
+    body.hidden = !mo;
+    if (nutMo) { nutMo.setAttribute("aria-expanded", String(mo)); nutMo.setAttribute("aria-label", (mo ? S.gon : S.mo)(li.dataset.ngay)); }
+    if (mo && dem) do_("lo-trinh-mo-ngay", { ngay: +li.dataset.ngay });
+  }
+  days.forEach(li => {
+    const head = li.querySelector(".day-head"), body = li.querySelector(".day-body");
+    body.id = body.id || "than-" + li.id;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "day-mo"; b.setAttribute("aria-controls", body.id);
+    b.innerHTML = '<span aria-hidden="true">⌄</span>';
+    head.appendChild(b);
+    head.addEventListener("click", e => { if (e.target.closest("a")) return; moNgay(li, li.classList.contains("is-gon"), true); });
+  });
+  function moTheoHash(dem) {
+    const dich = location.hash && document.getElementById(location.hash.slice(1));
+    const li = dich && dich.closest && dich.closest(".day");
+    let mo = li;
+    if (!mo) {
+      let daXong = [];
+      try { const r = JSON.parse(localStorage.getItem(KHOA) || "null"); if (r && Array.isArray(r.xong)) daXong = r.xong; } catch (e) {}
+      mo = days.find(d => !daXong.includes(+d.dataset.ngay)) || days[days.length - 1];
+    }
+    days.forEach(d => moNgay(d, d === mo, dem && d === mo));
+    if (li) li.scrollIntoView({ block: "start" });
+  }
+  moTheoHash(false);
+  window.addEventListener("hashchange", () => moTheoHash(true));
   // Video đã xem (tien-do.js ghi khi mở bài video): hiện dấu ✓ cạnh video trong từng ngày
   if (window.mhaiTD) { const xem = window.mhaiTD.daXem(); document.querySelectorAll(".day-videos li[data-so]").forEach(li => li.classList.toggle("is-xem", xem.includes(+li.dataset.so))); }
   const tienDo = document.getElementById("tien-do"), thanh = document.getElementById("thanh");
@@ -47,6 +90,7 @@
       nut.hidden = true;
     } else {
       quiz.querySelectorAll(".day-opt").forEach(b => { b.disabled = false; b.classList.remove("is-right", "is-wrong"); });
+      quiz.dataset.sai = 0;
       li.querySelector(".day-fb").textContent = "";
       li.querySelector(".day-why").hidden = true;
       nut.hidden = false; nut.disabled = true;
@@ -94,8 +138,22 @@
         nut.disabled = false;
         nut.focus({ preventScroll: true });
       } else {
+        // GY1 (Sang chọn 25/11): sai lần đầu hiện gợi ý; sai lần hai hiện đáp án và giải thích, vẫn đánh dấu xong ngày được
         b.classList.add("is-wrong"); b.disabled = true;
-        fb.innerHTML = mascot("mark-dau-dau", 94) + "<span>" + S.sai + "</span>"; fb.className = "day-fb no co-hinh";
+        const lan = (+quiz.dataset.sai || 0) + 1; quiz.dataset.sai = lan;
+        const goiY = goiYNgay[n];
+        if (lan >= 2) {
+          quiz.querySelectorAll(".day-opt").forEach((x, j) => { x.disabled = true; x.classList.toggle("is-right", j === dung); });
+          fb.innerHTML = mascot("mark-dau-dau", 94) + "<span></span>"; fb.lastChild.textContent = S.dapAn(quiz.querySelectorAll(".day-opt")[dung].lastElementChild.textContent.trim());
+          fb.className = "day-fb no co-hinh";
+          li.querySelector(".day-why").hidden = false;
+          nut.disabled = false;
+          do_("lo-trinh-sai-2", { ngay: n });
+        } else {
+          fb.innerHTML = mascot("mark-dau-dau", 94) + "<span></span>";
+          fb.lastChild.textContent = goiY ? S.saiGoiY + goiY : S.sai;
+          fb.className = "day-fb no co-hinh";
+        }
       }
     });
     nut.addEventListener("click", () => {

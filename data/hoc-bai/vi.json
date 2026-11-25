@@ -1,0 +1,150 @@
+{
+ "_ghi_chu": "Nguồn viết tay cho phần học trong bài (hoc-bai.js). Chạy python3 scripts/tao_hoc_bai.py để kiểm và ghi data/hoc-bai.json. Khóa bài là tên file bài, không có .html. Mỗi bài: doan (câu đoán trước, lo_o = id đoạn có đáp án), kiem (2 câu: goi_y cho lần sai đầu, sai = vì sao từng đáp án sai), noi_lai (hỏi + câu mẫu), thu (2 điều nên để ý sau khi thử prompt), hoi_bit (3 câu gợi ý cho Hỏi Bit). tro: bài chưa có trò chơi -> tên file trong data/tro-choi/ (BH5). lo_trinh_goi_y: gợi ý khi sai lần đầu ở câu hỏi Lộ trình 7 ngày.",
+ "bai": {
+  "07-chatbot-doan-chu": {
+   "doan": {
+    "cau": "Đoán trước nhé: khi trả lời bạn, chatbot làm gì?",
+    "lua_chon": [
+     "Tra câu trả lời có sẵn trong kho",
+     "Đoán từng chữ tiếp theo",
+     "Chuyển câu hỏi cho một người thật"
+    ],
+    "dung": 1,
+    "lo_o": "muc-4"
+   },
+   "kiem": [
+    {
+     "cau": "Chatbot chỉ đoán chữ tiếp theo. Vậy sao câu trả lời lại hay như vậy?",
+     "lua_chon": [
+      "Vì mỗi lần nó lên Google tìm rồi chép lại",
+      "Vì muốn đoán đúng, nó phải học được ngữ pháp, kiến thức và cách lập luận",
+      "Vì có người sửa câu trả lời trước khi gửi cho bạn"
+     ],
+     "dung": 1,
+     "goi_y": "Nhớ lại đoạn \"Vì sao đoán chữ mà giỏi vậy?\": để đoán trúng chữ tiếp theo, nó phải học được những gì?",
+     "giai": "Đoán chữ tiếp theo thật giỏi buộc nó phải nắm ngữ pháp, kiến thức và cả cách lập luận.",
+     "sai": {
+      "0": "Chatbot thường không tự lên mạng. Nó trả lời từ những gì đã học lúc được luyện.",
+      "2": "Không ai ngồi sửa từng câu. Chữ được nối ra tự động, từng chữ một."
+     }
+    },
+    {
+     "cau": "Chatbot trả lời rất trôi chảy rằng một loại thuốc uống chung với rượu được. Bạn làm gì?",
+     "lua_chon": [
+      "Tin luôn, vì nó viết rất tự tin",
+      "Hỏi lại chatbot, nó nói y vậy là đúng",
+      "Kiểm lại ở nguồn đáng tin hoặc hỏi dược sĩ"
+     ],
+     "dung": 2,
+     "goi_y": "Chatbot chọn thứ nghe hợp lý nhất. Nghe hợp lý có chắc là đúng không?",
+     "giai": "Câu trả lời trôi chảy vẫn có thể sai. Chuyện sức khỏe, tiền bạc, giấy tờ thì luôn kiểm lại.",
+     "sai": {
+      "0": "Viết tự tin không có nghĩa là đúng. Nó chọn chữ nghe hợp lý, không kiểm sự thật.",
+      "1": "Hỏi lại thì nó vẫn đoán theo cùng cách, có thể lặp lại cái sai. Việc quan trọng thì kiểm ở nguồn khác."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho người nhà trong một câu: chatbot trả lời bằng cách nào?",
+    "mau": "Nó giống bàn phím gợi ý chữ siêu to: đoán chữ tiếp theo nghe hợp lý nhất rồi nối từng chữ thành câu, nên có lúc nghe hay mà vẫn sai."
+   },
+   "thu": [
+    "AI có chia câu trả lời thành từng bước không?",
+    "Dò từng bước: bước nào nghe lạ thì hỏi lại đúng bước đó."
+   ],
+   "hoi_bit": [
+    "AI có hiểu mình nói gì không?",
+    "Vì sao AI bịa?",
+    "Nhiệt độ của AI là gì?"
+   ]
+  },
+  "03-prompt": {
+   "doan": {
+    "cau": "Đoán trước nhé: vì sao người khác hỏi AI lại nhận câu trả lời xịn hơn bạn?",
+    "lua_chon": [
+     "Họ dùng bản AI trả tiền",
+     "Câu lệnh của họ rõ hơn",
+     "Họ hỏi lúc AI rảnh"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Công thức 4 mảnh của một prompt gồm những gì?",
+     "lua_chon": [
+      "Chào hỏi, câu hỏi, cảm ơn, tạm biệt",
+      "Vai trò, bối cảnh, nhiệm vụ, định dạng",
+      "Chủ đề, độ dài, màu chữ, phông chữ"
+     ],
+     "dung": 1,
+     "goi_y": "Mảnh đầu tiên là AI đóng vai ai.",
+     "giai": "Vai trò, bối cảnh, nhiệm vụ, định dạng. Thiếu mảnh nào thì AI phải đoán mảnh đó.",
+     "sai": {
+      "0": "Lời chào lịch sự không hại gì, nhưng AI cần biết việc, không cần phép lịch sự.",
+      "2": "Độ dài chỉ là một phần của mảnh định dạng. Còn thiếu vai trò, bối cảnh và nhiệm vụ."
+     }
+    },
+    {
+     "cau": "Prompt \"Viết bài quảng cáo cà phê muối cho sinh viên\" còn thiếu mảnh nào?",
+     "lua_chon": [
+      "Nhiệm vụ",
+      "Vai trò và định dạng",
+      "Không thiếu gì"
+     ],
+     "dung": 1,
+     "goi_y": "Dò lần lượt: AI đóng vai ai? Viết dài bao nhiêu, đăng ở đâu?",
+     "giai": "Thêm \"Bạn là người viết quảng cáo\" và \"bài đăng Facebook dưới 80 chữ, giọng vui\" là đủ 4 mảnh.",
+     "sai": {
+      "0": "Nhiệm vụ có rồi: viết bài quảng cáo.",
+      "2": "Có nhiệm vụ và bối cảnh (sinh viên), nhưng AI chưa biết đóng vai ai, viết dài bao nhiêu, đăng ở đâu."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Bạn của bạn hỏi AI mãi mà kết quả chung chung. Khuyên bạn ấy trong một câu.",
+    "mau": "Nói rõ AI đóng vai ai, bạn là ai và viết cho ai, cần làm gì, trình bày ra sao; thiếu mảnh nào thì AI phải đoán mảnh đó."
+   },
+   "thu": [
+    "Câu trả lời có đúng giọng, đúng độ dài bạn ghi không?",
+    "Chưa ưng thì nhắn tiếp: ngắn hơn, vui hơn, thêm giá tiền."
+   ],
+   "hoi_bit": [
+    "Prompt là gì?",
+    "Few-shot là gì?",
+    "Làm sao để AI trả lời ngắn hơn?"
+   ]
+  }
+ },
+ "tro": {
+  "01-ai-la-gi": "ban-do-ai-an",
+  "02-bat-dau-dung-ai": "tho-ghep-cau-lenh",
+  "09-ai-quen": "bo-nao-cat-manh",
+  "10-may-hoc": "du-lieu-hoc-vet",
+  "51-ai-noi": "cuoc-goi-gia-giong",
+  "79-hanh-trinh-mot-cau-hoi": "bo-nao-cat-manh",
+  "139-an-toan-app": "dan-hay-khong",
+  "147-hoi-ai-bang-tieng-viet": "tho-ghep-cau-lenh",
+  "165-hieu-giay-to-kho": "dan-hay-khong",
+  "197-5-meo-prompt": "tho-ghep-cau-lenh",
+  "198-5-cai-bay-ai": "bit-bat-loi",
+  "200-mo-xe-cu-bam-enter": "bo-nao-cat-manh",
+  "209-phong-van-tieng-anh": "nhap-vai?vai=phong-van",
+  "232-30-ngay-dau": "dan-hay-khong",
+  "250-hop-dong-thue-nha": "dan-hay-khong",
+  "267-lua-dao-tinh-cam": "lua-dao-hay-that",
+  "269-app-gia-doc-tin": "chan-lua",
+  "282-tit-ai-thay-nghe": "nghe-cua-ban",
+  "289-hop-dong-lao-dong": "dan-hay-khong",
+  "298-thoi-quen-an-toan": "dan-hay-khong"
+ },
+ "lo_trinh_goi_y": {
+  "1": "Nhớ tới bàn phím điện thoại gợi ý chữ khi bạn gõ \"chúc mừng sinh...\". Chatbot làm việc giống vậy, chỉ to hơn rất nhiều.",
+  "2": "Mảnh đầu tiên là AI đóng vai ai, mảnh cuối là những điều AI không được làm.",
+  "3": "AI có thể bịa mà vẫn rất tự tin. Cách chắc ăn nhất là tự kiểm chứ không phải hỏi lại AI.",
+  "4": "AI bắt chước nhanh nhất khi được xem ví dụ thật, hơn là nghe tả dài.",
+  "5": "Kẻ lừa đảo muốn bạn vội. Việc đầu tiên là chặn được cái vội đó và tự kiểm tra lại.",
+  "6": "Có một chỗ trong cài đặt để AI luôn nhớ vài dòng về bạn, ở mọi cuộc chat.",
+  "7": "Muốn hiểu thật thì đừng để AI làm thay. Câu nào bắt bạn tự nghĩ?"
+ }
+}

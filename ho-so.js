@@ -60,6 +60,9 @@
   // ---------- Ôn hôm nay (Leitner: hộp 1..5 → hạn +1, +3, +7, +14, +30 ngày) ----------
   const KHOANG = [1, 3, 7, 14, 30];
   const on = doc("mhai-on", {});
+  // Câu kiểm nhanh cuối bài (hoc-bai.js lưu nội dung ở "mhai-on-cau") cũng vào hàng ôn, cùng hộp với câu lộ trình
+  const rieng = doc("mhai-on-cau", {});
+  Object.keys(rieng).forEach(id => { const r = rieng[id]; if (r && on[id] && r.lg === (EN ? "en" : "vi")) D.cau.push({ id, cau: r.cau, lua_chon: r.lua_chon, dung: r.dung, giai: r.giai, ngay: 0 }); });
   const mo = n => n <= 7 ? xongNgay.includes(n) : xongNgay.length >= 7;
   D.cau.forEach(q => { if (mo(q.ngay) && !on[q.id]) on[q.id] = { hop: 0, han: homNay }; });
   ghi("mhai-on", on);
