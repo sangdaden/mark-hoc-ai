@@ -1,5 +1,5 @@
 // Phần học trong trang bài (Sang chọn 25/11/2026, luồng "Cải thiện tương tác bài học trên web"). bai-viet.js nạp file này.
-// Dữ liệu: data/hoc-bai.json (bản Anh data/en/hoc-bai.json), tạo bằng scripts/tao_hoc_bai.py; không cần tạo lại bai/*.html.
+// Dữ liệu: data/hoc-bai.json (phần chung) + data/phan-hoc/<bài>.json (bản Anh trong data/en/), tạo bằng scripts/tao_hoc_bai.py; không cần tạo lại bai/*.html.
 //   BH1 câu đoán trước đầu bài, đáp án hiện ở đoạn lo_o      BH2 + GY1 kiểm nhanh 2 câu cuối bài, sai lần đầu có gợi ý, lần hai có giải thích
 //   BH3 nói lại bằng lời của bạn (chỉ lưu trên máy)          BH4 "Đã thử chưa?" sau nút Sao chép prompt (mọi bài)
 //   BH5 thẻ "Thử 60 giây" cho bài chưa có khối trò chơi      BH6 dải tiến độ Đọc · Thử · Kiểm (localStorage "mhai-bai")
@@ -352,5 +352,10 @@
     if (window.mhaiOnNhanh) nap();
     else { var s = document.createElement("script"); s.src = goc + "on-nhanh.js" + ver; s.onload = nap; document.head.appendChild(s); }
   }
-  fetch(goc + (EN ? "data/en/" : "data/") + "hoc-bai.json").then(function (r) { return r.json(); }).then(chay).catch(function (e) { if (window.console) console.warn("hoc-bai", e); chay(null); });
+  var thuMuc = goc + (EN ? "data/en/" : "data/");
+  var json = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([json(thuMuc + "hoc-bai.json" + ver), json(thuMuc + "phan-hoc/" + encodeURIComponent(TEN) + ".json" + ver)]).then(function (kq) {
+    var D = kq[0] || {}; D.bai = {}; if (kq[1]) D.bai[TEN] = kq[1];
+    chay(D);
+  }).catch(function (e) { if (window.console) console.warn("hoc-bai", e); chay(null); });
 })();

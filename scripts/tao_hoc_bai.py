@@ -1,5 +1,5 @@
 """Phần học trong bài (hoc-bai.js): kiểm nguồn viết tay data/hoc-bai/vi.json + en.json rồi ghi
-data/hoc-bai.json và data/en/hoc-bai.json (trang bài tải file này khi mở, không cần tạo lại bai/*.html).
+data/hoc-bai.json và data/en/hoc-bai.json (phần chung) cùng data/(en/)phan-hoc/<bài>.json (mỗi bài một file) (trang bài tải file này khi mở, không cần tạo lại bai/*.html).
 
     python3 scripts/tao_hoc_bai.py
     python3 scripts/tao_hoc_bai.py --thieu     # chỉ in các bài chưa có phần học (để audit, viết thêm), không ghi file
@@ -120,7 +120,14 @@ if loi:
 
 GHI = "Tự tạo bởi scripts/tao_hoc_bai.py từ data/hoc-bai/{lg}.json. Đừng sửa tay."
 for lg, src, tro, dich in (("vi", VI, tro_vi, "data/hoc-bai.json"), ("en", EN, tro_en, "data/en/hoc-bai.json")):
-    (R / dich).write_text(json.dumps({"_ghi_chu": GHI.format(lg=lg), "bai": src["bai"], "tro": tro,
+    # File chung nhỏ (thẻ Thử 60 giây, gợi ý Lộ trình, câu ôn) + mỗi bài một file data/(en/)phan-hoc/<bài>.json để trang bài chỉ tải phần của mình
+    (R / dich).write_text(json.dumps({"_ghi_chu": GHI.format(lg=lg), "tro": tro,
                                       "lo_trinh_goi_y": src["lo_trinh_goi_y"], "on": cau_on(lg)}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    thu_muc = R / dich.replace("hoc-bai.json", "phan-hoc")
+    thu_muc.mkdir(exist_ok=True)
+    for f in thu_muc.glob("*.json"):
+        if f.stem not in src["bai"]: f.unlink()
+    for ten, b in src["bai"].items():
+        (thu_muc / (ten + ".json")).write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 print(f"data/hoc-bai.json: {len(VI['bai'])}/{len(tat_ca)} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây")
 if thieu: print(f"Còn {len(thieu)} bài chưa có phần học (xem: python3 scripts/tao_hoc_bai.py --thieu)")
