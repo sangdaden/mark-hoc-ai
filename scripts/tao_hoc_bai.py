@@ -5,6 +5,8 @@ data/hoc-bai.json và data/en/hoc-bai.json (phần chung) cùng data/(en/)phan-h
     python3 scripts/tao_hoc_bai.py --thieu     # chỉ in các bài chưa có phần học (để audit, viết thêm), không ghi file
     python3 scripts/tao_hoc_bai.py --noi-dung 07-chatbot-doan-chu [en]   # in dàn ý bài (id mục, tiêu đề, lời) để viết câu hỏi
 
+Trò "Tự tay thử" (tuong-tac-bai.js) viết tay ở data/tuong-tac-bai/vi.json + en.json, gộp vào khóa "tt" của file từng bài.
+
 Kiểm: bài có thật (cả bai/ và en/bai/), đoạn lo_o có trong bài, đáp án đúng nằm trong danh sách, mỗi đáp án sai có
 giải thích, bản tiếng Anh đủ bài và cùng số lựa chọn. Thẻ "Thử 60 giây" (tro) chỉ ghi cho bài chưa có khối trò chơi
 (id="thu-choi"); tên, lời mời và đường dẫn lấy từ data/tro-choi/<tên>.json.
@@ -40,6 +42,42 @@ def kiem_bai(lg, ten, b, goc):
         for q, g in zip(b.get("kiem", []), goc.get("kiem", [])):
             if q["dung"] != g["dung"] or len(q["lua_chon"]) != len(g["lua_chon"]): loi.append(f"en {ten}: câu \"{q['cau'][:30]}\" khác đáp án bản Việt")
         if (b.get("doan") or {}).get("dung") != (goc.get("doan") or {}).get("dung"): loi.append(f"en {ten}: câu đoán khác bản Việt")
+
+
+KIEU_TT = {"phan_loai": ("nhom", "the"), "cham_tim": ("khoi",), "kich_ban": ("buoc",), "ghep": ("o", "mau_dau", "nhan_ra", "trong", "ket"), "mo_phong": ("mo_hinh",)}
+MO_HINH = ("nhiet_do", "noron", "xuong_doc", "quy_mo", "qua_khit", "khung_hinh", "chuoi_buoc", "hai_mat", "tron", "lai_kep", "truc_doc", "dien", "gio_cho", "xep_ca")
+
+
+def kiem_tt(lg, ten, t, goc):
+    """Kiểm trò Tự tay thử của một bài; goc là bản Việt khi đang kiểm bản Anh (phải cùng kiểu, cùng số thẻ, cùng đáp án)."""
+    ra = lambda x: loi.append(f"tt {lg} {ten}: {x}")
+    if not (R / "bai" / (ten + ".html")).exists(): ra("không có bài"); return
+    if t.get("loai") not in KIEU_TT: ra(f"kiểu lạ {t.get('loai')}"); return
+    for k in ("ten", "moi") + KIEU_TT[t["loai"]]:
+        if not t.get(k): ra(f"thiếu {k}")
+    if t["loai"] == "phan_loai":
+        for i, c in enumerate(t.get("the", [])):
+            if not 0 <= c.get("dung", -1) < len(t["nhom"]) or not c.get("chu") or not c.get("vi_sao"): ra(f"thẻ {i} thiếu chu/vi_sao hoặc dung sai")
+    if t["loai"] == "cham_tim":
+        if not any(d.get("lo") for k in t["khoi"] for d in k["doan"]): ra("không có chỗ nào để tìm")
+        for k in t["khoi"]:
+            for d in k["doan"]:
+                if d.get("lo") and not d.get("vi_sao"): ra(f"chỗ \"{d['chu'][:20]}\" thiếu vi_sao")
+    if t["loai"] == "kich_ban":
+        for i, b in enumerate(t["buoc"]):
+            if not any(c.get("tot") for c in b["chon"]): ra(f"bước {i} không có lựa chọn an toàn")
+            for c in b["chon"]:
+                if not c.get("phan_hoi"): ra(f"bước {i} thiếu phan_hoi")
+                if c.get("co") is not None and not 0 <= c["co"] < len(t.get("co", [])): ra(f"bước {i} co sai")
+    if t["loai"] == "mo_phong" and t["mo_hinh"] not in MO_HINH: ra(f"mô hình lạ {t['mo_hinh']}")
+    if goc:
+        if goc.get("loai") != t["loai"] or goc.get("mo_hinh") != t.get("mo_hinh"): ra("khác kiểu bản Việt"); return
+        hinh = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False)
+        def khung(x):  # bỏ chữ, giữ cấu trúc và số
+            if isinstance(x, dict): return {k: khung(v) for k, v in x.items()}
+            if isinstance(x, list): return [khung(v) for v in x]
+            return "" if isinstance(x, str) else x
+        if hinh(khung(goc)) != hinh(khung(t)): ra("cấu trúc/số khác bản Việt")
 
 
 def the_tro(lg):
@@ -105,6 +143,14 @@ for ten, b in VI["bai"].items():
 for ten, b in EN["bai"].items():
     if ten not in VI["bai"]: loi.append(f"en: bài {ten} không có bản Việt"); continue
     kiem_bai("en", ten, b, VI["bai"][ten])
+TT_VI, TT_EN = doc("data/tuong-tac-bai/vi.json")["bai"], doc("data/tuong-tac-bai/en.json")["bai"]
+for ten, t in TT_VI.items():
+    kiem_tt("vi", ten, t, None)
+    if ten not in TT_EN: loi.append(f"tt en: thiếu {ten}")
+    else: kiem_tt("en", ten, TT_EN[ten], t)
+    if ten not in VI["bai"]: loi.append(f"tt: {ten} chưa có phần học")
+for ten in TT_EN:
+    if ten not in TT_VI: loi.append(f"tt en: {ten} không có bản Việt")
 for lg, src in (("vi", VI), ("en", EN)):
     if sorted(src.get("lo_trinh_goi_y", {})) != [str(i) for i in range(1, 8)]: loi.append(f"{lg}: lo_trinh_goi_y phải đủ 7 ngày")
 
@@ -127,7 +173,9 @@ for lg, src, tro, dich in (("vi", VI, tro_vi, "data/hoc-bai.json"), ("en", EN, t
     thu_muc.mkdir(exist_ok=True)
     for f in thu_muc.glob("*.json"):
         if f.stem not in src["bai"]: f.unlink()
+    tt = TT_VI if lg == "vi" else TT_EN
     for ten, b in src["bai"].items():
+        if ten in tt: b = {**b, "tt": tt[ten]}
         (thu_muc / (ten + ".json")).write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-print(f"data/hoc-bai.json: {len(VI['bai'])}/{len(tat_ca)} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây")
+print(f"data/hoc-bai.json: {len(VI['bai'])}/{len(tat_ca)} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây, {len(TT_VI)} bài có Tự tay thử")
 if thieu: print(f"Còn {len(thieu)} bài chưa có phần học (xem: python3 scripts/tao_hoc_bai.py --thieu)")

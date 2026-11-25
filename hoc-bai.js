@@ -332,6 +332,12 @@
     if (D && D.tro && D.tro[TEN]) taoChoi(D.tro[TEN]);
     var cuoi = el("div", "hbai-cuoi");
     if (postEnd) postEnd.parentNode.insertBefore(cuoi, postEnd); else docChinh.appendChild(cuoi);
+    if (B && B.tt) {  // Tự tay thử (Y1–Y30): trò nhỏ ngay trong bài, nằm trước Kiểm nhanh
+      var tth = el("div", "tt-cho"); cuoi.appendChild(tth);
+      var chayTT = function () { if (window.mhaiTuongTac) window.mhaiTuongTac(tth, B.tt, function () { danhDau("thu"); do_("tu-tay-thu", { loai: B.tt.loai }); }); };
+      if (window.mhaiTuongTac) chayTT();
+      else { var st = document.createElement("script"); st.src = goc + "tuong-tac-bai.js" + ver; st.onload = chayTT; document.head.appendChild(st); }
+    }
     if (B) {
       taoDai();
       if (B.doan) taoDoan(B.doan);
