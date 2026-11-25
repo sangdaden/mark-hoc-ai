@@ -399,6 +399,291 @@
     "Connector trong Claude là gì?",
     "Tool calling là gì?"
    ]
+  },
+  "121-du-lieu-cua-ban": {
+   "doan": {
+    "cau": "Đoán trước nhé: bạn dán một đoạn chat vào AI, đoạn đó đi đâu?",
+    "lua_chon": [
+     "Chỉ nằm trên điện thoại của bạn",
+     "Được gửi lên máy chủ của nhà cung cấp và thường được lưu lại",
+     "Tự xóa ngay khi AI trả lời xong"
+    ],
+    "dung": 1,
+    "lo_o": "muc-2"
+   },
+   "kiem": [
+    {
+     "cau": "Thứ nào sau đây KHÔNG nên dán vào tài khoản AI cá nhân?",
+     "lua_chon": [
+      "Một đoạn văn bạn tự viết cần sửa lỗi chính tả",
+      "Mã OTP ngân hàng vừa nhận",
+      "Công thức nấu ăn trên mạng"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Những thứ không nên dán\" liệt kê những gì?",
+     "giai": "Mật khẩu, mã OTP, số căn cước, dữ liệu khách hàng và bí mật công ty không bao giờ dán vào tài khoản AI cá nhân.",
+     "sai": {
+      "0": "Văn bạn tự viết, không có thông tin nhạy cảm, thì dán được.",
+      "2": "Công thức nấu ăn công khai thì không có gì phải giấu."
+     }
+    },
+    {
+     "cau": "Bạn cần AI tính thưởng từ bảng lương có tên thật của đồng nghiệp. Làm sao an toàn hơn?",
+     "lua_chon": [
+      "Dán nguyên bảng, AI cần tên mới tính đúng",
+      "Đổi tên thật thành nhân viên A, B, C rồi mới dán",
+      "Chụp màn hình bảng lương thay vì dán chữ"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Che trước khi dán\": AI có cần biết ai là ai không?",
+     "giai": "Che bớt trước khi dán: AI vẫn tính đúng mà không biết ai là ai. Dùng thêm chat tạm thời hoặc tài khoản công ty.",
+     "sai": {
+      "0": "AI tính thưởng không cần tên thật. Dán nguyên là để lộ dữ liệu của người khác.",
+      "2": "Ảnh chụp vẫn chứa đủ tên và số lương, nên vẫn lộ y như dán chữ."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Nhắc đồng nghiệp trong một câu trước khi họ dán dữ liệu vào AI.",
+    "mau": "Chat với AI được gửi lên máy chủ và có thể dùng để huấn luyện, nên đừng dán mật khẩu, OTP, dữ liệu khách hàng; cần thì đổi tên thật thành A, B, C trước."
+   },
+   "thu": [
+    "Bạn có tìm được mục privacy hay data controls không?",
+    "Không thấy thì hỏi chính AI đó: \"Làm sao tắt dùng dữ liệu của tôi để huấn luyện?\""
+   ],
+   "hoi_bit": [
+    "Chế độ chat tạm thời là gì?",
+    "AI có đọc được dữ liệu cũ của tôi không?",
+    "Tài khoản công ty khác tài khoản cá nhân thế nào?"
+   ]
+  },
+  "27-day-ai-biet-ban": {
+   "doan": {
+    "cau": "Đoán trước nhé: vì sao mỗi lần mở chat mới bạn phải giới thiệu lại mình?",
+    "lua_chon": [
+     "Vì AI bị lỗi",
+     "Vì mỗi cuộc chat mới AI bắt đầu từ đầu, không nhớ bạn là ai",
+     "Vì AI không thích bạn"
+    ],
+    "dung": 1,
+    "lo_o": "muc-2"
+   },
+   "kiem": [
+    {
+     "cau": "Chỉ dẫn tùy chỉnh (custom instructions) giống với thứ gì?",
+     "lua_chon": [
+      "Tờ giấy dán trên bàn mà trợ lý đọc trước mỗi lần làm",
+      "Mật khẩu để mở AI",
+      "Lịch sử chat bị xóa"
+     ],
+     "dung": 0,
+     "goi_y": "Đoạn \"Tờ giấy dán trên bàn\": lần nào bắt đầu, AI cũng đọc gì trước?",
+     "giai": "Chỉ dẫn tùy chỉnh như tờ giấy dán trên bàn trợ lý: mở chat nào AI cũng đọc nó trước.",
+     "sai": {
+      "1": "Đó không phải mật khẩu. Nó là vài dòng mô tả bạn và cách bạn muốn được trả lời.",
+      "2": "Nó không xóa gì. Nó giúp AI biết bạn ngay từ đầu mỗi cuộc chat."
+     }
+    },
+    {
+     "cau": "Dòng nào KHÔNG nên viết vào chỉ dẫn tùy chỉnh?",
+     "lua_chon": [
+      "Tôi là giáo viên tiểu học",
+      "Trả lời ngắn, xưng tôi và bạn",
+      "Số tài khoản ngân hàng của tôi là ..."
+     ],
+     "dung": 2,
+     "goi_y": "Đoạn \"Viết gì vào đó\" dặn đừng ghi những gì?",
+     "giai": "Chỉ cần ba ý: bạn là ai, muốn trả lời dài hay ngắn, xưng hô thế nào. Không ghi mật khẩu hay số tài khoản.",
+     "sai": {
+      "0": "Nghề nghiệp là ý đầu tiên nên viết, giúp câu trả lời sát việc của bạn.",
+      "1": "Độ dài và cách xưng hô chính là hai ý nên có."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Khuyên bạn trong một câu: làm sao để AI khỏi hỏi lại bạn là ai?",
+    "mau": "Vào cài đặt, viết ba dòng: mình là ai, muốn trả lời dài hay ngắn, xưng hô thế nào; mở chat nào AI cũng đọc trước."
+   },
+   "thu": [
+    "Câu trả lời có ngắn hơn, sát việc của bạn hơn lúc trước không?",
+    "Chưa khác mấy thì viết ba dòng cụ thể hơn, ví dụ \"trả lời dưới 5 câu\"."
+   ],
+   "hoi_bit": [
+    "Memory của Claude là gì?",
+    "Project là gì?",
+    "Viết chỉ dẫn tùy chỉnh thế nào cho hay?"
+   ]
+  },
+  "05-lidar": {
+   "doan": {
+    "cau": "Đoán trước nhé: LiDAR đo khoảng cách bằng cách nào?",
+    "lua_chon": [
+     "Chụp ảnh rồi đoán độ to nhỏ",
+     "Phát chớp laser rồi bấm giờ lúc ánh sáng dội về",
+     "Phát tiếng kêu như con dơi"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Vì sao khi tính khoảng cách, LiDAR phải chia đôi kết quả?",
+     "lua_chon": [
+      "Vì tia sáng đi cả lượt đi lẫn lượt về",
+      "Vì máy đo hai lần",
+      "Vì ánh sáng chậm lại khi chạm vật"
+     ],
+     "dung": 0,
+     "goi_y": "Đoạn \"Tính khoảng cách\": tia sáng đã đi những quãng nào?",
+     "giai": "Thời gian đo được gồm cả đường đi và đường về, nên phải chia đôi mới ra khoảng cách tới vật.",
+     "sai": {
+      "1": "Máy đo hàng trăm nghìn lần mỗi giây, nhưng chia đôi là vì quãng đi và về.",
+      "2": "Ánh sáng không chậm lại theo cách đó. Chia đôi vì quãng đường gấp đôi."
+     }
+    },
+    {
+     "cau": "Sau khi có đám mây điểm, việc của AI là gì?",
+     "lua_chon": [
+      "Tô màu cho đẹp",
+      "Đọc các chấm để biết đâu là người, đâu là xe, cách bao xa",
+      "Phát thêm laser"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"AI đọc đám mây điểm\" nói AI làm gì với các chấm?",
+     "giai": "AI đọc các chấm để nhận ra người, xe và khoảng cách, nhờ vậy xe biết lúc nào cần phanh.",
+     "sai": {
+      "0": "Màu không quan trọng với xe. Việc chính là nhận ra vật gì, ở đâu.",
+      "2": "Phát laser là việc của máy LiDAR. AI vào việc sau khi đã có các chấm."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho bạn trong một câu: LiDAR là gì?",
+    "mau": "LiDAR bắn chớp laser rồi bấm giờ lúc ánh sáng dội về để đo khoảng cách, làm hàng trăm nghìn lần mỗi giây thành bản đồ chấm 3D cho AI đọc."
+   },
+   "thu": [
+    "Máy hiện chiều cao có gần với chiều cao thật không?",
+    "Không có iPhone Pro? Robot hút bụi hay xe tự lái trong video cũng dùng LiDAR."
+   ],
+   "hoi_bit": [
+    "Xe tự lái thấy đường thế nào?",
+    "Radar khác LiDAR ở đâu?",
+    "Đám mây điểm là gì?"
+   ]
+  },
+  "63-ban-do-claude": {
+   "doan": {
+    "cau": "Đoán trước nhé: bản Claude miễn phí làm được gì ngoài chat?",
+    "lua_chon": [
+     "Không gì cả, chỉ chat chữ",
+     "Đọc ảnh và tệp, tìm web, nói chuyện bằng giọng",
+     "Mọi thứ, kể cả Claude Code"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Bốn món cơ bản trong bản miễn phí gồm những gì?",
+     "lua_chon": [
+      "Chat, gửi ảnh và tệp, web search, voice mode",
+      "Chat, Cowork, Claude Code, Chrome",
+      "Chỉ có chat và voice mode"
+     ],
+     "dung": 0,
+     "goi_y": "Nhớ đoạn \"4 món cơ bản, miễn phí\".",
+     "giai": "Bản miễn phí đã có chat, gửi ảnh và tệp, web search để tìm thông tin mới và voice mode.",
+     "sai": {
+      "1": "Cowork, Chrome và Claude Code nằm ở các ngăn cần gói trả phí.",
+      "2": "Còn thiếu gửi ảnh, tệp và tìm web, cũng miễn phí."
+     }
+    },
+    {
+     "cau": "Bạn chụp đơn thuốc gửi Claude và nhờ giải thích. Bước cuối nên làm gì?",
+     "lua_chon": [
+      "Uống theo luôn",
+      "Kiểm lại chỗ quan trọng với dược sĩ hoặc bác sĩ",
+      "Gửi thêm ảnh khác cho chắc"
+     ],
+     "dung": 1,
+     "goi_y": "Hộp \"Thử ngay\" dặn gì sau khi Claude giải thích?",
+     "giai": "Claude giúp hiểu nhanh, nhưng chỗ quan trọng như liều thuốc thì kiểm lại với người có chuyên môn.",
+     "sai": {
+      "0": "AI có thể đọc nhầm chữ hoặc giải thích sai. Chuyện sức khỏe luôn kiểm lại.",
+      "2": "Thêm ảnh không thay được việc kiểm với dược sĩ hay bác sĩ."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Kể cho bạn trong một câu: Claude bản miễn phí dùng được vào những việc gì?",
+    "mau": "Bản miễn phí đã chat, đọc ảnh và tệp, tìm web và nói chuyện bằng giọng; còn tám ngăn nữa như Artifact, Project, Skill để làm việc lớn hơn."
+   },
+   "thu": [
+    "Claude có đọc đúng chữ trên tờ giấy không? So vài con số với bản gốc.",
+    "Chỗ nào chưa rõ thì hỏi tiếp đúng chỗ đó, ví dụ \"dòng thứ ba nghĩa là gì?\""
+   ],
+   "hoi_bit": [
+    "Artifact là gì?",
+    "Project trong Claude là gì?",
+    "Claude miễn phí và trả phí khác gì?"
+   ]
+  },
+  "10-may-hoc": {
+   "doan": {
+    "cau": "Đoán trước nhé: hộp thư làm sao biết thư nào là rác?",
+    "lua_chon": [
+     "Có người ngồi đọc từng thư",
+     "Máy học từ hàng nghìn thư đã dán nhãn rác và thường",
+     "Thư nào dài là rác"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Cách cũ \"viết luật bằng tay\" để lọc thư rác yếu ở đâu?",
+     "lua_chon": [
+      "Kẻ gửi rác chỉ cần đổi cách viết là lọt",
+      "Máy chạy quá chậm",
+      "Luật quá dễ hiểu"
+     ],
+     "dung": 0,
+     "goi_y": "Đoạn \"Viết luật bằng tay\": điều gì xảy ra khi kẻ gửi rác đổi chữ?",
+     "giai": "Luật viết tay chỉ bắt đúng chữ đã ghi, kẻ gửi rác đổi cách viết là lọt. Máy học tự tìm dấu hiệu mới từ ví dụ.",
+     "sai": {
+      "1": "Vấn đề không phải tốc độ mà là luật cứng, dễ bị lách.",
+      "2": "Dễ hiểu không phải là điểm yếu. Điểm yếu là dễ bị lách."
+     }
+    },
+    {
+     "cau": "Bạn muốn chatbot viết thêm caption đúng giọng page của mình. Cách nào hiệu quả nhất?",
+     "lua_chon": [
+      "Tả thật dài giọng văn mình muốn",
+      "Dán hai, ba caption mẫu rồi bảo \"viết thêm theo đúng kiểu này\"",
+      "Bảo nó \"viết hay vào\""
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Bạn cũng dạy AI bằng ví dụ được\" khuyên làm gì?",
+     "giai": "Giống máy học, chatbot bắt chước nhanh nhất qua ví dụ thật, hơn là nghe tả dài.",
+     "sai": {
+      "0": "Tả dài dễ bị hiểu mỗi người một kiểu. Ví dụ thật rõ hơn nhiều.",
+      "2": "\"Hay\" là mơ hồ, AI không biết hay theo kiểu nào của bạn."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho người nhà trong một câu: máy học là gì?",
+    "mau": "Máy học là cho máy xem thật nhiều ví dụ đã dán nhãn để nó tự tìm ra quy luật, thay vì người phải viết từng luật."
+   },
+   "thu": [
+    "Kết quả có giống giọng các mẫu bạn đưa không?",
+    "Chưa giống thì thêm một mẫu nữa và chỉ rõ điểm cần giữ, ví dụ \"câu ngắn, có emoji cuối\"."
+   ],
+   "hoi_bit": [
+    "Few-shot là gì?",
+    "AI học từ dữ liệu thế nào?",
+    "Dữ liệu huấn luyện là gì?"
+   ]
   }
  },
  "tro": {
