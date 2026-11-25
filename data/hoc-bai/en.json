@@ -114,6 +114,291 @@
     "What is few-shot prompting?",
     "How do I make AI answer more briefly?"
    ]
+  },
+  "01-ai-la-gi": {
+   "doan": {
+    "cau": "Take a guess: how do people teach AI?",
+    "lua_chon": [
+     "Write a rule for every situation",
+     "Show the machine lots of examples so it finds the patterns itself",
+     "Have it read a dictionary cover to cover"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Which of these is AI you use every day?",
+     "lua_chon": [
+      "A pocket calculator",
+      "Recommended videos on social media",
+      "Your phone's flashlight"
+     ],
+     "dung": 1,
+     "goi_y": "Think back to \"AI is all around you\": which one has to guess what you like?",
+     "giai": "The app picks videos by learning from what you and many others watched. That's work that used to need a mind.",
+     "sai": {
+      "0": "A calculator just follows fixed math steps. It doesn't learn or guess.",
+      "2": "A flashlight just turns on and off. No thinking needed."
+     }
+    },
+    {
+     "cau": "An AI tells you, very confidently, your tax filing deadline. What should you do?",
+     "lua_chon": [
+      "Trust it, AI is smart",
+      "Check the official website or ask an expert",
+      "Ask the same AI again to be sure"
+     ],
+     "dung": 1,
+     "goi_y": "What does \"Smart, but sometimes wrong\" say about important things?",
+     "giai": "AI is smart but can be wrong while sounding sure. For money and paperwork, always double-check.",
+     "sai": {
+      "0": "Smart doesn't mean never wrong. AI can be wrong and still sound certain.",
+      "2": "Asking the same AI again often gets the same mistake. Check a different source."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Explain to a family member in one sentence: what is AI?",
+    "mau": "AI is a computer that learns from lots of examples to do work that needs a mind, like suggesting videos or writing, but it can still be wrong."
+   },
+   "thu": [
+    "Is the explanation as simple as talking to a 10-year-old?",
+    "Does it match how people in your field use the word? If not, ask again with an example."
+   ],
+   "hoi_bit": [
+    "How is AI different from a regular computer?",
+    "What is generative AI?",
+    "Why is AI sometimes wrong?"
+   ]
+  },
+  "19-token": {
+   "doan": {
+    "cau": "Take a guess: how does AI read your sentence?",
+    "lua_chon": [
+     "Letter by letter, like a person",
+     "It cuts the sentence into small pieces and turns each into a number",
+     "It takes a picture of the sentence"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Why does AI often miscount the letters in a word?",
+     "lua_chon": [
+      "AI can't count",
+      "It sees whole pieces (tokens), and the letters are hidden inside",
+      "The servers are overloaded"
+     ],
+     "dung": 1,
+     "goi_y": "In \"Why AI miscounts letters\": does AI see single letters or whole pieces?",
+     "giai": "AI sees whole pieces, not single letters. Letters tucked inside a piece are easy to miss.",
+     "sai": {
+      "0": "AI can do math. The problem is it doesn't see each letter separately.",
+      "2": "It's not about servers. The error comes from how AI cuts text into pieces."
+     }
+    },
+    {
+     "cau": "You need AI to count the letter \"n\" in a sentence. Which way is more reliable?",
+     "lua_chon": [
+      "Keep asking until you like the number",
+      "Tell it to split the letters out first, then count",
+      "Write a much longer question"
+     ],
+     "dung": 1,
+     "goi_y": "The \"Try it\" box gives a short phrase that helps AI count right.",
+     "giai": "Splitting the letters first makes each letter its own piece, so AI counts more accurately.",
+     "sai": {
+      "0": "Asking again just changes the result at random. It doesn't fix the cause.",
+      "2": "A longer question uses more pieces and still doesn't show each letter."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Explain to a friend in one sentence: what is a token?",
+    "mau": "A token is a small piece AI cuts from your text and turns into a number; AI reads, remembers and charges by pieces, not by letters."
+   },
+   "thu": [
+    "Did the AI really split the letters before counting?",
+    "Still wrong? Ask it to number each letter, then count them yourself."
+   ],
+   "hoi_bit": [
+    "Why do some languages use more tokens?",
+    "What is a context window?",
+    "What is an embedding?"
+   ]
+  },
+  "21-attention": {
+   "doan": {
+    "cau": "Take a guess: in \"The cat didn't jump over the wall because it was too high\", how does AI know \"it\" is the wall?",
+    "lua_chon": [
+     "It looks up \"it\" in a dictionary",
+     "Each word looks at the other words and scores which one relates most",
+     "It always picks the nearest noun"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "What does attention help AI do?",
+     "lua_chon": [
+      "Remember all your chats forever",
+      "Understand a word from the words around it",
+      "Read faster by skipping words"
+     ],
+     "dung": 1,
+     "goi_y": "Think of \"Threads of attention\": what does each word look at and score?",
+     "giai": "Each word looks at every other word, scores which matter most, and so gets the meaning right in context.",
+     "sai": {
+      "0": "Attention works within the text being read, not as long-term memory.",
+      "2": "AI doesn't skip words. All words look at each other, over many layers."
+     }
+    },
+    {
+     "cau": "You send AI a long message with your most important request in the middle. How should you fix it?",
+     "lua_chon": [
+      "Put the main request first and repeat it at the end",
+      "Write the whole message in capitals",
+      "Send the same message again"
+     ],
+     "dung": 0,
+     "goi_y": "In \"Important lines get buried in the middle\": where do lines get missed most?",
+     "giai": "Lines in the middle of a long text get missed more than those at the start or end. Put it first, repeat it last, use bullet points.",
+     "sai": {
+      "1": "If everything is in capitals, nothing stands out.",
+      "2": "Sending it again leaves the key line buried in the middle."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Give a friend one sentence of advice: how do you write a long request so AI doesn't miss things?",
+    "mau": "Put the most important thing first, repeat it at the end and split ideas into bullet points, because AI tends to miss lines buried in the middle."
+   },
+   "thu": [
+    "Is the answer in the language and under the length you asked for?",
+    "If not, move that request to the first line and repeat it on the last."
+   ],
+   "hoi_bit": [
+    "What is a Transformer?",
+    "Why does AI forget instructions halfway?",
+    "What is a context window?"
+   ]
+  },
+  "72-ai-cam-cong-cu": {
+   "doan": {
+    "cau": "Take a guess: where does AI get tomorrow's weather from?",
+    "lua_chon": [
+     "It looks out of a window",
+     "It writes a request slip, the app asks a weather service and brings the result back",
+     "It memorized the whole year's weather"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "What is a tool call?",
+     "lua_chon": [
+      "A slip AI writes to ask to use a tool",
+      "A phone call made by AI",
+      "A kind of virus in the app"
+     ],
+     "dung": 0,
+     "goi_y": "In \"AI can only write\": when it needs outside information, what does AI write?",
+     "giai": "AI can only write text, so it writes a request slip. The app reads the slip and does the real work.",
+     "sai": {
+      "1": "AI doesn't make phone calls. \"Call\" here means calling a tool with a written slip.",
+      "2": "A tool call is a normal part of how AI works, not malware."
+     }
+    },
+    {
+     "cau": "AI wants to send an email for you. Who decides whether it gets sent?",
+     "lua_chon": [
+      "The AI, since it wrote the slip",
+      "The app, and a good app asks you first",
+      "The person receiving the email"
+     ],
+     "dung": 1,
+     "goi_y": "In \"The app holds the power\": what can AI actually do?",
+     "giai": "AI only writes slips. The app decides, and a good app stops to ask you before sending email or paying.",
+     "sai": {
+      "0": "Writing a slip isn't doing it. The app is what presses the real button.",
+      "2": "The recipient has no say in whether it's sent."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Explain to a family member in one sentence: how does AI know today's news?",
+    "mau": "AI doesn't go online by itself; it writes a slip asking to use a tool, the app fetches the result, so for important actions the app should ask me first."
+   },
+   "thu": [
+    "Did you see the small \"searching\" line? That's the slip.",
+    "Does the answer show a source and time? If not, ask for the source."
+   ],
+   "hoi_bit": [
+    "What is MCP?",
+    "What is an AI agent?",
+    "Can AI pay for things on my behalf?"
+   ]
+  },
+  "73-mcp-cong-chung": {
+   "doan": {
+    "cau": "Take a guess: MCP is like which everyday thing?",
+    "lua_chon": [
+     "A USB-C port that many devices share",
+     "A new chat app",
+     "A Wi-Fi password"
+    ],
+    "dung": 0,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Before MCP, how many connections did it take to link 5 AI apps with 10 tools?",
+     "lua_chon": [
+      "15",
+      "50",
+      "10"
+     ],
+     "dung": 1,
+     "goi_y": "In \"Five AIs, ten tools\": each AI has to connect to each tool separately.",
+     "giai": "Each AI connects to each tool on its own: 5 times 10 is 50 connections, and each one breaks on its own.",
+     "sai": {
+      "0": "Adding gives 15, but every AI and tool pair needs its own link, so you multiply.",
+      "2": "10 covers only one AI. With 5 AIs, each needs all 10."
+     }
+    },
+    {
+     "cau": "You switch from Claude to another AI that supports MCP. What happens to your Drive and calendar connections?",
+     "lua_chon": [
+      "They're gone, start over",
+      "They still work, because a tool built as an MCP server once plugs into many apps",
+      "They only work if you pay extra"
+     ],
+     "dung": 1,
+     "goi_y": "What does \"Build once, use everywhere\" say about switching AIs?",
+     "giai": "MCP is an open standard. A tool with an MCP server plugs into any AI app that supports MCP.",
+     "sai": {
+      "0": "That was life before MCP. A shared standard keeps connections when you switch.",
+      "2": "MCP is open and free for anyone to use, not a paid add-on."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Explain to a friend in one sentence: what is MCP?",
+    "mau": "MCP is like USB-C for AI: a tool builds one standard port once, and any AI app that supports it can plug in."
+   },
+   "thu": [
+    "Where are connections in your AI app: Settings, or the plus button in the chat box?",
+    "Can't find them? Ask the AI itself: \"What connectors do you have?\""
+   ],
+   "hoi_bit": [
+    "What is an MCP server?",
+    "What are connectors in Claude?",
+    "What is tool calling?"
+   ]
   }
  },
  "lo_trinh_goi_y": {

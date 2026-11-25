@@ -114,6 +114,291 @@
     "Few-shot là gì?",
     "Làm sao để AI trả lời ngắn hơn?"
    ]
+  },
+  "01-ai-la-gi": {
+   "doan": {
+    "cau": "Đoán trước nhé: người ta dạy AI bằng cách nào?",
+    "lua_chon": [
+     "Viết sẵn từng luật cho mọi tình huống",
+     "Cho máy xem thật nhiều ví dụ để tự rút ra quy luật",
+     "Cho máy đọc từ điển từ đầu tới cuối"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Cái nào sau đây là AI mà bạn dùng hằng ngày?",
+     "lua_chon": [
+      "Máy tính bỏ túi cộng trừ nhân chia",
+      "Video gợi ý trên mạng xã hội",
+      "Đèn pin trên điện thoại"
+     ],
+     "dung": 1,
+     "goi_y": "Nhớ lại đoạn \"AI ở quanh bạn\": việc nào máy phải tự đoán bạn thích gì?",
+     "giai": "Máy chọn video bằng cách học từ những gì bạn và nhiều người đã xem. Đó là việc vốn cần trí óc.",
+     "sai": {
+      "0": "Máy tính bỏ túi chỉ làm theo phép tính viết sẵn, không học hay đoán gì.",
+      "2": "Đèn pin chỉ bật tắt theo nút bấm, không cần trí óc."
+     }
+    },
+    {
+     "cau": "AI trả lời rất chắc chắn về hạn nộp thuế của bạn. Bạn nên làm gì?",
+     "lua_chon": [
+      "Tin luôn, vì AI rất giỏi",
+      "Kiểm lại ở trang chính thức hoặc hỏi người có chuyên môn",
+      "Hỏi lại AI cùng câu đó cho chắc"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Giỏi nhưng có lúc sai\" dặn gì với việc quan trọng?",
+     "giai": "AI giỏi nhưng có lúc sai rất tự tin. Việc quan trọng như tiền bạc, giấy tờ thì luôn kiểm lại.",
+     "sai": {
+      "0": "Giỏi không có nghĩa là không sai. AI có thể sai mà giọng vẫn rất chắc.",
+      "2": "Hỏi lại cùng một AI dễ nhận lại cùng cái sai. Cần kiểm ở nguồn khác."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho người nhà trong một câu: AI là gì?",
+    "mau": "AI là máy tính học từ thật nhiều ví dụ để làm việc vốn cần trí óc, như gợi ý video hay viết chữ, nhưng có lúc vẫn sai."
+   },
+   "thu": [
+    "Lời giải thích có dễ hiểu như nói với học sinh lớp năm không?",
+    "Nghĩa có khớp với cách người trong nghề bạn dùng từ đó không? Chưa khớp thì hỏi lại kèm ví dụ."
+   ],
+   "hoi_bit": [
+    "AI khác máy tính thường ở đâu?",
+    "Generative AI là gì?",
+    "Vì sao AI có lúc sai?"
+   ]
+  },
+  "19-token": {
+   "doan": {
+    "cau": "Đoán trước nhé: AI đọc câu của bạn như thế nào?",
+    "lua_chon": [
+     "Đọc từng chữ cái như người",
+     "Cắt câu thành mảnh nhỏ rồi đổi mỗi mảnh thành số",
+     "Chụp ảnh câu rồi nhìn hình"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Vì sao AI hay đếm sai số chữ cái trong một từ?",
+     "lua_chon": [
+      "Vì AI không biết đếm",
+      "Vì nó nhìn cả mảnh (token), chữ cái nằm khuất bên trong",
+      "Vì máy chủ bị quá tải"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Vì sao AI đếm chữ sai\": AI nhìn từng chữ hay nhìn cả mảnh?",
+     "giai": "AI không nhìn từng chữ cái mà nhìn cả mảnh. Chữ cái khuất trong mảnh nên dễ bị đếm sót.",
+     "sai": {
+      "0": "AI tính toán được. Cái khó là nó không thấy từng chữ cái riêng lẻ.",
+      "2": "Không liên quan tới máy chủ. Lỗi đến từ cách AI cắt câu thành mảnh."
+     }
+    },
+    {
+     "cau": "Bạn cần AI đếm có bao nhiêu chữ \"n\" trong một câu. Cách nào chắc hơn?",
+     "lua_chon": [
+      "Hỏi đi hỏi lại tới khi ra số ưng ý",
+      "Bảo AI tách từng chữ ra rồi mới đếm",
+      "Viết câu hỏi thật dài cho AI hiểu kỹ"
+     ],
+     "dung": 1,
+     "goi_y": "Hộp \"Thử ngay\" của bài gợi ý một câu ngắn để AI đếm đúng hơn.",
+     "giai": "Tách từng chữ ra trước thì mỗi chữ thành một mảnh riêng, AI đếm chính xác hơn.",
+     "sai": {
+      "0": "Hỏi lại nhiều lần chỉ đổi kết quả ngẫu nhiên, không sửa gốc của lỗi.",
+      "2": "Viết dài làm tốn thêm mảnh mà không giúp AI thấy từng chữ cái."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho bạn trong một câu: token là gì?",
+    "mau": "Token là mảnh nhỏ AI cắt từ câu của bạn rồi đổi thành số; AI đọc, nhớ và tính tiền theo mảnh chứ không theo chữ cái."
+   },
+   "thu": [
+    "AI có thật sự tách từng chữ ra trước khi đếm không?",
+    "Còn sai thì bảo nó đánh số từng chữ, rồi tự đếm lại bằng mắt."
+   ],
+   "hoi_bit": [
+    "Vì sao tiếng Việt tốn token hơn tiếng Anh?",
+    "Context window là gì?",
+    "Embedding là gì?"
+   ]
+  },
+  "21-attention": {
+   "doan": {
+    "cau": "Đoán trước nhé: trong câu \"Con mèo không nhảy qua bức tường vì nó quá cao\", AI làm sao biết \"nó\" là bức tường?",
+    "lua_chon": [
+     "Nó tra từ điển chữ \"nó\"",
+     "Mỗi từ nhìn sang các từ khác và chấm xem từ nào liên quan nhất",
+     "Nó luôn chọn danh từ gần nhất"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Cơ chế chú ý (attention) giúp AI làm gì?",
+     "lua_chon": [
+      "Nhớ mãi mọi cuộc chat của bạn",
+      "Hiểu nghĩa một từ dựa vào các từ đứng quanh nó",
+      "Đọc nhanh hơn bằng cách bỏ bớt từ"
+     ],
+     "dung": 1,
+     "goi_y": "Nhớ đoạn \"Những sợi chỉ chú ý\": mỗi từ nhìn sang đâu và chấm điểm gì?",
+     "giai": "Mỗi từ nhìn mọi từ khác trong câu, chấm từ nào liên quan nhất, nhờ vậy hiểu đúng nghĩa theo ngữ cảnh.",
+     "sai": {
+      "0": "Chú ý chỉ diễn ra trong đoạn đang đọc, không phải trí nhớ lâu dài.",
+      "2": "AI không bỏ từ. Mọi từ cùng nhìn nhau, lặp lại qua nhiều lớp."
+     }
+    },
+    {
+     "cau": "Bạn gửi AI một tin dài, yêu cầu quan trọng nhất nằm giữa đoạn. Nên sửa thế nào?",
+     "lua_chon": [
+      "Đặt yêu cầu chính ở đầu và nhắc lại ở cuối",
+      "Viết hoa cả đoạn cho AI chú ý",
+      "Gửi lại y nguyên lần nữa"
+     ],
+     "dung": 0,
+     "goi_y": "Đoạn \"Câu quan trọng bị chôn giữa\": câu ở đâu dễ bị bỏ sót nhất?",
+     "giai": "Câu ở giữa đoạn dài dễ bị bỏ sót hơn câu ở đầu hay cuối. Đặt ở đầu, nhắc ở cuối, tách ý bằng gạch đầu dòng.",
+     "sai": {
+      "1": "Viết hoa cả đoạn thì không câu nào nổi bật hơn câu nào.",
+      "2": "Gửi lại y nguyên thì câu quan trọng vẫn nằm lọt thỏm ở giữa."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Khuyên bạn trong một câu: viết yêu cầu dài cho AI thế nào để nó không bỏ sót?",
+    "mau": "Đặt điều quan trọng nhất ở đầu, nhắc lại ở cuối và tách ý bằng gạch đầu dòng, vì AI dễ lơ câu nằm giữa đoạn dài."
+   },
+   "thu": [
+    "Câu trả lời có đúng tiếng Việt và dưới 100 chữ như bạn ghi không?",
+    "Chưa đúng thì đưa yêu cầu đó lên dòng đầu và nhắc lại ở dòng cuối."
+   ],
+   "hoi_bit": [
+    "Transformer là gì?",
+    "Vì sao AI quên yêu cầu giữa chừng?",
+    "Context window là gì?"
+   ]
+  },
+  "72-ai-cam-cong-cu": {
+   "doan": {
+    "cau": "Đoán trước nhé: AI lấy tin thời tiết ngày mai từ đâu?",
+    "lua_chon": [
+     "Nó tự nhìn ra cửa sổ",
+     "Nó viết phiếu yêu cầu, ứng dụng đi hỏi dịch vụ thời tiết rồi đưa kết quả lại",
+     "Nó nhớ sẵn thời tiết của cả năm"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Tool call là gì?",
+     "lua_chon": [
+      "Tờ phiếu AI viết ra để xin dùng một công cụ",
+      "Cuộc gọi điện thoại của AI",
+      "Một loại virus trong ứng dụng"
+     ],
+     "dung": 0,
+     "goi_y": "Đoạn \"AI chỉ biết viết\": khi cần thông tin bên ngoài, AI viết ra cái gì?",
+     "giai": "AI chỉ biết viết chữ, nên nó viết một tờ phiếu yêu cầu. Ứng dụng đọc phiếu và làm việc thật.",
+     "sai": {
+      "1": "AI không gọi điện. \"Call\" ở đây là gọi tới một công cụ bằng phiếu viết.",
+      "2": "Tool call là cách làm bình thường của AI, không phải phần mềm độc hại."
+     }
+    },
+    {
+     "cau": "AI muốn gửi email thay bạn. Ai quyết định có gửi hay không?",
+     "lua_chon": [
+      "AI tự quyết, vì nó viết phiếu",
+      "Ứng dụng, và ứng dụng tốt sẽ hỏi bạn trước",
+      "Người nhận email"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Quyền nằm ở ứng dụng\": AI chỉ làm được gì?",
+     "giai": "AI chỉ viết phiếu. Quyền làm hay không nằm ở ứng dụng, việc gửi email hay trả tiền thì ứng dụng tốt sẽ dừng lại hỏi bạn.",
+     "sai": {
+      "0": "Viết phiếu chưa phải là làm. Ứng dụng mới là bên bấm nút thật.",
+      "2": "Người nhận không tham gia vào việc quyết định gửi."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho người nhà trong một câu: sao AI biết được tin của hôm nay?",
+    "mau": "AI không tự lên mạng mà viết phiếu xin dùng công cụ, ứng dụng đi tìm rồi đưa kết quả lại, nên việc quan trọng ứng dụng phải hỏi mình trước."
+   },
+   "thu": [
+    "Bạn có thấy dòng chữ nhỏ \"đang tìm kiếm\" không? Đó là tờ phiếu.",
+    "Câu trả lời có ghi nguồn và giờ cập nhật không? Không có thì hỏi lại nguồn."
+   ],
+   "hoi_bit": [
+    "MCP là gì?",
+    "AI agent là gì?",
+    "AI có tự trả tiền thay mình được không?"
+   ]
+  },
+  "73-mcp-cong-chung": {
+   "doan": {
+    "cau": "Đoán trước nhé: MCP giống với thứ gì quen thuộc?",
+    "lua_chon": [
+     "Cổng USB-C dùng chung cho nhiều máy",
+     "Một ứng dụng chat mới",
+     "Mật khẩu Wi-Fi"
+    ],
+    "dung": 0,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Trước khi có MCP, nối 5 ứng dụng AI với 10 công cụ cần bao nhiêu đường nối?",
+     "lua_chon": [
+      "15",
+      "50",
+      "10"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Năm AI, mười công cụ\": mỗi AI phải nối riêng với từng công cụ.",
+     "giai": "Mỗi AI nối riêng với mỗi công cụ: 5 nhân 10 là 50 đường nối, hỏng cái nào sửa cái đó.",
+     "sai": {
+      "0": "Cộng lại là 15, nhưng mỗi cặp AI và công cụ cần một đường riêng nên phải nhân.",
+      "2": "10 chỉ đủ cho một AI. Có 5 AI, mỗi cái cần đủ 10 đường."
+     }
+    },
+    {
+     "cau": "Bạn đổi từ Claude sang một AI khác cũng hỗ trợ MCP. Các kết nối Drive, lịch của bạn thì sao?",
+     "lua_chon": [
+      "Mất hết, phải làm lại từ đầu",
+      "Vẫn dùng được, vì công cụ làm MCP server một lần là cắm được nhiều nơi",
+      "Chỉ dùng được nếu trả thêm tiền"
+     ],
+     "dung": 1,
+     "goi_y": "Đoạn \"Làm một lần, dùng nhiều nơi\" nói gì khi đổi sang AI khác?",
+     "giai": "MCP là chuẩn mở. Công cụ có MCP server thì ứng dụng AI nào hỗ trợ MCP cũng cắm vào được.",
+     "sai": {
+      "0": "Đó là chuyện trước khi có MCP. Chuẩn chung giúp kết nối vẫn còn khi đổi AI.",
+      "2": "MCP là chuẩn mở, ai cũng dùng được, không phải gói trả phí."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Giải thích cho bạn trong một câu: MCP là gì?",
+    "mau": "MCP giống cổng USB-C cho AI: công cụ làm một cổng chuẩn một lần là ứng dụng AI nào hỗ trợ cũng cắm vào dùng được."
+   },
+   "thu": [
+    "Phần kết nối nằm ở đâu trong ứng dụng bạn dùng: Cài đặt, hay nút dấu cộng trong ô chat?",
+    "Không thấy thì gõ hỏi chính AI đó: \"Bạn có những connector nào?\""
+   ],
+   "hoi_bit": [
+    "MCP server là gì?",
+    "Connector trong Claude là gì?",
+    "Tool calling là gì?"
+   ]
   }
  },
  "tro": {

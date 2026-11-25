@@ -2,6 +2,8 @@
 data/hoc-bai.json và data/en/hoc-bai.json (trang bài tải file này khi mở, không cần tạo lại bai/*.html).
 
     python3 scripts/tao_hoc_bai.py
+    python3 scripts/tao_hoc_bai.py --thieu     # chỉ in các bài chưa có phần học (để audit, viết thêm), không ghi file
+    python3 scripts/tao_hoc_bai.py --noi-dung 07-chatbot-doan-chu [en]   # in dàn ý bài (id mục, tiêu đề, lời) để viết câu hỏi
 
 Kiểm: bài có thật (cả bai/ và en/bai/), đoạn lo_o có trong bài, đáp án đúng nằm trong danh sách, mỗi đáp án sai có
 giải thích, bản tiếng Anh đủ bài và cùng số lựa chọn. Thẻ "Thử 60 giây" (tro) chỉ ghi cho bài chưa có khối trò chơi
@@ -83,6 +85,19 @@ def cau_on(lg):
     return ra
 
 
+def noi_dung(ten, lg="vi"):
+    import html as H, re
+    t = (R / ("en/bai" if lg == "en" else "bai") / (ten + ".html")).read_text(encoding="utf-8")
+    t = t[t.find("<article"):t.find('<div class="post-end">')]
+    for m in re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>|<p[^>]*>(.*?)</p>', t, re.S):
+        chu = H.unescape(re.sub(r"<[^>]+>", "", m.group(2) or m.group(3) or "")).strip()
+        if chu: print(f"\n[{m.group(1)}] {chu}" if m.group(1) else "  " + chu)
+
+
+if "--noi-dung" in sys.argv:
+    a = sys.argv[sys.argv.index("--noi-dung") + 1:]
+    noi_dung(a[0], a[1] if len(a) > 1 else "vi"); sys.exit(0)
+
 VI, EN = doc("data/hoc-bai/vi.json"), doc("data/hoc-bai/en.json")
 for ten, b in VI["bai"].items():
     kiem_bai("vi", ten, b, None)
@@ -93,6 +108,12 @@ for ten, b in EN["bai"].items():
 for lg, src in (("vi", VI), ("en", EN)):
     if sorted(src.get("lo_trinh_goi_y", {})) != [str(i) for i in range(1, 8)]: loi.append(f"{lg}: lo_trinh_goi_y phải đủ 7 ngày")
 
+tat_ca = sorted(f.stem for f in (R / "bai").glob("*.html"))
+thieu = [t for t in tat_ca if t not in VI["bai"]]
+if "--thieu" in sys.argv:
+    print(f"{len(tat_ca) - len(thieu)}/{len(tat_ca)} bài có phần học. Còn thiếu {len(thieu)} bài:")
+    print("\n".join(thieu)); sys.exit(0)
+
 tro_vi, tro_en = the_tro("vi"), the_tro("en")
 if loi:
     print("\n".join("LỖI " + x for x in loi)); sys.exit(1)
@@ -101,4 +122,5 @@ GHI = "Tự tạo bởi scripts/tao_hoc_bai.py từ data/hoc-bai/{lg}.json. Đ�
 for lg, src, tro, dich in (("vi", VI, tro_vi, "data/hoc-bai.json"), ("en", EN, tro_en, "data/en/hoc-bai.json")):
     (R / dich).write_text(json.dumps({"_ghi_chu": GHI.format(lg=lg), "bai": src["bai"], "tro": tro,
                                       "lo_trinh_goi_y": src["lo_trinh_goi_y"], "on": cau_on(lg)}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-print(f"data/hoc-bai.json: {len(VI['bai'])} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây")
+print(f"data/hoc-bai.json: {len(VI['bai'])}/{len(tat_ca)} bài có câu hỏi, {len(tro_vi)} bài thêm Thử 60 giây")
+if thieu: print(f"Còn {len(thieu)} bài chưa có phần học (xem: python3 scripts/tao_hoc_bai.py --thieu)")
