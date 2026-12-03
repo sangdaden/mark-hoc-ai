@@ -203,3 +203,12 @@
     gui("loi-js", { loi: (cho + String(e.message || "")).slice(0, 200), file: file || "trong-trang" });
   });
 })();
+
+/* Icon tự vẽ thay emoji (luật §5s, 29/11/2026): nạp icon-ve.js nằm cùng thư mục với file này, giữ nguyên ?v=. */
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src) return;
+  var s = document.createElement("script");
+  s.src = me.src.replace(/theo-doi\.js/, "icon-ve.js");
+  document.head.appendChild(s);
+})();

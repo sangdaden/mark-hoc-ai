@@ -151,4 +151,9 @@
       });
     });
   });
+
+  // Phần học trong bài (hoc-bai.js, data/hoc-bai.json): đoán trước, kiểm nhanh, nói lại, "Đã thử chưa?", Ôn nhanh, Thử 60 giây
+  var hb = document.createElement("script");
+  hb.src = goc + "hoc-bai.js" + (me && me.src.indexOf("?") > 0 ? me.src.slice(me.src.indexOf("?")) : "");
+  document.head.appendChild(hb);
 })();
