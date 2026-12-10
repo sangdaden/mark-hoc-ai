@@ -10,6 +10,7 @@ Mỗi file:
       "bo_neu_an": true  bỏ qua bước này khi chỗ của nó không hiện (vd. ngăn trạm bị ẩn khi trò mở trong trang bài)
       vi/en: lời Bit, có thể thêm dấu nhấn (huong-dan.js dựng thành thẻ, lồng nhau được):
             **đậm**, *nghiêng*, [[tên nút]], !!lưu ý!! (cam đỏ), ++mẹo, điều tốt++ (xanh lá)
+  "tu_mo": false  không tự mở lần đầu, chỉ mở khi bấm nút Cách chơi (vd. Trạm chống lừa đảo)
   hoặc "nhom": [ {"id": "cat-manh", "khi": "#tram-cat-manh", "buoc": [...]}, ... ]
       trang nhiều trạm: nhóm đầu tiên có "khi" đang hiện là nhóm dùng; mỗi nhóm tự mở ở lần đầu vào trạm đó.
 """
@@ -35,6 +36,8 @@ def du_lieu(ten, lg):
         return None
     d = json.loads(f.read_text(encoding="utf-8"))
     kq = {"ten": ten}
+    if d.get("tu_mo") is False:
+        kq["tu_mo"] = False
     if "nhom" in d:
         kq["nhom"] = [{"id": g["id"], "khi": g["khi"], "buoc": _buoc(g["buoc"], lg)} for g in d["nhom"]]
     else:

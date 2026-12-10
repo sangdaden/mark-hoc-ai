@@ -340,7 +340,7 @@
     the.innerHTML = "";
     var dau = el("div", "cg-the-dau");
     var kh = el("span", "cg-the-khien");
-    kh.innerHTML = '<svg class="ic" aria-hidden="true"><use href="' + D.p + 'assets/icons.svg#i-shield-check"/></svg>';
+    kh.innerHTML = '<svg class="ic" aria-hidden="true"><use href="' + D.p + 'assets/icons.svg#i-check"/></svg>';
     dau.appendChild(kh);
     var tt = el("div");
     tt.appendChild(el("b", null, N.the.h));

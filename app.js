@@ -14,8 +14,8 @@
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
     soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word or ask Bit above.",
     vxTieuDe: "Just watched a Mark video?", vxDan: "Type the number shown on the video to open its 1-minute lesson.", vxO: "Video number",
-    vxMo: "Open lesson", vxKhong: n => "Video #" + n + " has no lesson here yet. Try the quick quiz below.",
-    vxBai: n => "Lesson for video #" + n, vxDoc: "Read the 1-minute lesson ›", vxQuiz: "10-question quiz (2 min)", vxGame: "Play the AI game", vxDong: "Close",
+    vxMo: "Open lesson", vxKhong: n => "Video #" + n + " has no lesson here yet. Try the quick quiz below.", vxMoi: n => "Video #" + n + " is a new channel video, its lesson is not on the site yet.", vxXemKenh: "Watch it on YouTube ›",
+    vxBai: n => "Lesson for video #" + n, vxDoc: "Read the 1-minute lesson ›", vxQuiz: "Quick quiz (2 min)", vxGame: "Play the AI game", vxDong: "Close",
     vxNho: "Hi, I'm Mark!", vxTikTok: "Just watched Mark on TikTok?", vxAnToan: "Worried about AI scams? Try one in 2 minutes", vxTrang: "Just look around the site ›",
     at: { nhan: "Online safety for the whole family", tieuDe: "AI scams: learn to spot them before you meet one", tram: "Open the AI scam help desk ›",
       dan: "Fake voices, fake video calls, fake texts. Three 2-minute games and short videos to watch with your family.",
@@ -32,8 +32,8 @@
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
     soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn hoặc hỏi Bit ở trên.",
     vxTieuDe: "Vừa xem video của Mark?", vxDan: "Gõ số in trên video để mở bài học 1 phút của video đó.", vxO: "Số video",
-    vxMo: "Mở bài", vxKhong: n => "Video #" + n + " chưa có bài trên trang. Thử bài kiểm tra nhanh bên dưới nhé.",
-    vxBai: n => "Bài của video #" + n, vxDoc: "Đọc bài 1 phút ›", vxQuiz: "Kiểm tra 10 câu (2 phút)", vxGame: "Chơi game học AI", vxDong: "Đóng",
+    vxMo: "Mở bài", vxKhong: n => "Video #" + n + " chưa có bài trên trang. Thử bài kiểm tra nhanh bên dưới nhé.", vxMoi: n => "Video #" + n + " là video mới trên kênh, bài trên trang chưa làm xong.", vxXemKenh: "Xem trên YouTube ›",
+    vxBai: n => "Bài của video #" + n, vxDoc: "Đọc bài 1 phút ›", vxQuiz: "Kiểm tra nhanh (2 phút)", vxGame: "Chơi game học AI", vxDong: "Đóng",
     vxNho: "Chào bạn, mình là Mark!", vxTikTok: "Vừa xem Mark trên TikTok?", vxAnToan: "Đang lo lừa đảo bằng AI? Thử nhận ra trong 2 phút", vxTrang: "Mình chỉ muốn xem trang ›",
     at: { nhan: "An toàn số cho cả nhà", tieuDe: "Lừa đảo bằng AI: tập nhận ra trước khi gặp thật", tram: "Vào Trạm chống lừa đảo AI ›",
       dan: "Giọng giả, video call giả, tin nhắn giả. Ba trò chơi 2 phút và các video ngắn để cả nhà cùng xem.",
@@ -158,7 +158,7 @@
   };
   const at = document.getElementById("an-toan");
   if (at) {
-    at.innerHTML = '<div class="at-dau"><div><p class="eyebrow">' + ic("shield-check") + S.at.nhan + '</p><h2 id="an-toan-h">' + S.at.tieuDe + '</h2><p class="at-dan">' + S.at.dan +
+    at.innerHTML = '<div class="at-dau"><div><p class="eyebrow">' + ic("chong-lua-dao") + S.at.nhan + '</p><h2 id="an-toan-h">' + S.at.tieuDe + '</h2><p class="at-dan">' + S.at.dan +
       '</p></div><a class="btn btn-yt" href="tram-chong-lua-dao.html" data-at="tram">' + S.at.tram + '</a></div><div class="at-hang">' +
       AT_TRO.map((t, i) => theTro(t, i)).join("") + AT_VIDEO.map(theVideo).join("") + "</div>";
     at.hidden = false;
@@ -191,9 +191,17 @@
       if (coBai(so)) {
         if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "go-so", so: String(so), nguon: nguon || "khac" });
         location.href = baiLink(bySo[so].v);
+      } else baoKhong(so);
+    };
+    // L4 (audit 10/12/2026): số lớn hơn mọi bài đang có là video mới của kênh (#400 trở lên): chỉ đường sang YouTube thay vì báo cụt
+    const soLon = Math.max(...Object.keys(bySo).map(Number));
+    const baoKhong = so => {
+      if (so > soLon && kenh.youtube) {
+        bao.innerHTML = esc(S.vxMoi(so)) + ' <a href="' + esc(kenh.youtube.split("?")[0] + "/videos") + '" target="_blank" rel="noopener">' + S.vxXemKenh + "</a>";
+        if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "so-moi", so: String(so), nguon: nguon || "khac" });
       } else bao.textContent = S.vxKhong(so);
     };
-    if (vSo) bao.textContent = S.vxKhong(vSo);
+    if (vSo) baoKhong(vSo);
     vx.querySelector(".vx-tim").addEventListener("submit", e => {
       e.preventDefault();
       const so = parseInt(vx.querySelector("#vx-so").value, 10);

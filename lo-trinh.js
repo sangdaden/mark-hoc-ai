@@ -7,7 +7,7 @@
   const KHOA = "mhai-lo-trinh";
   const S = EN ? {
     tienDo: (a, b) => a + "/" + b + " days done", dung: "Correct!", sai: "Not quite. Rewatch the videos and try another answer.",
-    xong: "Done", conLai: n => "Finish all 7 days to unlock a certificate with your name. " + n + (n === 1 ? " day" : " days") + " to go.",
+    xong: "Done", conLai: n => "Finish all 7 days to get a certificate with your name. " + n + (n === 1 ? " day" : " days") + " to go.",
     moKhoa: "You finished all 7 days! Type your name to make your certificate.", canTen: "Please type your name first.",
     dangVe: "Drawing…", taoLai: "Make it again", tao: "Make my certificate", anh: n => "Certificate of completion for " + n,
     chep: "Link copied. Paste it into a message to share.", chepTay: "Copy this to share: ",
@@ -16,7 +16,7 @@
     saiGoiY: "Not quite. Hint: ", dapAn: c => "The answer is: " + c + ". Read why below, then mark the day done.", mo: n => "Open day " + n, gon: n => "Collapse day " + n
   } : {
     tienDo: (a, b) => "Đã xong " + a + "/" + b + " ngày", dung: "Chính xác!", sai: "Chưa đúng. Xem lại video rồi chọn đáp án khác nhé.",
-    xong: "Đã xong", conLai: n => "Hoàn thành đủ 7 ngày để mở khóa giấy chứng nhận có tên bạn. Còn " + n + " ngày nữa.",
+    xong: "Đã xong", conLai: n => "Xong đủ 7 ngày là nhận giấy chứng nhận có tên bạn. Còn " + n + " ngày nữa.",
     moKhoa: "Bạn đã xong cả 7 ngày! Gõ tên để tạo giấy chứng nhận.", canTen: "Bạn gõ tên trước nhé.",
     dangVe: "Đang vẽ…", taoLai: "Tạo lại", tao: "Tạo giấy chứng nhận", anh: n => "Giấy chứng nhận hoàn thành của " + n,
     chep: "Đã chép link, dán vào tin nhắn để chia sẻ.", chepTay: "Chép đoạn này để chia sẻ: ",

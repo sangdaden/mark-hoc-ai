@@ -3,7 +3,9 @@
    <script type="application/json" id="huong-dan-du-lieu"> và nạp file này. Mỗi bước chỉ cần "chon": một bộ chọn CSS
    của chỗ cần chỉ (vd. ".ld-chon"), không cần tọa độ: file này tự làm tối trang, soi sáng chỗ đó và đặt lời Bit cạnh nó.
    Chỗ đó chưa hiện (trò chưa tới bước ấy) thì lời Bit nằm giữa màn hình; bước có "bo_neu_an" thì bỏ qua luôn.
-   Lần đầu vào mỗi trò (hoặc mỗi trạm, xem "nhom") tự mở; nút "Cách chơi" mở lại bất cứ lúc nào. */
+   Lần đầu vào mỗi trò (hoặc mỗi trạm, xem "nhom") tự mở; nút "Cách chơi" mở lại bất cứ lúc nào.
+   "tu_mo": false thì không tự mở (Trạm chống lừa đảo: người đang hoảng cần bấm ngay, audit L1 10/12/2026).
+   Chỗ đang được soi sáng bấm được xuyên qua lớp tối; bấm vào đó là người xem đã tự làm, nên hướng dẫn đóng lại. */
 (function () {
   "use strict";
   var du = document.getElementById("huong-dan-du-lieu");
@@ -128,6 +130,11 @@
     });
     // Chạm ra ngoài hộp: không làm gì (tránh lỡ tay bấm vào trò chơi phía sau)
     lop.addEventListener("click", function (e) { if (e.target === lop || e.target === soi) nutTiep.focus(); });
+    // Chỗ được soi nằm trong một lỗ của lớp tối (clip-path trong ve()), nên bấm được. Bấm vào đó = đã làm theo lời Bit: đóng hướng dẫn
+    document.addEventListener("click", function (e) {
+      if (!lop || lop.hidden || !chi || lop.contains(e.target)) return;
+      if (chi.contains(e.target)) setTimeout(dong, 0);
+    }, true);
     window.addEventListener("resize", ve);
     window.addEventListener("scroll", ve, { passive: true });
     try { if (window.parent !== window) window.parent.addEventListener("scroll", ve, { passive: true }); } catch (e) {}
@@ -213,6 +220,7 @@
     bong.style.width = bw + "px";
     var bh = bong.offsetHeight, x, y;
     if (!chi || !hien(chi)) {
+      lop.style.clipPath = "";
       soi.hidden = true;
       x = (k.w - bw) / 2;
       y = hep ? k.top + k.h - bh - 12 : k.top + Math.max(12, (k.h - bh) / 2);
@@ -223,6 +231,9 @@
       soi.style.top = (r.top - pad) + "px";
       soi.style.width = (r.width + pad * 2) + "px";
       soi.style.height = (r.height + pad * 2) + "px";
+      // Khoét lỗ đúng chỗ được soi để bấm xuyên qua được (evenodd: khung ngoài trừ khung trong)
+      var L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), R = r.right + pad, B = r.bottom + pad;
+      lop.style.clipPath = "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, " + L + "px " + T + "px, " + L + "px " + B + "px, " + R + "px " + B + "px, " + R + "px " + T + "px, " + L + "px " + T + "px)";
       if (hep) {
         // Điện thoại: lời Bit nằm dưới chỗ được soi nếu vừa, không thì sát đáy màn hình
         x = 12;
@@ -285,6 +296,7 @@
   function tuMo() {
     if (lop && !lop.hidden) return;
     var g = nhomHienTai();
+    if (D.tu_mo === false) return;
     if (g.buoc && g.buoc.length && !doc(khoa(g))) mo(g);
   }
 

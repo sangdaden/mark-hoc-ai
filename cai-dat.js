@@ -74,7 +74,10 @@
     const lk = (f, chu, icon) => '<a href="' + gocNgu + f + '"' + (tenTrang === f ? ' aria-current="page"' : "") + ">" + (icon ? ic(icon) + "<span>" + chu + "</span>" : chu) + "</a>";
     const mui = '<svg class="nav-drop-mui" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     // Trạm chống lừa đảo có nút riêng "Chống lừa đảo" nên ở trang trạm chỉ nút đó sáng, nhóm Thực hành không sáng theo (Sang 10/12/2026)
-    const nhom = (ten, icon, ds) => '<details class="nav-drop"><summary' + (ds.some(x => x[0] === tenTrang && x[0] !== "tram-chong-lua-dao.html") ? ' class="is-cur"' : "") + ">" + ic(icon) + "<span>" + ten + "</span>" + mui + '</summary><div class="nav-drop-ds">' +
+    // Trang không nằm trong menu vẫn cho nhóm của nó sáng (audit 10/12/2026, L6): bài học → Học, trò thử nhanh → Thực hành, hỏi đáp lừa đảo → Chống lừa đảo
+    const THU_NHANH = /^(lua-dao-hay-that|cuoc-goi-gia-giong|bit-bat-loi|may-tinh-doi-that|phong-thi-nghiem-[a-z-]+|tach-giong-nhac|nhap-vai|dan-hay-khong|ban-do-ai-an|bo-loc-thien-vi|dong-thoi-gian-ai|du-bao-lu|tho-ghep-cau-lenh|do-in-gia-dinh|ai-choi-game)\.html$/;
+    const thuoc = /\/bai\/[^/]*$/.test(location.pathname) ? "hoc" : THU_NHANH.test(tenTrang) ? "thuc-hanh" : /^hoi-dap-/.test(tenTrang) ? "tram" : "";
+    const nhom = (ten, icon, ds, ma) => '<details class="nav-drop"><summary' + (ma === thuoc || ds.some(x => x[0] === tenTrang && x[0] !== "tram-chong-lua-dao.html") ? ' class="is-cur"' : "") + ">" + ic(icon) + "<span>" + ten + "</span>" + mui + '</summary><div class="nav-drop-ds">' +
       ds.map(x => x[0] ? lk(x[0], x[1]) : '<span class="nav-drop-nhom">' + x[1] + "</span>").join("") + "</div></details>";
     const hoc = [["lo-trinh-7-ngay.html", EN ? "7-day path" : "Lộ trình 7 ngày"], ["lo-trinh-4-tuan.html", EN ? "4-week path" : "Lộ trình 4 tuần"],
       ["lo-trinh-nganh.html", EN ? "Path by field" : "Lộ trình theo ngành"], ["kiem-tra.html", EN ? "Quiz: how well do you know AI?" : "Kiểm tra: bạn hiểu AI tới đâu?"],
@@ -91,8 +94,8 @@
     // Nút Game mở Thế giới game (game.html, Sang chọn 20/10/2026) và sáng cả khi đang ở một trang game (danh sách trong data/game.json)
     const GAME = ["phieu-luu.html", "chan-lua.html", "dem-lai-xe.html", "duong-doan-chu.html"];
     const sangGame = s => GAME.includes(tenTrang) ? s.replace('href="' + gocNgu + 'game.html"', 'href="' + gocNgu + 'game.html" aria-current="page"') : s;
-    navTrang.innerHTML = '<a class="nav-lua" href="' + gocNgu + tram + '"' + (tenTrang === tram ? ' aria-current="page"' : "") + '><span class="nav-lua-tron">' + ic("chong-lua-dao") + "</span><span>" + tenTram + "</span></a>" +
-      nhom(EN ? "Learn" : "Học", "graduation-cap", hoc) + nhom(EN ? "Practice" : "Thực hành", "wrench", thucHanh) +
+    navTrang.innerHTML = '<a class="nav-lua" href="' + gocNgu + tram + '"' + (tenTrang === tram ? ' aria-current="page"' : thuoc === "tram" ? ' aria-current="true"' : "") + '><span class="nav-lua-tron">' + ic("chong-lua-dao") + "</span><span>" + tenTram + "</span></a>" +
+      nhom(EN ? "Learn" : "Học", "graduation-cap", hoc, "hoc") + nhom(EN ? "Practice" : "Thực hành", "wrench", thucHanh, "thuc-hanh") +
       lk("tu-dien.html", EN ? "AI glossary" : "Từ điển AI", "book-a") + sangGame(lk("game.html", "Game", "gamepad")) + lk("bai-bao.html", EN ? "AI papers" : "Bài báo AI", "file-text") + lk("sach.html", EN ? "Free book" : "Sách", "book-open");
     if (batDau) navTrang.prepend(batDau);
     // Máy tính bảng, điện thoại: menu chữ gom vào nút Menu, còn hàng icon vuốt ngang ngay dưới logo để vào nhanh (mục chống lừa đảo đứng đầu)

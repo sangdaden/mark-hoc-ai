@@ -21,16 +21,16 @@
   const loi = (EN ? {
     chu: ["Hi, I'm Bit 👋 New to AI? Click me!", "There are 50 free sample prompts. Click me to download them."],
     bai: ["There's a \"Try it now\" tip at the end. Try it right away so it sticks!", "Found a strange word? I can look it up in the AI glossary."],
-    "tu-dien": ["Type the word you want into the search box, like \"token\".", "Got the words? Now try the 10-question quiz!"],
-    "kiem-tra": ["Pick a quiz and go with your gut. I'll explain each answer right away.", "Score 80% and you unlock a certificate with your name."],
+    "tu-dien": ["Type the word you want into the search box, like \"token\".", "Got the words? Now try one of the quizzes!"],
+    "kiem-tra": ["Pick a quiz and go with your gut. I'll explain each answer right away.", "Score 80% and you get a certificate with your name."],
     "lo-trinh": ["One day at a time: 3 videos, 1 task, 1 question. You've got this!", "Finish all 7 days and I'll help you make a certificate."],
     sach: ["The book is free, no email needed. Just click download!", "Tap a chapter to see what's inside."],
     "hop-tac": ["Want to work with Mark and me? Email us anytime.", "We only talk about things we've really tried."]
   } : {
     chu: ["Chào bạn, mình là Bit 👋 Mới học AI? Bấm vào mình nhé!", "Có 50 prompt mẫu miễn phí đó, bấm mình để tải."],
     bai: ["Cuối bài có mẹo \"Thử ngay\", thử luôn cho nhớ nhé!", "Gặp chữ lạ? Mình tra Từ điển AI giúp bạn."],
-    "tu-dien": ["Gõ chữ cần tra vào ô tìm kiếm, ví dụ \"token\".", "Hiểu chữ rồi thì thử bài kiểm tra 10 câu nhé!"],
-    "kiem-tra": ["Chọn một bộ câu hỏi, cứ trả lời theo cảm giác, mình giải thích ngay.", "Đạt 80% là mở khóa giấy chứng nhận có tên bạn."],
+    "tu-dien": ["Gõ chữ cần tra vào ô tìm kiếm, ví dụ \"token\".", "Hiểu chữ rồi thì thử một bộ kiểm tra nhé!"],
+    "kiem-tra": ["Chọn một bộ câu hỏi, cứ trả lời theo cảm giác, mình giải thích ngay.", "Đạt 80% là nhận giấy chứng nhận có tên bạn."],
     "lo-trinh": ["Mỗi ngày một chút: 3 video, 1 việc, 1 câu hỏi. Bạn làm được mà!", "Xong đủ 7 ngày, mình giúp bạn tạo giấy chứng nhận."],
     sach: ["Sách miễn phí, không cần email. Bấm tải là xong!", "Bấm vào từng chương để xem bên trong có gì."],
     "hop-tac": ["Muốn hợp tác với Mark và mình? Gửi email cho kênh nhé.", "Kênh chỉ giới thiệu thứ đã dùng thử thật."]
@@ -96,7 +96,7 @@
     '<form class="bit-hoi" action="' + hoiUrl + '" role="search"><input name="q" type="search" placeholder="' + T.hoiBit + '" aria-label="' + T.hoiBit + '" autocomplete="off" enterkeyhint="search">' +
     '<button type="submit">' + T.hoiNut + '</button></form><ul>' +
     menu.map(m => '<li><a href="' + m[2] + '"' + (/\.pdf$/.test(m[2]) ? " download" : "") + '>' + ic(m[0]) + esc(m[1]) + "</a></li>").join("") +
-    '</ul><div class="bit-meo"><b>' + ic("lightbulb") + T.meo + '</b><p></p><button type="button" class="bit-meo-khac">' + T.khac + '</button></div>' +
+    '</ul><div class="bit-meo"><b><img class="bit-meo-mat" src="' + hinh("giai-thich") + '" alt="" width="18" height="22">' + T.meo + '</b><p></p><button type="button" class="bit-meo-khac">' + T.khac + '</button></div>' +
     '<div class="bit-kenh" hidden><b>' + T.kenh + "</b></div></div>" +
     '<button class="bit-nut" type="button" aria-label="' + T.mo + '" aria-expanded="false" aria-controls="bit-menu"><img src="' + hinh(MAT) + '" alt="" width="64" height="77"></button>';
   document.body.appendChild(hop);
@@ -114,7 +114,8 @@
   const nut = hop.querySelector(".bit-nut"), anh = nut.querySelector("img");
   const noi = hop.querySelector(".bit-noi"), noiChu = noi.querySelector("p");
   const bang = hop.querySelector(".bit-menu"), meoChu = hop.querySelector(".bit-meo p");
-  let mat = MAT, soLanNoi = 0, henGio = 0;
+  let mat = MAT, soLanNoi = 0, henGio = 0, yNoi = 0;
+  const dt = matchMedia("(max-width: 760px)");
   const doiMat = t => { if (t !== mat) { mat = t; anh.src = hinh(t); } };
   const meoMoi = () => { meoChu.textContent = meo[Math.floor(Math.random() * meo.length)]; };
 
@@ -130,7 +131,9 @@
     hop.classList.add("bit-nay");
     setTimeout(() => hop.classList.remove("bit-nay"), 700);
     clearTimeout(henGio);
-    henGio = setTimeout(anNoi, 9000);
+    // Điện thoại chật: bóng thoại tắt sớm hơn và tắt ngay khi người xem kéo trang để đọc tiếp (audit 10/12/2026, L7)
+    yNoi = scrollY;
+    henGio = setTimeout(anNoi, dt.matches ? 5000 : 9000);
   }
   // Bóng thoại / menu mọc lên trên Bit; nút Đầu trang ở hàng dưới bên trái Bit nên không bị che (style.css)
   function dangNoi() { document.body.classList.toggle("bit-dang-noi", !noi.hidden || !bang.hidden); }
@@ -169,7 +172,6 @@
 
   // Lần 1 sau 6 giây, lần 2 khi đã kéo xuống được nửa trang.
   // Điện thoại: lần 1 đợi tới khi đã kéo qua phần đầu trang để bóng thoại không che các nút ở hero
-  const dt = matchMedia("(max-width: 760px)");
   const quaDau = () => !dt.matches || scrollY > innerHeight * 0.6;
   // NH2 (18/11): điện thoại chật, Bit chỉ tự nói một lần trong cả phiên (mọi trang), máy tính giữ 2 lần mỗi trang
   const noiLan = () => {
@@ -191,6 +193,7 @@
   let yTruoc = scrollY, henHien = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
+    if (dt.matches && !noi.hidden && !ngu && Math.abs(y - yNoi) > 60) anNoi();
     if (dt.matches && y > yTruoc + 4 && bang.hidden && noi.hidden) hop.classList.add("bit-lui");
     else if (y < yTruoc) hop.classList.remove("bit-lui");
     yTruoc = y;

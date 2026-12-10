@@ -8,6 +8,7 @@
     "vay ve a ah u bang khi neu giup gium hoi muon biet ra di roi chua tu den o thu xem nghia nhieu it rat " +
     "the a an is are was what how do does did to of in on for i you my me can could with about and or it this that use using why when which who " +
     "should would please tell explain mean means").split(" "));
+  const NGUONG = 0.6;
   const tach = s => norm(s).match(/[a-z0-9]+/g) || [];
   const goc = w => w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; // prompts -> prompt
   function tuKhoa(s) {
@@ -67,7 +68,20 @@
         theoVideo.set(k, g);
       });
       const ds = [...theoVideo.values()].sort((a, b) => b.s - a.s);
-      return { tu: don, ds };
+      // Độ phủ (audit L2, 10/12/2026): đoạn tốt nhất chứa được bao nhiêu "sức nặng" của câu hỏi, tính theo idf.
+      // Chữ kênh chưa từng nhắc (vd. "hermes") nặng nhất. Phủ dưới NGUONG thì coi như kênh chưa có video về câu này,
+      // thay vì trả một bài chỉ trùng chữ "6" hay "mới".
+      const moi = [...new Set(q.filter(k => !k.includes("_")))];
+      const idfMax = Math.log(1 + (N + 0.5) / 0.5);
+      const nang = k => df.has(k) ? idf(k) : idfMax;
+      const tot = ds[0].doan[0].d.tf;
+      const tong = moi.reduce((a, k) => a + nang(k), 0);
+      // Con số đi sau một tên ("gemini 3", "gpt 6") chỉ tính là trùng khi đoạn có đúng cặp đó, không phải "3 bước"
+      const cap = {};
+      q.forEach(k => { const m = /^([a-z]+)_(\d+)$/.exec(k); if (m && !BO.has(m[1])) cap[m[2]] = k; });
+      const co = k => /^\d+$/.test(k) && cap[k] ? tot.has(cap[k]) : tot.has(k);
+      const phu = tong ? moi.reduce((a, k) => a + (co(k) ? nang(k) : 0), 0) / tong : 0;
+      return { tu: don, ds, phu, yeu: phu < NGUONG, thieu: moi.filter(k => !co(k)) };
     }
     return { hoi, tuKhoa };
   }
@@ -82,12 +96,14 @@
     hoi: "Ask Bit", dangTai: "Bit is reading through all the videos…", loi: "Could not load the data. Please reload the page.",
     khong: q => "Bit hasn't found any video about “" + q + "” yet. Try other words, or ask the community on Discord.",
     trongVideo: "In video", docBai: "Read the full article", xemDoan: "Jump to this part", tuDien: "In the AI glossary",
-    lienQuan: "Other videos that mention it", videoTd: "Videos that explain it", them: "More in this video"
+    lienQuan: "Other videos that mention it", videoTd: "Videos that explain it", them: "More in this video",
+    gan: "Closest matches (not a direct answer):"
   } : {
     hoi: "Hỏi Bit", dangTai: "Bit đang đọc lại các video…", loi: "Không tải được dữ liệu. Bạn tải lại trang giúp nhé.",
     khong: q => "Bit chưa thấy video nào nói về “" + q + "”. Thử hỏi bằng từ khác, hoặc hỏi cộng đồng trên Discord nhé.",
     trongVideo: "Trong video", docBai: "Đọc cả bài", xemDoan: "Tới đúng đoạn này", tuDien: "Trong Từ điển AI",
-    lienQuan: "Video khác cũng nhắc tới", videoTd: "Video giải thích chữ này", them: "Thêm trong video này"
+    lienQuan: "Video khác cũng nhắc tới", videoTd: "Video giải thích chữ này", them: "Thêm trong video này",
+    gan: "Gần nhất Bit tìm được (chưa phải câu trả lời):"
   };
   const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
@@ -133,6 +149,17 @@
     const r = bo.hoi(cau);
     if (!r) {
       kq.innerHTML = '<p class="hb-khong">' + esc(S.khong(cau)) + ' <a href="https://discord.gg/jJjtxhgAsg" target="_blank" rel="noopener">Discord ›</a></p>';
+      return;
+    }
+    const dis = '<p class="hb-khong">' + esc(S.khong(cau)) + ' <a href="https://discord.gg/jJjtxhgAsg" target="_blank" rel="noopener">Discord ›</a></p>';
+    if (r.yeu) {
+      // Câu hỏi có từ quan trọng không video nào nói tới: không đưa đoạn gần giống ra như câu trả lời
+      // Chỉ gợi ý khi còn khớp được một phần đáng kể (khớp mỗi con số "6" thì đừng gợi ý)
+      const gan = r.phu >= 0.3 ? r.ds.slice(0, 3) : [];
+      if (!gan.length) { kq.innerHTML = dis; return; }
+      kq.innerHTML = dis + '<h2 class="hb-lq-h">' + S.gan + '</h2><ul class="hb-lq">' + gan.map(g => g.d.loai === "t"
+        ? '<li><a href="' + nha + "tu-dien.html#" + g.d.id + '"><span class="num">AZ</span><span><b>' + esc(g.d.ten) + '</b><small>' + S.tuDien + '</small></span></a></li>'
+        : '<li><a href="' + toiDoan(g.d.url, g.doan[0].d.noiDung) + '"><span class="num">#' + pad(g.d.so) + '</span><span><b>' + esc(g.d.ten) + '</b><small>' + esc(g.doan[0].d.tieuDe) + '</small></span></a></li>').join("") + "</ul>";
       return;
     }
     const dau = r.ds[0], con = r.ds.slice(1).filter(g => g.d.loai === "v" && g.s >= dau.s * 0.2).slice(0, 5);
