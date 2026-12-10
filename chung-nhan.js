@@ -47,8 +47,8 @@ window.MHAI_CC = (function () {
   // ---------- Chữ trên chứng nhận ----------
   const T = EN ? {
     nhan: { "chu-de": "CERTIFICATE OF COMPLETION · TOPIC", nganh: "CERTIFICATE OF COMPLETION · FIELD", "toan-dien": "CERTIFICATE OF COMPLETION · ALL-ROUND", "thuc-hanh": "PRACTICE CERTIFICATE · SELF-ASSESSED" },
-    ten: { "chu-de": "Topic Certificate of Completion", nganh: "Field Certificate of Completion", "toan-dien": "All-round Certificate of Completion", "thuc-hanh": "Practice Certificate" },
-    toanDien: "Mark học AI all-round", trao: "This certifies that",
+    ten: { "chu-de": "Topic Certificate of Completion", nganh: "Field Certificate of Completion", "toan-dien": "General AI Knowledge Certificate", "thuc-hanh": "Practice Certificate" },
+    toanDien: "General AI knowledge · Mark học AI", trao: "This certifies that",
     mo: {
       "chu-de": (t, s) => "has passed the “" + t + "” quiz with " + s + " correct answers.",
       nganh: (t, s, m) => "has finished the " + t + " learning path (" + m + " videos) and passed the field quiz with " + s + " correct answers.",
@@ -60,8 +60,8 @@ window.MHAI_CC = (function () {
     ngayIn: iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
   } : {
     nhan: { "chu-de": "GIẤY CHỨNG NHẬN · CHỦ ĐỀ", nganh: "GIẤY CHỨNG NHẬN · CHUYÊN NGÀNH", "toan-dien": "GIẤY CHỨNG NHẬN · TOÀN DIỆN", "thuc-hanh": "CHỨNG NHẬN THỰC HÀNH · TỰ ĐÁNH GIÁ" },
-    ten: { "chu-de": "Giấy chứng nhận chủ đề", nganh: "Giấy chứng nhận chuyên ngành", "toan-dien": "Giấy chứng nhận toàn diện", "thuc-hanh": "Giấy chứng nhận thực hành" },
-    toanDien: "Mark học AI toàn diện", trao: "Chứng nhận bạn",
+    ten: { "chu-de": "Giấy chứng nhận chủ đề", nganh: "Giấy chứng nhận chuyên ngành", "toan-dien": "Giấy chứng nhận Kiến thức AI chung", "thuc-hanh": "Giấy chứng nhận thực hành" },
+    toanDien: "Kiến thức AI chung · Mark học AI", trao: "Chứng nhận bạn",
     mo: {
       "chu-de": (t, s) => "đã vượt qua bài kiểm tra “" + t + "” với " + s + " câu đúng.",
       nganh: (t, s, m) => "đã học xong lộ trình " + t + " (" + m + " video) và vượt qua bài kiểm tra ngành với " + s + " câu đúng.",
@@ -183,11 +183,11 @@ window.MHAI_CC = (function () {
   // ---------- Trang chung-nhan.html ----------
   async function trangChungChi(A) {
     const S = EN ? {
-      tenNhan: "Name on your certificates", tenGoi: "Your name", moKhoa: "Unlocked", chuaMo: "Locked",
+      tenNhan: "Name on your certificates", tenGoi: "Your name", moKhoa: "Earned", chuaMo: "Not yet",
       kt: (d, n) => "Quiz: best " + d + "/" + n, ktChua: "Quiz: not taken yet", ktCan: (k, n) => "need " + k + "/" + n,
       lt: (x, m) => "Learning path: " + x + "/" + m + " videos ticked off", lt7: (x, m) => "7-day path: " + x + "/" + m + " days",
       tao: "Make certificate", lamBai: "Take the quiz", moLt: "Open the path", mo7: "Open the 7-day path",
-      nhom: [["toan", "All-round Certificate of Completion", "The big one: finish the 7-day path and pass all 4 general quizzes."],
+      nhom: [["toan", "General AI Knowledge Certificate", "The big one: finish the 7-day path and pass all 4 general quizzes."],
         ["nganh", "Field Certificates of Completion", "Pass the field quiz and tick off every video in that field's learning path."],
         ["thuc-hanh", "Practice Certificates", "Do at least 90% of the stations on a practice page. Self-assessed: it records practice, not an exam."],
         ["chu-de", "Topic Certificates of Completion", "Score 80% or more on any quiz. A perfect score gets the gold badge."],
@@ -197,14 +197,14 @@ window.MHAI_CC = (function () {
       xmTot: (n, ngay) => "This link matches a certificate made on markhocai.com for " + n + " on " + ngay + ". Check that the code on the certificate is the same as the one below.",
       xmLoi: "This verification link is broken or incomplete. Ask the person to copy it again from their certificate page.",
       xmMa: "Verification code: ", anh: (l, n) => l + " for " + n, dong: "Close", xem: "Preview", mau: "Sample: ",
-      mauChu: "Sample. Unlock it to get your name on it and download it.", goTen: "Type your name above to see it on the certificate.", xemTruoc: "Preview. Press “Download PNG” to save it.",
+      mauChu: "Sample. Meet the requirement and it carries your name, ready to download.", goTen: "Type your name above to see it on the certificate.", xemTruoc: "Preview. Press “Download PNG” to save it.",
       cauHoi: n => n + " questions", lienQuan: "Field quiz", tram: (x, n, k) => "Stations done: " + x + "/" + n + (x >= k ? " ✓" : " · need " + k), moTram: "Open the stations"
     } : {
-      tenNhan: "Tên in trên chứng nhận", tenGoi: "Tên của bạn", moKhoa: "Đã mở khóa", chuaMo: "Chưa mở khóa",
+      tenNhan: "Tên in trên chứng nhận", tenGoi: "Tên của bạn", moKhoa: "Đã đạt", chuaMo: "Chưa đạt",
       kt: (d, n) => "Bài kiểm tra: cao nhất " + d + "/" + n, ktChua: "Bài kiểm tra: chưa làm", ktCan: (k, n) => "cần " + k + "/" + n,
       lt: (x, m) => "Lộ trình: đã xem " + x + "/" + m + " video", lt7: (x, m) => "Lộ trình 7 ngày: " + x + "/" + m + " ngày",
       tao: "Tạo giấy chứng nhận", lamBai: "Làm bài kiểm tra", moLt: "Mở lộ trình", mo7: "Mở Lộ trình 7 ngày",
-      nhom: [["toan", "Giấy chứng nhận toàn diện", "Giấy chứng nhận lớn nhất: xong Lộ trình 7 ngày và đạt cả 4 bài kiểm tra kiến thức chung."],
+      nhom: [["toan", "Giấy chứng nhận Kiến thức AI chung", "Giấy chứng nhận lớn nhất: xong Lộ trình 7 ngày và đạt cả 4 bài kiểm tra kiến thức chung."],
         ["nganh", "Giấy chứng nhận chuyên ngành", "Đạt bài kiểm tra ngành và đánh dấu xem hết các video trong lộ trình ngành đó."],
         ["thuc-hanh", "Giấy chứng nhận thực hành", "Làm từ 90% số trạm của một trang thực hành. Đây là giấy tự đánh giá: ghi nhận việc luyện tập, không phải bài thi."],
         ["chu-de", "Giấy chứng nhận chủ đề", "Đạt từ 80% một bộ câu hỏi bất kỳ. Đúng hết thì có huy hiệu vàng Xuất sắc."],
@@ -214,7 +214,7 @@ window.MHAI_CC = (function () {
       xmTot: (n, ngay) => "Link này khớp với một giấy chứng nhận tạo trên markhocai.com cho " + n + ", " + ngay.toLowerCase() + ". Bạn so mã trên giấy với mã bên dưới, trùng là đúng giấy này.",
       xmLoi: "Link xác minh bị hỏng hoặc thiếu. Nhờ người gửi chép lại link từ trang giấy chứng nhận của họ.",
       xmMa: "Mã xác minh: ", anh: (l, n) => l + " của " + n, dong: "Đóng", xem: "Xem trước", mau: "Bản mẫu: ",
-      mauChu: "Bản mẫu. Mở khóa giấy này là có tên bạn và tải về được.", goTen: "Gõ tên ở trên để thấy tên bạn trên giấy.", xemTruoc: "Xem trước. Bấm “Tải ảnh PNG” để lưu về máy.",
+      mauChu: "Bản mẫu. Đạt đủ điều kiện là giấy có tên bạn và tải về được.", goTen: "Gõ tên ở trên để thấy tên bạn trên giấy.", xemTruoc: "Xem trước. Bấm “Tải ảnh PNG” để lưu về máy.",
       cauHoi: n => n + " câu", lienQuan: "Bài kiểm tra ngành", tram: (x, n, k) => "Trạm đã làm: " + x + "/" + n + (x >= k ? " ✓" : " · cần " + k), moTram: "Mở trang thực hành"
     };
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
