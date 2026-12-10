@@ -1531,6 +1531,184 @@
     "lech": "Hours differ by more than one shift, which isn't fair.",
     "xong": "The schedule passes every rule. AI often miscounts hours, so always recount like you just did."
    }
+  },
+  "487-claude-phong-thi-nghiem": {
+   "loai": "kich_ban",
+   "ten": "The virtual lab",
+   "moi": "You run a virtual lab with several sub-assistants. Assign each job, then choose the final step.",
+   "buoc": [
+    {
+     "canh": "Job 1: read a genetic data store of hundreds of terabytes. How do you assign it?",
+     "chon": [
+      {
+       "chu": "Give it to one sub-assistant that only reads data",
+       "tot": true,
+       "phan_hoi": "One clear job per assistant is fast and easy to check."
+      },
+      {
+       "chu": "Give all three jobs to one assistant at once",
+       "tot": false,
+       "phan_hoi": "One assistant doing everything gets muddled. The virtual lab is fast because work is split."
+      },
+      {
+       "chu": "Read every line by hand",
+       "tot": false,
+       "phan_hoi": "Hundreds of terabytes would never get read by hand."
+      }
+     ]
+    },
+    {
+     "canh": "Job 2: pull in information from other sources, such as research papers. What should the assistant return?",
+     "chon": [
+      {
+       "chu": "A short conclusion, no sources needed",
+       "tot": false,
+       "phan_hoi": "Without sources, people can't check it."
+      },
+      {
+       "chu": "Information with sources so people can check it",
+       "tot": true,
+       "phan_hoi": "With sources, experts can open and check each point."
+      },
+      {
+       "chu": "A quick guess to save time",
+       "tot": false,
+       "phan_hoi": "A quick wrong guess sends the whole team the wrong way."
+      }
+     ]
+    },
+    {
+     "canh": "Job 3: an assistant reports a strange pattern in the data. What do you do?",
+     "chon": [
+      {
+       "chu": "Bring it to the lab meeting for the other assistants and real people to review",
+       "tot": true,
+       "phan_hoi": "Putting it together and reviewing it helps sort real patterns from noise."
+      },
+      {
+       "chu": "Call it a discovery and publish now",
+       "tot": false,
+       "phan_hoi": "Nothing is a discovery until someone checks it."
+      },
+      {
+       "chu": "Delete it because it looks odd",
+       "tot": false,
+       "phan_hoi": "A hard-to-see pattern may be exactly what you are looking for."
+      }
+     ]
+    },
+    {
+     "canh": "The assistants have drafted a conclusion for a family. What is the last step?",
+     "chon": [
+      {
+       "chu": "Send it straight to the family",
+       "tot": false,
+       "phan_hoi": "Garvan doesn't do that: AI does not diagnose in place of doctors."
+      },
+      {
+       "chu": "Have another AI assistant check it, then send",
+       "tot": false,
+       "phan_hoi": "That's still AI checking AI. Conclusions for patients need a person to approve them."
+      },
+      {
+       "chu": "Experts review, interpret and approve each conclusion",
+       "tot": true,
+       "phan_hoi": "Just like Garvan: AI works fast, people check."
+      }
+     ]
+    }
+   ],
+   "ket": "The virtual lab is fast because each assistant has one clear job and returns sources to check. The last step is always a person reviewing."
+  },
+  "484-claude-nho-gi-ve-ban": {
+   "loai": "phan_loai",
+   "ten": "True or false: 5 myths",
+   "moi": "Mark each statement true or false. Each one tells you where to check in Settings.",
+   "nhom": [
+    "True",
+    "False"
+   ],
+   "the": [
+    {
+     "chu": "Deleting a chat makes Claude forget everything about you.",
+     "dung": 1,
+     "vi_sao": "False. Memory is a separate store: to make Claude forget, open Memory in Settings and delete that entry."
+    },
+    {
+     "chu": "Memory is on by default even on the free plan.",
+     "dung": 0,
+     "vi_sao": "True. Memory is on by default for Free, Pro and Max. Check it under Memory in Settings."
+    },
+    {
+     "chu": "Turning off the training switch pulls your data out of models already trained.",
+     "dung": 1,
+     "vi_sao": "False. It only applies to future chats. The switch is under Privacy in Settings."
+    },
+    {
+     "chu": "Incognito chats don't go into your history and aren't saved to Memory.",
+     "dung": 0,
+     "vi_sao": "True. Use Incognito for private questions."
+    },
+    {
+     "chu": "At work on a Team or Enterprise plan, the personal training switch still applies.",
+     "dung": 1,
+     "vi_sao": "False. Work plans have their own terms, so ask your admin."
+    }
+   ],
+   "ket": "Four places do four different things: the training switch under Privacy, deleting removes only that chat, Memory entries are deleted one by one, Incognito saves nothing."
+  },
+  "488-chatgpt-dots": {
+   "loai": "phan_loai",
+   "ten": "Does the dot do it, or ask you?",
+   "moi": "Sort each task into the right column, based on what OpenAI has published.",
+   "nhom": [
+    "Dot does it",
+    "Asks you first",
+    "Always you"
+   ],
+   "the": [
+    {
+     "chu": "Watch monthly bills and prices",
+     "dung": 0,
+     "vi_sao": "A dot watches bills, receipts and prices without asking."
+    },
+    {
+     "chu": "Check the calendar and new messages each morning",
+     "dung": 0,
+     "vi_sao": "A dot checks the calendar and messages you have connected."
+    },
+    {
+     "chu": "Draft a payment reminder to a client",
+     "dung": 0,
+     "vi_sao": "A dot drafts on its own. Sending needs your approval."
+    },
+    {
+     "chu": "Tell you when two appointments clash",
+     "dung": 0,
+     "vi_sao": "A dot flags things that need attention."
+    },
+    {
+     "chu": "Send an email to a client",
+     "dung": 1,
+     "vi_sao": "A dot shows you the draft and waits for your approval before sending."
+    },
+    {
+     "chu": "Buy something",
+     "dung": 1,
+     "vi_sao": "OpenAI says you review and approve every purchase."
+    },
+    {
+     "chu": "Ask for a refund when something you bought drops in price",
+     "dung": 1,
+     "vi_sao": "A dot asks you before starting a refund request."
+    },
+    {
+     "chu": "Change an account password",
+     "dung": 2,
+     "vi_sao": "Sensitive tasks like changing a password always stay with you."
+    }
+   ],
+   "ket": "A dot watches, checks and drafts on its own. Sending, buying and refunds need your approval. Changing passwords is always you."
   }
  }
 }

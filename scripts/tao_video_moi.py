@@ -10,6 +10,9 @@ from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
 DATA = json.loads((GOC / "data/video-kenh.json").read_text(encoding="utf-8"))
+# VK2: video đã có bài học trên trang (data/bai-video-moi.json, scripts/tao_bai_video_moi.py)
+BAI = {b["so"]: f'bai/{b["so"]}-{b["slug"]}.html'
+       for b in json.loads((GOC / "data/bai-video-moi.json").read_text(encoding="utf-8"))["bai"]}
 SO_SHORT_DAU = 6
 
 T = {
@@ -19,14 +22,14 @@ T = {
                lead="Video mới đăng trên kênh, mới nhất ở trên. Bài học đầy đủ trên trang sẽ có dần.",
                dai="Video dài", short="Shorts", xem="Xem", them="Xem thêm {} Shorts",
                ngay=lambda d: f"{int(d[8:])}/{int(d[5:7])}/{d[:4]}", cap="Cập nhật {}",
-               tat="Toàn bộ video", ),
+               tat="Toàn bộ video", bai="Học bài này trên trang"),
     "en": dict(title="New videos on the YouTube channel | Mark học AI",
                desc="The latest Mark học AI videos on YouTube, long videos and Shorts, newest first. Videos are in Vietnamese.",
                eyebrow="YouTube channel", h1="New videos on YouTube",
                lead="The channel's latest uploads, newest first. Videos are in Vietnamese; full lessons on the site come later.",
                dai="Long videos", short="Shorts", xem="Watch", them="Show {} more Shorts",
                ngay=lambda d: f"{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7])-1]} {int(d[8:])}, {d[:4]}",
-               cap="Updated {}", tat="All videos"),
+               cap="Updated {}", tat="All videos", bai="Read the lesson on the site"),
 }
 
 
@@ -38,7 +41,9 @@ def dong(v, S, en):
     return (f'<li class="vm-dong"{idv}><a href="{e(v["url"])}" target="_blank" rel="noopener">'
             f'<time datetime="{v["ngay"]}">{S["ngay"](v["ngay"])}</time>'
             f'<span class="vm-ten"{lang}>{so}{e(v["tieu_de"])}</span>'
-            f'<span class="vm-xem">{S["xem"]}<span class="sr"> (YouTube)</span></span></a></li>')
+            f'<span class="vm-xem">{S["xem"]}<span class="sr"> (YouTube)</span></span></a>'
+            + (f'<a class="vm-bai" href="{BAI[v["so"]]}">{S["bai"]} ›</a>' if v.get("so") in BAI else "")
+            + '</li>')
 
 
 def trang(ngon):
