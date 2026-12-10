@@ -98,6 +98,17 @@
   const lienHe = document.getElementById("lien-he");
   if (kenh.email) lienHe.innerHTML = '<b>' + S.hopTac + '</b><a class="btn btn-mail" href="mailto:' + kenh.email + '">' + ic("mail") + kenh.email + '</a><a class="btn" href="hop-tac.html">' + S.mediaKit + "</a>";
   else lienHe.textContent = S.gopY;
+  // TC1 (10/12/2026): trên điện thoại gập "Về kênh" thành một dòng bấm mở; máy tính giữ nguyên
+  const aboutChu = document.querySelector(".about .about-text");
+  if (aboutChu && matchMedia("(max-width: 760px)").matches) {
+    const hop = document.createElement("details"), tom = document.createElement("summary");
+    hop.className = "about-hop";
+    tom.textContent = EN ? "About the channel · Custom explainer videos" : "Về kênh · Nhận làm video theo yêu cầu";
+    hop.appendChild(tom);
+    while (aboutChu.firstChild) hop.appendChild(aboutChu.firstChild);
+    aboutChu.appendChild(hop);
+    hop.addEventListener("toggle", () => { if (hop.open && window.mhaiDo) window.mhaiDo("mo-ve-kenh", {}); });
+  }
 
   const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
