@@ -3464,3 +3464,10 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
 .cc-dong details > .cc-nut { margin-bottom: 14px; }
 @media (max-width: 760px) { .cc-luoi.is-dong { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .cc-dong summary::after { transition: none; } }
+
+/* SG3: Video mẫu trên điện thoại thành hàng vuốt ngang (trước đây 4 video xếp dọc, 4,7 màn) */
+@media (max-width: 520px) {
+  .dv-maus { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; margin-right: calc(-1 * var(--pad, 20px)); padding-right: var(--pad, 20px); }
+  .dv-mau { flex: 0 0 68%; scroll-snap-align: start; }
+  .dv-mau video { max-height: 52vh; width: auto; max-width: 100%; margin: 0 auto; }
+}
