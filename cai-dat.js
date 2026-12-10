@@ -73,7 +73,8 @@
     const batDau = navTrang.querySelector(".nav-start"), yt = navTrang.querySelector(".nav-yt");
     const lk = (f, chu, icon) => '<a href="' + gocNgu + f + '"' + (tenTrang === f ? ' aria-current="page"' : "") + ">" + (icon ? ic(icon) + "<span>" + chu + "</span>" : chu) + "</a>";
     const mui = '<svg class="nav-drop-mui" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    const nhom = (ten, icon, ds) => '<details class="nav-drop"><summary' + (ds.some(x => x[0] === tenTrang) ? ' class="is-cur"' : "") + ">" + ic(icon) + "<span>" + ten + "</span>" + mui + '</summary><div class="nav-drop-ds">' +
+    // Trạm chống lừa đảo có nút riêng "Chống lừa đảo" nên ở trang trạm chỉ nút đó sáng, nhóm Thực hành không sáng theo (Sang 10/12/2026)
+    const nhom = (ten, icon, ds) => '<details class="nav-drop"><summary' + (ds.some(x => x[0] === tenTrang && x[0] !== "tram-chong-lua-dao.html") ? ' class="is-cur"' : "") + ">" + ic(icon) + "<span>" + ten + "</span>" + mui + '</summary><div class="nav-drop-ds">' +
       ds.map(x => x[0] ? lk(x[0], x[1]) : '<span class="nav-drop-nhom">' + x[1] + "</span>").join("") + "</div></details>";
     const hoc = [["lo-trinh-7-ngay.html", EN ? "7-day path" : "Lộ trình 7 ngày"], ["lo-trinh-4-tuan.html", EN ? "4-week path" : "Lộ trình 4 tuần"],
       ["lo-trinh-nganh.html", EN ? "Path by field" : "Lộ trình theo ngành"], ["kiem-tra.html", EN ? "Quiz: how well do you know AI?" : "Kiểm tra: bạn hiểu AI tới đâu?"],

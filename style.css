@@ -3194,7 +3194,7 @@ html body .top, html body .foot-band .foot { max-width: 1240px; }
    Mục "Chống lừa đảo" đứng sau "Bắt đầu" với icon đỏ trong vòng tròn trắng. Từ 1100px trở xuống: hàng icon vuốt ngang .nav-dai dưới logo (cai-dat.js) */
 .nav-lua-tron { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #DC2626; }
 .band .top-links a.nav-lua { color: #fff; font-weight: 700; }
-.band .top-links a.nav-lua:hover { color: #FDE047; }
+.band .top-links a.nav-lua:hover, .band .top-links a.nav-lua[aria-current="page"] { color: #FDE047; }
 .band .top-links a.nav-lua .nav-lua-tron .ic { width: 20px; height: 20px; }
 .nav-dai { display: none; }
 @media (min-width: 1101px) {
