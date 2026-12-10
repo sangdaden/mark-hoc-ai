@@ -104,6 +104,13 @@
       o(tram, tenTram, "chong-lua-dao", "do") + (batDau ? o(batDau.href, EN ? "Start" : "Bắt đầu", "compass") : "") +
       o("lo-trinh-7-ngay.html", EN ? "Learn" : "Học", "graduation-cap") + o("thuc-hanh.html", EN ? "Practice" : "Thực hành", "wrench") + sangGame(o("game.html", "Game", "gamepad")) +
       o("tu-dien.html", EN ? "Glossary" : "Từ điển", "book-a") + o("sach.html", EN ? "Book" : "Sách", "book-open") + "</nav>");
+    // UX2 (10/12): hàng icon rộng hơn khung điện thoại; mép mờ báo còn mục để vuốt, hết mục thì bỏ mờ
+    const navDai = top.querySelector(".nav-dai");
+    if (navDai) {
+      const mo = () => { navDai.classList.toggle("con-phai", navDai.scrollLeft + navDai.clientWidth < navDai.scrollWidth - 2); navDai.classList.toggle("con-trai", navDai.scrollLeft > 2); };
+      navDai.addEventListener("scroll", mo, { passive: true }); addEventListener("resize", mo); requestAnimationFrame(mo);
+      const dang = navDai.querySelector('[aria-current]'); if (dang && dang.offsetLeft + dang.offsetWidth > navDai.clientWidth) navDai.scrollLeft = dang.offsetLeft - 12;
+    }
     if (yt) {
       navTrang.append(yt);
       const ytTron = yt.cloneNode(true);
@@ -224,7 +231,7 @@
     '<nav class="foot-nghe" aria-label="' + (EN ? "AI for each job" : "AI cho từng nghề") + '"><span class="foot-nghe-h">' + (EN ? "AI for each job" : "AI cho từng nghề") + "</span>" +
     [["ai-hoc-sinh.html", EN ? "Students" : "Học sinh"], ["ai-van-phong.html", EN ? "Civil servants" : "Công chức"], ["ai-y-te.html", EN ? "Healthcare" : "Y tế"],
       ["ai-giao-vien.html", EN ? "Teachers" : "Giáo viên"], ["ai-gia-dinh.html", EN ? "Families" : "Gia đình"], ["ai-ban-hang.html", EN ? "Sellers" : "Bán hàng"]].map(x => lk(x[0], x[1])).join("") +
-    lk("nghe-cua-ban.html", (EN ? "Your job" : "Nghề của bạn") + " →").replace("<a ", '<a class="foot-nghe-cuoi" ') + "</nav>" +
+    lk("nghe-cua-ban.html", (EN ? "Your job" : "Nghề của bạn") + " ›").replace("<a ", '<a class="foot-nghe-cuoi" ') + "</nav>" +
     '<div class="foot-cuoi"><span>© 2026 Mark học AI</span><span>' + lk("quyen-rieng-tu.html", EN ? "Privacy" : "Quyền riêng tư") + " · " + lk("dieu-khoan.html", EN ? "Terms" : "Điều khoản") +
     ' · <a href="mailto:markhocai@gmail.com">markhocai@gmail.com</a></span></div>';
   foot.textContent = "";
@@ -253,6 +260,30 @@
   addEventListener("resize", xep);
   new ResizeObserver(xep).observe(band);
   nhac();
+  // UX3 (10/12/2026): nút nổi (↑ ↓, Bit) nhường chỗ khi bên dưới là nút bấm hay đáp án của trang (bài kiểm tra, trò chơi),
+  // để không đè lên "Câu tiếp theo", "Làm lại"... Bit đang mở menu hoặc đang nói thì giữ nguyên. Chỉ tính nút và ô nhập, không tính thẻ link (trang chủ có rất nhiều thẻ link).
+  const CHAM = "button, input, select, textarea, label, summary, [role=button], a.btn";
+  let henNhuong = 0;
+  const nhuong = () => {
+    henNhuong = 0;
+    if (document.body.classList.contains("bit-dang-noi")) return htmlEl.classList.remove("noi-nhuong");
+    let co = false;
+    document.querySelectorAll(".to-top:not([hidden]), .bit-tl .bit-nut, .bit-tl > button").forEach(n => {
+      if (co) return;
+      const r = n.getBoundingClientRect();
+      if (!r.width) return;
+      for (const [x, y] of [[r.left + 4, r.top + r.height / 2], [r.right - 4, r.top + r.height / 2], [r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]]) {
+        const ds = document.elementsFromPoint(x, y);
+        if (ds.some(e => !e.closest(".to-top, .bit-tl") && e.closest(CHAM) && e.closest("main, .band, section, article"))) { co = true; break; }
+      }
+    });
+    htmlEl.classList.toggle("noi-nhuong", co);
+  };
+  const xepNhuong = () => { if (!henNhuong) henNhuong = setTimeout(nhuong, 120); };
+  addEventListener("scroll", xepNhuong, { passive: true });
+  addEventListener("resize", xepNhuong);
+  document.addEventListener("click", () => setTimeout(nhuong, 400));
+  setTimeout(nhuong, 800);
 })();
 
 // Link "Bỏ qua tới nội dung" cho người dùng bàn phím và trình đọc màn hình: nhảy qua thanh đầu trang tới tiêu đề trang

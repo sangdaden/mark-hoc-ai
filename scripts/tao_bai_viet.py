@@ -152,7 +152,7 @@ def doc_mo_ta(thu_muc):
 KHONG_PHAI_PROMPT = {75, 77, 80, 200}
 
 def doc_prompt(thu_muc, so):
-    """Prompt mẫu để nút "Sao chép prompt" chép: dòng sau "...chép dùng ngay:" trong tieu-de-mo-ta.md,
+    """Prompt mẫu để nút "Chép prompt" chép: dòng sau "...chép dùng ngay:" trong tieu-de-mo-ta.md,
     không có thì các câu trong ngoặc kép (từ 5 chữ) ở dòng "Thử ngay"/"Áp dụng ngay". Không có gì thì trả về chuỗi rỗng."""
     if so in KHONG_PHAI_PROMPT:
         return ""
@@ -536,7 +536,7 @@ def khoi_prompt(so, prompt, p):
     if not prompt:
         return ""
     return (f'\n  <p class="try-prompt" id="prompt-{so}">{esc(prompt)}</p>'
-            f'\n  <button class="btn copy-btn" type="button" data-chep="prompt-{so}" hidden>{ic(p, "copy")}{t("Sao chép prompt", "Copy prompt")}</button>')
+            f'\n  <button class="btn copy-btn" type="button" data-chep="prompt-{so}" hidden>{ic(p, "copy")}{t("Chép prompt", "Copy prompt")}</button>')
 
 # ---------- bài viết ----------
 def noi_dung_vi(v):
@@ -1159,8 +1159,9 @@ def tao_kiem_tra():
     static = "\n".join(f'<li><p><b>{esc(c["cau"])}</b></p><p>{esc(dap_an_kt(c))}. {esc(c["giai_thich"])}</p></li>' for c in dau["cau_hoi"])
     main = f"""<main class="quiz-wrap">
 <section class="kt-bo" id="kt-bo" aria-labelledby="kt-bo-h">
-  <div class="kt-bo-dau"><h2 id="kt-bo-h">{t("Chọn bộ câu hỏi", "Pick a quiz")}</h2><span class="kt-bo-nut"><a class="btn" href="phieu-luu.html">{t("Chơi game Mark phiêu lưu", "Play Mark's Adventure")}</a><a class="btn" href="chung-nhan.html">{ic(p, "award")}{t("Giấy chứng nhận của bạn", "Your certificates")}</a></span></div>
+  <div class="kt-bo-dau"><h2 id="kt-bo-h">{t("Chọn bộ câu hỏi", "Pick a quiz")}</h2></div>
   {nhom}
+  <p class="kt-bo-nut kt-bo-cuoi"><a class="btn" href="phieu-luu.html">{t("Chơi game Mark phiêu lưu", "Play Mark's Adventure")}</a><a class="btn" href="chung-nhan.html">{ic(p, "award")}{t("Giấy chứng nhận của bạn", "Your certificates")}</a></p>
   <noscript><p>{t(f"Trang này cần JavaScript để chấm điểm. Đáp án bộ “{esc(dau['ten'])}”:", f"This page needs JavaScript to score your answers. Answers to “{esc(dau['ten'])}”:")}</p><ol class="quiz-static">{static}</ol></noscript>
 </section>
 <section class="quiz" id="quiz" aria-live="polite" hidden>
@@ -1926,7 +1927,7 @@ def tao_ghep_cau_lenh():
         "manh": t("Mảnh để ghép", "Pieces to add"), "huong": t("Chạm vào mảnh để thêm vào câu lệnh, chạm lần nữa để bỏ ra. Chỉ chọn mảnh thật sự giúp AI hiểu đúng ý.", "Tap a piece to add it to the prompt, tap again to remove it. Only pick pieces that really help the AI."),
         "gui": t("Gửi cho AI", "Send to AI"), "ai": t("AI trả lời", "AI answers"), "sua": t("Sửa câu lệnh", "Edit prompt"),
         "tiep": t("Việc tiếp theo", "Next task"), "xem_ket": t("Xem kết quả", "See your result"), "xem_video": t("Xem video", "Watch video"),
-        "chep": t("Chép câu lệnh", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"),
+        "chep": t("Chép prompt", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"),
         "muc": {"tho": t("Câu trả lời chung chung", "A generic answer"), "kha": t("Khá hơn rồi, còn thiếu chút", "Better, still missing something"), "tot": t("Đúng ý luôn!", "Spot on!")},
         "co": t("Mảnh bạn đã dùng", "Pieces you used"), "thieu": t("Còn thiếu", "Still missing"), "bay": t("Mảnh nên bỏ", "Pieces to drop"),
         "bay_loai": {"mo-ho": t("Mơ hồ", "Vague"), "nguoc": t("Làm kết quả tệ đi", "Makes it worse"), "nguy": t("Không nên giao cho AI", "Don't hand this to AI"), "lo-du-lieu": t("Lộ dữ liệu riêng tư", "Leaks private data")},
@@ -2405,7 +2406,7 @@ def tao_may_tinh():
         "dong": {k: chu(v) for k, v in D["nhan_dong"].items()},
         "cong_thuc": t("Công thức", "Formula"), "nguon": t("Nguồn số liệu", "Sources"), "vi_du": t("Số trong ô là số ví dụ của video. Thay bằng số của bạn.", "The numbers in the boxes are the video's examples. Swap in your own."),
         "xem_video": t("Xem video", "Watch video"), "sap_ra": t("Video sắp ra", "Video coming soon"),
-        "chep": t("Chép câu lệnh", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"), "prompt_h": t("Nhờ AI kiểm lại cho số thật của bạn", "Ask AI to check it with your real numbers"),
+        "chep": t("Chép prompt", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"), "prompt_h": t("Nhờ AI kiểm lại cho số thật của bạn", "Ask AI to check it with your real numbers"),
         "prompt_meo": t("AI đoán chữ chứ không bấm máy tính, nên nhờ nó viết công thức rồi để bảng tính tự cộng.", "AI predicts words, it doesn't calculate, so have it write formulas and let the spreadsheet add up."),
         "d": "đ", "nam": t("năm", "year"), "thang": t("tháng", "months"), "thang1": t("tháng", "month"),
         # điện nước
@@ -2617,7 +2618,7 @@ def tao_lam_theo():
             nut.append(f'<a class="btn" href="{p}{D["notebook"]}" download>{ic(p, "download")}{t("Tải notebook", "Download the notebook")} <small class="btn-sub">.ipynb</small></a>')
         buoc = "".join(f"<li>{esc(b[L])}</li>" for b in v["buoc"])
         pr = "".join(f'<div class="lt-prompt"><h4>{esc(x["nhan"][L])}</h4><p class="try-prompt" id="prompt-{v["so"]}-{i}">{esc(x[L])}</p>'
-                     f'<button class="btn copy-btn" type="button" data-chep="prompt-{v["so"]}-{i}" hidden>{ic(p, "copy")}{t("Sao chép prompt", "Copy prompt")}</button></div>'
+                     f'<button class="btn copy-btn" type="button" data-chep="prompt-{v["so"]}-{i}" hidden>{ic(p, "copy")}{t("Chép prompt", "Copy prompt")}</button></div>'
                      for i, x in enumerate(v["prompt"]))
         khoi.append(f"""<section class="book-sec" id="{v["id"]}" aria-labelledby="{v["id"]}-h">
 <p class="sec-chip">Video {v["so"]}</p>

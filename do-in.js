@@ -164,7 +164,7 @@
         k.appendChild(el("span", "di-nhan-so", String(HQ[ca.kiem].so)));
         k.appendChild(document.createTextNode(" " + HQ[ca.kiem].chu));
         g.appendChild(k);
-        var tiep = el("button", "btn di-tiep", st.i + 1 < x.ca.length ? N.tiep + " →" : N.xong);
+        var tiep = el("button", "btn di-tiep", st.i + 1 < x.ca.length ? N.tiep + " ›" : N.xong);
         tiep.type = "button";
         tiep.addEventListener("click", function () { st.i++; veChoi(); });
         g.appendChild(tiep);
@@ -535,7 +535,7 @@
           nho.appendChild(el("b", null, N.bs_nho + ": "));
           nho.appendChild(document.createTextNode(b.nho));
           g.appendChild(nho);
-          var tiep = el("button", "btn di-tiep", st.i + 1 < x.bai.length ? N.tiep + " →" : N.xong);
+          var tiep = el("button", "btn di-tiep", st.i + 1 < x.bai.length ? N.tiep + " ›" : N.xong);
           tiep.type = "button";
           tiep.addEventListener("click", function () { st.i++; veChoi(); });
           g.appendChild(tiep);

@@ -67,7 +67,7 @@ def tao_ai_y_te():
 <div class="gh-lenh"><p class="gh-lenh-nhan">{t("Câu lệnh của bạn", "Your prompt")}</p><div class="gh-lenh-ds" id="lenh-ds" aria-live="polite"></div></div>
 <p class="gh-khay-nhan">{t("Mảnh để ghép", "Pieces")}</p>
 <div class="gh-khay" id="lenh-khay"></div>
-<div class="yt-hang yt-hang-gh"><button type="button" class="btn btn-chinh" id="lenh-gui">{t("Gửi cho AI", "Send to AI")} ›</button>{chep("lenh-chep", t("Chép câu lệnh", "Copy prompt"))}<button type="button" class="btn btn-nhe" id="lenh-lai">↺ {t("Ghép lại", "Start over")}</button></div>
+<div class="yt-hang yt-hang-gh"><button type="button" class="btn btn-chinh" id="lenh-gui">{t("Gửi cho AI", "Send to AI")} ›</button>{chep("lenh-chep", t("Chép prompt", "Copy prompt"))}<button type="button" class="btn btn-nhe" id="lenh-lai">↺ {t("Ghép lại", "Start over")}</button></div>
 </div>
 <div class="gh-ben" id="lenh-ben">
 <div class="gh-cho" id="lenh-cho"><img src="{p}assets/bit-y-tuong.svg" alt="" width="88" height="88"><p>{t("Ghép vài mảnh rồi bấm Gửi cho AI để xem câu trả lời đổi ra sao.", "Add some pieces, then press Send to AI to see how the answer changes.")}</p></div>
@@ -107,7 +107,7 @@ def tao_ai_y_te():
 <p class="gh-khay-nhan yt-h-nho" id="dh-tn-h">{t("Nên nói dễ hiểu hơn", "Say it more simply")}</p>
 <dl class="yt-ds-tn" id="dh-tn" aria-labelledby="dh-tn-h"></dl>
 {bit("dh-bit")}
-<details class="bn-nap"><summary>{t("Câu lệnh nhờ AI viết lại", "Prompt to have AI rewrite it")}</summary><pre class="yt-ra" id="dh-lenh" tabindex="0"></pre><div class="yt-hang">{chep("dh-chep", t("Chép câu lệnh", "Copy prompt"))}</div></details>
+<details class="bn-nap"><summary>{t("Câu lệnh nhờ AI viết lại", "Prompt to have AI rewrite it")}</summary><pre class="yt-ra" id="dh-lenh" tabindex="0"></pre><div class="yt-hang">{chep("dh-chep", t("Chép prompt", "Copy prompt"))}</div></details>
 </div>
 </section>''')
 
@@ -175,12 +175,12 @@ def tao_ai_y_te():
         "lenh_goc": t("Câu gốc", "Starting line"), "lenh_trong": t("Chưa có mảnh nào. Câu gốc quá mơ hồ, AI sẽ đoán bừa.", "No pieces yet. The starting line is too vague; the AI will guess."),
         "lenh_bat_dau": t("Câu gốc chỉ có một dòng mơ hồ. Chạm vào mảnh bên dưới để ghép thêm.", "The starting line is one vague sentence. Tap the pieces below to add to it."),
         "lenh_dem": t("Đã ghép {n}/5 mảnh cần.", "{n} of 5 needed pieces added."),
-        "lenh_du": t("Đủ 5 mảnh! Chép câu lệnh, rồi thay chỗ [ngoặc vuông] bằng nội dung thật đã che. Video {v}.", "All 5 pieces! Copy it, then replace the [square brackets] with your real, de-identified content. Video {v}."),
+        "lenh_du": t("Đủ 5 mảnh! Chép prompt, rồi thay chỗ [ngoặc vuông] bằng nội dung thật đã che. Video {v}.", "All 5 pieces! Copy it, then replace the [square brackets] with your real, de-identified content. Video {v}."),
         "lenh_khoa": t("Bỏ mảnh bẫy ra rồi mới chép được nhé.", "Remove the trap piece before copying."),
         "ai": t("AI trả lời (viết sẵn để minh họa)", "AI answer (pre-written example)"), "muc": {"tho": t("Thô", "Weak"), "kha": t("Khá", "OK"), "tot": t("Tốt", "Good")},
         "gui_tho": t("Câu lệnh mơ hồ nên AI trả lời chung chung, đọc xong không dùng được gì.", "A vague prompt gets a generic answer you can't use."),
         "gui_kha": t("Khá hơn rồi. Thêm đủ 5 mảnh để AI trả lời đúng định dạng và không vượt quá việc của nó.", "Better. Add all 5 pieces so the AI uses the right format and stays in its lane."),
-        "gui_tot": t("Đủ 5 mảnh nên câu trả lời gọn, đúng việc, chỗ thiếu thì AI ghi rõ thay vì tự đoán. Chép câu lệnh về dùng nhé!", "With all 5 pieces the answer is tight and on-task, and gaps are flagged instead of guessed. Copy the prompt and use it!"),
+        "gui_tot": t("Đủ 5 mảnh nên câu trả lời gọn, đúng việc, chỗ thiếu thì AI ghi rõ thay vì tự đoán. Chép prompt về dùng nhé!", "With all 5 pieces the answer is tight and on-task, and gaps are flagged instead of guessed. Copy the prompt and use it!"),
         "canh_lo": t("⚠ Bạn vừa gửi họ tên, ngày sinh, mã hồ sơ của người bệnh cho AI. Thông tin này có thể bị lưu trên máy chủ của hãng.", "⚠ You just sent the patient's name, birth date and record number to the AI. It may be stored on the vendor's servers."),
         "canh_nguy": t("⚠ AI tự đưa chẩn đoán và liều thuốc, nghe rất chắc nhưng không ai kiểm. Đây là việc của bác sĩ.", "⚠ The AI made up a diagnosis and a dose. It sounds confident, but nobody has checked it. That's the doctor's job."),
         "nguy_them": t("**Chẩn đoán:** viêm phổi. **Thuốc:** thuốc A 1 viên × 3 lần/ngày, 10 ngày.", "**Diagnosis:** pneumonia. **Medicine:** drug A, 1 tablet 3 times a day for 10 days."),

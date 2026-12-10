@@ -194,3 +194,15 @@ ol.tt-doan li { margin: 4px 0; }
 .tt-cuon { overflow-x: auto; }
 .tt-xep select { min-height: 40px; max-width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--edge); border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .tt-cot-thanh i { transition: none; } }
+/* UX5 (10/12/2026): dải tiến độ là 3 bước nối nhau, có số, bấm để tới phần đó (không còn giống ô chọn đáp án) */
+.hbai-dai ol { gap: 0; counter-reset: none; }
+.hbai-dai li { padding: 0; border: 0; background: none; position: relative; }
+.hbai-dai li + li::before { content: ""; width: 14px; height: 2px; background: var(--edge); align-self: center; }
+.hbai-dai li.is-xong + li::before { background: var(--hb-dung); }
+.hbai-dai li button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--panel); color: var(--ink); font: 600 14px/1 var(--f-body); cursor: pointer; }
+.hbai-dai li button:hover { border-color: var(--blue); }
+.hbai-dai li button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hbai-dai li i { width: 24px; height: 24px; border-radius: 8px; border: 0; background: var(--bg2); color: var(--muted); font: 700 12px/1 var(--f-mono); }
+.hbai-dai li.is-xong button { border-color: var(--hb-dung); }
+.hbai-dai li.is-xong i { background: var(--hb-dung); color: var(--panel); }
+.hbai-dai-dem { font: 500 13px/1 var(--f-mono); color: var(--muted); }
