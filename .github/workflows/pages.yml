@@ -14,9 +14,24 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  # C2 (audit 10/12/2026): lịch chạy hằng đêm chỉ dựng lại khi hôm nay (hoặc hôm qua, phòng GitHub chạy trễ) có bài báo
+  # đổi trạng thái (ngày video lên hoặc ngày mở). Ngày khác thì dừng ở đây, khỏi đăng lại cả trang vô ích.
+  xet:
+    runs-on: ubuntu-latest
+    outputs:
+      can: ${{ steps.xet.outputs.can }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+      - id: xet
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "can=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 scripts/xet_bai_bao_doi_ngay.py >> "$GITHUB_OUTPUT"
   # Tách dựng và đăng thành hai job (mẫu chuẩn của GitHub): deploy-pages gọi ngay sau
   # upload trong cùng job hay thấy "Found 0 artifact(s)" vì API danh sách artifact chưa kịp cập nhật.
   build:
+    needs: xet
+    if: needs.xet.outputs.can == '1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
