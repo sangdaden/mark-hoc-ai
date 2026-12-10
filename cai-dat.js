@@ -380,3 +380,9 @@
   new MutationObserver(() => { if (!cho) cho = requestAnimationFrame(() => { cho = 0; quet(); }); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
 })();
+
+// SG4 (Sang duyệt 10/12): khối <details data-gon-dt> mở sẵn trên máy tính, gập lại trên điện thoại để trang ngắn hơn
+(function () {
+  if (!matchMedia("(max-width: 760px)").matches) return;
+  [].slice.call(document.querySelectorAll("details[data-gon-dt]")).forEach(function (d) { d.open = false; });
+})();

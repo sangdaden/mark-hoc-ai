@@ -3471,3 +3471,15 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
   .dv-mau { flex: 0 0 68%; scroll-snap-align: start; }
   .dv-mau video { max-height: 52vh; width: auto; max-width: 100%; margin: 0 auto; }
 }
+
+/* SG4: mục gập trên điện thoại (hop-tac Các hình thức hợp tác, workshop Đăng ký) */
+.rules-hop, .sp-qr-hop { margin-top: 6px; }
+.rules-hop > summary, .sp-qr-hop > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--blue-chu, #1D4ED8); list-style: none; }
+.rules-hop > summary::-webkit-details-marker, .sp-qr-hop > summary::-webkit-details-marker { display: none; }
+.rules-hop > summary::after, .sp-qr-hop > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px; }
+.rules-hop[open] > summary::after, .sp-qr-hop[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+@media (min-width: 761px) { .rules-hop[open] > summary, .sp-qr-hop[open] > summary { display: none; } }
+@media (max-width: 520px) {
+  .sp-thes.sp-thes-3 { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
+  .sp-thes-3 .sp-the { flex: 0 0 78%; scroll-snap-align: start; }
+}
