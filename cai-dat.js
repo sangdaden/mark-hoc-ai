@@ -326,7 +326,7 @@
   const TEN = { markhocai: "Mark học AI", markovutrukhac: EN ? "Mark in Another Universe" : "Mark Ở Vũ Trụ Khác" };
   const LA_YT = /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i;
   const LA_KENH = /^https?:\/\/(www\.|m\.)?youtube\.com\/@([\w.-]+)\/?(\?(?!.*sub_confirmation)[^#]*)?(#.*)?$/i;
-  const BO_QUA = ".yt-play, .row-link, .ltn-v a";
+  const BO_QUA = ".yt-play, .row-link, .ltn-v a, .vm-dong > a";
   const nut = (lop, chu, kenh) => {
     const a = document.createElement("a");
     a.className = "nut-dk" + (lop ? " " + lop : "");
