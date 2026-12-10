@@ -15,3 +15,23 @@
     a.classList.toggle("is-xong", xong >= tong);
   });
 })();
+
+// SG1 (Sang duyệt 10/12): trên điện thoại mỗi nhóm hiện 2 trò đầu (một hàng 2 cột; Sang chọn 3, đổi thành 2 vì 3 trò để lẻ một hàng, vẫn còn 9,3 màn), nút "Xem thêm N trò" mở phần còn lại. Máy tính vẫn hiện đủ (CSS chỉ ẩn dưới 760 px).
+(function () {
+  var EN = document.documentElement.lang === "en", DAU = 2;
+  [].slice.call(document.querySelectorAll(".gth-luoi, .gth-nghe-ds")).forEach(function (ds) {
+    var con = [].slice.call(ds.children), du = con.length - DAU;
+    if (du < 2) return;
+    con.slice(DAU).forEach(function (c) { c.classList.add("gth-an"); });
+    ds.classList.add("gth-gon");
+    var nut = document.createElement("button");
+    nut.type = "button"; nut.className = "gth-them";
+    nut.setAttribute("aria-expanded", "false");
+    nut.textContent = EN ? "Show " + du + " more" : "Xem thêm " + du + (ds.classList.contains("gth-nghe-ds") ? " nghề" : " trò");
+    nut.addEventListener("click", function () {
+      ds.classList.remove("gth-gon"); nut.remove();
+      var dau = ds.querySelector(".gth-an a, a.gth-an"); if (dau) dau.focus({ preventScroll: true });
+    });
+    ds.parentNode.insertBefore(nut, ds.nextSibling);
+  });
+})();
