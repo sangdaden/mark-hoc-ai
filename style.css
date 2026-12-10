@@ -3391,3 +3391,22 @@ html .doc-ben { top: calc(var(--dau-ghim, 0px) + 20px); }
 .band h1 { text-transform: uppercase; line-height: 1.3; }
 .band .btn.btn-yt { font-family: var(--f-to); font-weight: 400; font-size: 1.12em; letter-spacing: .02em; text-transform: uppercase; }
 body.vtk-trang h1, body.vtk-trang h2 { font-family: var(--f-display); font-weight: 800; letter-spacing: -.01em; text-transform: none; }
+
+/* UX1 (10/12/2026, skill accessibility-review): vùng chạm tối thiểu 44 px trên điện thoại.
+   Nút đầu trang giữ hình cũ, chỉ nới vùng bấm bằng ::after; các nút trong nội dung nới đệm. */
+.top-tools button, .top-tools a { position: relative; }
+.top-tools button::after, .top-tools a::after { content: ""; position: absolute; inset: -5px -4px; }
+html .chip, html .lt-nut, html .tl-loc-nut, html .hd-nut, html .hd-mo, html .cl-menu, html .cl-toan { min-height: 44px; }
+html .hd-x { width: 44px; height: 44px; top: 4px; right: 4px; }
+html .cl-xoa { min-height: 44px; display: inline-flex; align-items: center; }
+html .td-co-ich button { min-width: 44px; min-height: 44px; }
+html .crumbs a { display: inline-block; padding-block: 4px; }
+html .ld-doan { padding-block: 4px; }
+/* UX4: ô chọn từ 16 px trở lên để iPhone không tự phóng to khi chạm */
+@media (pointer: coarse) { html select, html input:not([type=checkbox]):not([type=radio]):not([type=range]), html textarea { font-size: max(16px, 1em); } }
+/* UX4: 8 chỗ chữ mờ còn sót (axe 10/12): nhãn nhỏ trên thẻ hỏi đáp màu vàng/lá, nút gập Nâng cao và nhãn Câu gốc ở chế độ tối */
+html .hl-the-chu small { color: color-mix(in srgb, var(--mc) 40%, var(--ink)); }
+html[data-theme="dark"] .bn-gap-nc > summary, html[data-theme="dark"] .bn-gap-nc > summary > span { color: color-mix(in srgb, var(--nc1) 55%, #fff); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .bn-gap-nc > summary, html:not([data-theme="light"]) .bn-gap-nc > summary > span { color: color-mix(in srgb, var(--nc1) 55%, #fff); } }
+html .gh-loai-goc { background: #475569; }
+html .tl-sap .tl-o-chu small { color: var(--ink); }
