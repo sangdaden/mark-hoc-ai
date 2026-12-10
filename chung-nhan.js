@@ -303,7 +303,7 @@ window.MHAI_CC = (function () {
 
     // ----- Danh sách -----
     const ds0 = document.getElementById("cc-ds");
-    function the(d) {
+    function the(d, dong) {
       let tag = "", tieuDe, dongs = [], nut;
       const tt = '<span class="cc-tt' + (d.mo ? " is-mo" : "") + '">' + ic(d.mo ? "award" : "lock") + (d.mo ? S.moKhoa : S.chuaMo) + "</span>";
       const ktDong = (b, r) => r ? S.kt(r.dung, r.tong) + (A.datBo(r) ? " ✓" : " · " + S.ktCan(Math.ceil(b.cau_hoi.length * A.DAT - 1e-9), b.cau_hoi.length)) : S.ktChua;
@@ -331,7 +331,13 @@ window.MHAI_CC = (function () {
         nut = '<a class="btn' + (d.mo ? " btn-yt" : "") + '" href="lo-trinh-7-ngay.html' + (d.mo ? "#chung-nhan" : "") + '">' + (d.mo ? S.tao : S.mo7) + "</a>";
       }
       if (!d.mo && d.loai !== "bay") nut = '<button type="button" class="btn" data-tao="' + d.key + '">' + S.xem + "</button>" + nut;
-      return '<li class="cc-the' + (d.mo ? " is-mo" : "") + '">' + tt + "<h3>" + tag + esc(tieuDe) + '</h3><ul class="cc-dk">' + dongs.map(x => "<li>" + x + "</li>").join("") + '</ul><p class="cc-nut">' + nut + "</p></li>";
+      const than = '<ul class="cc-dk">' + dongs.map(x => "<li>" + x + "</li>").join("") + '</ul><p class="cc-nut">' + nut + "</p>";
+      // SG2 (Sang duyệt 10/12): nhóm nhiều giấy (chuyên ngành, thực hành, chủ đề) là danh sách một dòng mỗi giấy, bấm mới mở điều kiện và nút
+      if (dong) {
+        const diem = d.th ? d.x + "/" + d.th.tram.length : d.r ? d.r.dung + "/" + d.r.tong : "–";
+        return '<li class="cc-the cc-dong' + (d.mo ? " is-mo" : "") + '"><details><summary><span class="cc-dong-ten">' + tag + esc(tieuDe) + '</span><span class="cc-dong-tt">' + tt + '<span class="cc-diem">' + diem + "</span></span></summary>" + than + "</details></li>";
+      }
+      return '<li class="cc-the' + (d.mo ? " is-mo" : "") + '">' + tt + "<h3>" + tag + esc(tieuDe) + "</h3>" + than + "</li>";
     }
     function veDs() {
       const ds = trangThai();
@@ -339,7 +345,8 @@ window.MHAI_CC = (function () {
         const muc = ds.filter(d => (k === "toan" ? d.loai === "toan-dien" : k === "bay" ? d.loai === "bay" : d.loai === k));
         // Chứng nhận đã mở khóa lên đầu nhóm
         muc.sort((a, b) => (b.mo ? 1 : 0) - (a.mo ? 1 : 0));
-        return '<section class="cc-nhom"><h2>' + esc(ten) + "</h2><p>" + esc(mo) + '</p><ul class="cc-luoi' + (muc.length === 1 ? " is-mot" : "") + '">' + muc.map(the).join("") + "</ul></section>";
+        const dong = k === "nganh" || k === "chu-de" || k === "thuc-hanh";
+        return '<section class="cc-nhom"><h2>' + esc(ten) + "</h2><p>" + esc(mo) + '</p><ul class="cc-luoi' + (muc.length === 1 ? " is-mot" : "") + (dong ? " is-dong" : "") + '">' + muc.map(d => the(d, dong)).join("") + "</ul></section>";
       }).join("");
       return ds;
     }

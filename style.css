@@ -3447,3 +3447,20 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
   .about-hop[open] > summary::after { transform: rotate(-90deg); }
   .about:has(.about-hop:not([open])) .about-art { display: none; }
 }
+
+/* SG2: chứng nhận chuyên ngành, chủ đề thành danh sách một dòng mỗi giấy, bấm mở */
+.cc-luoi.is-dong { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 8px; }
+.cc-the.cc-dong { padding: 0; gap: 0; }
+.cc-dong summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.cc-dong summary::-webkit-details-marker { display: none; }
+.cc-dong summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -4px 2px 0 0; transition: transform .15s; }
+.cc-dong details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.cc-dong summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 14px; }
+.cc-dong-ten { flex: 1; min-width: 0; font: 800 15.5px/1.3 var(--f-display); }
+.cc-dong-ten .ltn-tag { margin-right: 6px; vertical-align: 1px; }
+.cc-dong-tt { flex: none; display: flex; align-items: center; gap: 8px; }
+.cc-diem { font: 600 13px/1 var(--f-mono); color: var(--ink); min-width: 3.2em; text-align: right; }
+.cc-dong details > .cc-dk, .cc-dong details > .cc-nut { margin-left: 14px; margin-right: 14px; }
+.cc-dong details > .cc-nut { margin-bottom: 14px; }
+@media (max-width: 760px) { .cc-luoi.is-dong { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cc-dong summary::after { transition: none; } }
