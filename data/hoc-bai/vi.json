@@ -17670,6 +17670,162 @@
     "Flashcard là gì?",
     "AI không chịu đưa đáp án thì học thế nào?"
    ]
+  },
+  "487-claude-phong-thi-nghiem": {
+   "doan": {
+    "cau": "Đoán trước: ở viện Garvan, ai duyệt kết luận cuối cùng trước khi báo cho gia đình?",
+    "lua_chon": [
+     "Claude tự gửi kết quả",
+     "Chuyên gia của viện",
+     "Máy giải mã gen"
+    ],
+    "dung": 1,
+    "lo_o": "muc-2"
+   },
+   "kiem": [
+    {
+     "cau": "Chỗ nghẽn khi đi tìm tên một bệnh di truyền hiếm là gì?",
+     "lua_chon": [
+      "Máy giải mã gen chạy quá chậm",
+      "Chuyên gia phải dò từng chỗ khác biệt trong gen, mỗi chỗ mất nhiều giờ",
+      "Gia đình không muốn xét nghiệm"
+     ],
+     "dung": 1,
+     "goi_y": "Đọc lại đoạn \"Hai lần xét nghiệm, chưa có tên bệnh\".",
+     "giai": "Máy giải mã gen không phải chỗ nghẽn. Việc chậm là dò từng chỗ khác biệt, nên kết quả cũ hay bị bỏ quên.",
+     "sai": {
+      "0": "Video nói rõ chỗ nghẽn không nằm ở máy giải mã gen.",
+      "2": "Bé Charlie đã xét nghiệm hai lần, gia đình rất muốn có câu trả lời."
+     }
+    },
+    {
+     "cau": "Subagent trong phòng thí nghiệm ảo là gì?",
+     "lua_chon": [
+      "Một trợ lý con được giao một việc riêng",
+      "Một nhà khoa học làm thêm giờ",
+      "Một loại máy giải mã gen mới"
+     ],
+     "dung": 0,
+     "goi_y": "Xem đoạn \"Phòng thí nghiệm ảo\".",
+     "giai": "Subagent là trợ lý con: mỗi trợ lý một việc, như đọc dữ liệu hay kéo thêm nguồn, rồi ghép lại như buổi họp lab.",
+     "sai": {
+      "1": "Subagent là AI, không phải người.",
+      "2": "Subagent là phần mềm chia việc, không phải máy móc trong phòng lab."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Nói với bạn bè trong một câu: viện Garvan dùng Claude thế nào cho an toàn?",
+    "mau": "Claude làm nhanh phần đọc lại và chia việc cho các trợ lý con, còn chuyên gia duyệt từng kết luận, và viện quy định rõ AI được đọc dữ liệu nào."
+   },
+   "thu": [
+    "Chọn một việc lớn, chia thành ba việc nhỏ.",
+    "Nhờ chatbot làm từng việc, rồi tự kiểm kết quả trước khi chốt."
+   ]
+  },
+  "484-claude-nho-gi-ve-ban": {
+   "doan": {
+    "cau": "Đoán trước: xóa một đoạn chat thì Claude có quên điều nó đã ghi trong Memory không?",
+    "lua_chon": [
+     "Có, quên hết",
+     "Không, Memory là chỗ lưu riêng",
+     "Chỉ quên sau 30 ngày"
+    ],
+    "dung": 1,
+    "lo_o": "muc-2"
+   },
+   "kiem": [
+    {
+     "cau": "Bật công tắc cho dùng chat để cải thiện Claude thì chat mới có thể được giữ tới bao lâu?",
+     "lua_chon": [
+      "30 ngày",
+      "Năm năm",
+      "Mãi mãi"
+     ],
+     "dung": 1,
+     "goi_y": "Đọc lại đoạn \"Công tắc huấn luyện\".",
+     "giai": "Bật thì chat mới có thể được giữ tới năm năm. Tắt thì giữ theo thời hạn 30 ngày.",
+     "sai": {
+      "0": "30 ngày là khi bạn tắt công tắc.",
+      "2": "Anthropic nêu thời hạn tối đa là năm năm."
+     }
+    },
+    {
+     "cau": "Muốn Claude quên một điều nó đã nhớ về bạn, bạn làm gì?",
+     "lua_chon": [
+      "Xóa mục đó trong Memory",
+      "Xóa một đoạn chat bất kỳ",
+      "Tắt công tắc huấn luyện"
+     ],
+     "dung": 0,
+     "goi_y": "Xem đoạn \"Memory là chỗ lưu riêng\".",
+     "giai": "Memory lưu riêng từng mục. Vào Settings, mở Memory và xóa đúng mục đó.",
+     "sai": {
+      "1": "Xóa chat không đụng tới Memory.",
+      "2": "Công tắc huấn luyện là chuyện khác, không xóa Memory."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Nói với bạn bè trong một câu: bốn chỗ huấn luyện, xóa chat, Memory, Incognito khác nhau thế nào?",
+    "mau": "Công tắc huấn luyện quyết định chat có được dùng để cải thiện Claude, xóa chat chỉ xóa đoạn chat đó, Memory phải xóa riêng từng mục, còn Incognito thì không lưu gì từ đầu."
+   },
+   "thu": [
+    "Mở Settings của Claude, xem công tắc huấn luyện ở Privacy.",
+    "Mở Memory, đọc Claude đang nhớ gì và xóa mục không cần."
+   ]
+  },
+  "488-chatgpt-dots": {
+   "doan": {
+    "cau": "Đoán trước: dot có tự gửi email cho khách mà không hỏi bạn không?",
+    "lua_chon": [
+     "Có, gửi luôn cho nhanh",
+     "Không, dot soạn nháp và chờ bạn đồng ý",
+     "Dot không biết soạn email"
+    ],
+    "dung": 1,
+    "lo_o": "muc-3"
+   },
+   "kiem": [
+    {
+     "cau": "Dot khác ChatGPT thường ở điểm nào?",
+     "lua_chon": [
+      "Dot làm tiếp việc khi bạn không hỏi",
+      "Dot chỉ trả lời khi bạn gõ câu hỏi",
+      "Dot không mở được trang web"
+     ],
+     "dung": 0,
+     "goi_y": "Đọc lại đoạn \"Dot khác ChatGPT thường ở đâu\".",
+     "giai": "ChatGPT thường chờ bạn hỏi. Dot theo dõi hóa đơn, lịch, tin nhắn bạn nối vào, soạn nháp và báo khi cần.",
+     "sai": {
+      "1": "Đó là ChatGPT thường.",
+      "2": "Dot có cloud computer riêng với trình duyệt để tự mở web."
+     }
+    },
+    {
+     "cau": "Từ ngày 2/12/2026, dot mở thêm cho gói nào?",
+     "lua_chon": [
+      "Chỉ gói Pro",
+      "Gói Plus, trên toàn thế giới",
+      "Chỉ người dùng ở Mỹ"
+     ],
+     "dung": 1,
+     "goi_y": "Xem đoạn \"Ai dùng được\".",
+     "giai": "Dot ra mắt 29/9 cho Pro và Business Premium, và từ 2/12 mở cho Plus, Pro và các gói Business trên toàn thế giới.",
+     "sai": {
+      "0": "Pro đã có từ 29/9; 2/12 là lúc mở thêm cho Plus.",
+      "2": "Chỉ ChatGPT Wallet là riêng ở Mỹ."
+     }
+    }
+   ],
+   "noi_lai": {
+    "hoi": "Nói với bạn bè trong một câu: dot là gì và nó còn phải hỏi bạn việc gì?",
+    "mau": "Dot là trợ lý trong ChatGPT tự làm tiếp việc như theo dõi hóa đơn và soạn nháp, nhưng gửi email, mua hàng thì phải chờ mình đồng ý, còn đổi mật khẩu thì mình tự làm."
+   },
+   "thu": [
+    "Viết ba dòng: việc trợ lý được tự làm, việc phải hỏi bạn, việc bạn luôn tự làm.",
+    "Dán ba dòng đó vào phần dặn dò của trợ lý AI bạn đang dùng."
+   ]
   }
  },
  "tro": {

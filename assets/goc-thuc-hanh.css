@@ -32,3 +32,11 @@
 .gth-game span { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: rgba(255, 255, 255, .88); }
 .gth-game b { font: 800 18px/1.3 var(--f-display); color: #fff; }
 .gth-game:hover { filter: brightness(1.1); }
+
+/* SG1: gọn nhóm trên điện thoại */
+.gth-them { display: none; }
+@media (max-width: 760px) {
+  .gth-gon > .gth-an { display: none; }
+  .gth-them { display: block; width: 100%; margin-top: 10px; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--panel); color: var(--ink); font: 700 15px/1.3 var(--f-body); cursor: pointer; }
+  .gth-them:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+}

@@ -159,3 +159,19 @@
   hb.src = goc + "hoc-bai.js" + (me && me.src.indexOf("?") > 0 ? me.src.slice(me.src.indexOf("?")) : "");
   document.head.appendChild(hb);
 })();
+
+// SG5 (Sang duyệt 10/12): trang hỏi đáp chống lừa đảo, "Câu hỏi khác" trên điện thoại hiện 3 câu và nút xem thêm (CSS chỉ ẩn dưới 760 px)
+(function () {
+  var EN = document.documentElement.lang === "en", DAU = 3;
+  [].slice.call(document.querySelectorAll(".hl-luoi")).forEach(function (ds) {
+    var con = [].slice.call(ds.children), du = con.length - DAU;
+    if (du < 2) return;
+    con.slice(DAU).forEach(function (c) { c.classList.add("hl-an"); });
+    ds.classList.add("hl-gon");
+    var nut = document.createElement("button");
+    nut.type = "button"; nut.className = "hl-them";
+    nut.textContent = EN ? "Show " + du + " more questions" : "Xem thêm " + du + " câu hỏi";
+    nut.addEventListener("click", function () { ds.classList.remove("hl-gon"); nut.remove(); con[DAU].focus({ preventScroll: true }); });
+    ds.parentNode.insertBefore(nut, ds.nextSibling);
+  });
+})();

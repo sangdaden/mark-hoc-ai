@@ -1531,6 +1531,184 @@
     "lech": "Giờ làm chênh nhau hơn một ca, chưa công bằng.",
     "xong": "Lịch đạt hết luật: đủ ca, không ai hai ca liền, tối đa 3 ca tối, giờ làm đều nhau. AI hay đếm sai giờ, nên luôn tự dò lại như vừa làm."
    }
+  },
+  "487-claude-phong-thi-nghiem": {
+   "loai": "kich_ban",
+   "ten": "Phòng thí nghiệm ảo",
+   "moi": "Bạn phụ trách một phòng thí nghiệm ảo có nhiều trợ lý con. Giao từng việc, rồi chọn bước cuối.",
+   "buoc": [
+    {
+     "canh": "Việc 1: đọc kho dữ liệu gen hàng trăm terabyte. Bạn giao thế nào?",
+     "chon": [
+      {
+       "chu": "Giao cho một trợ lý con chuyên đọc dữ liệu",
+       "tot": true,
+       "phan_hoi": "Mỗi trợ lý một việc rõ ràng thì làm nhanh và dễ kiểm."
+      },
+      {
+       "chu": "Giao cả ba việc cho một trợ lý cùng lúc",
+       "tot": false,
+       "phan_hoi": "Một trợ lý ôm hết dễ rối. Phòng thí nghiệm ảo chạy nhanh vì chia việc."
+      },
+      {
+       "chu": "Tự đọc tay từng dòng",
+       "tot": false,
+       "phan_hoi": "Hàng trăm terabyte thì đọc tay không bao giờ xong."
+      }
+     ]
+    },
+    {
+     "canh": "Việc 2: kéo thêm thông tin từ nguồn khác, như bài báo khoa học. Trợ lý cần trả về gì?",
+     "chon": [
+      {
+       "chu": "Kết luận ngắn, không cần nguồn",
+       "tot": false,
+       "phan_hoi": "Không có nguồn thì người không kiểm lại được."
+      },
+      {
+       "chu": "Thông tin kèm nguồn để người kiểm lại được",
+       "tot": true,
+       "phan_hoi": "Có nguồn thì chuyên gia mở ra kiểm từng chỗ."
+      },
+      {
+       "chu": "Đoán nhanh cho kịp",
+       "tot": false,
+       "phan_hoi": "Đoán nhanh mà sai thì cả nhóm đi lạc."
+      }
+     ]
+    },
+    {
+     "canh": "Việc 3: một trợ lý báo tìm được một mẫu lạ trong dữ liệu. Bạn làm gì?",
+     "chon": [
+      {
+       "chu": "Đưa vào buổi họp lab để các trợ lý khác và người thật cùng xem",
+       "tot": true,
+       "phan_hoi": "Ghép lại và xem chung giúp lọc ra mẫu thật và mẫu nhiễu."
+      },
+      {
+       "chu": "Coi là phát hiện mới, công bố ngay",
+       "tot": false,
+       "phan_hoi": "Chưa ai kiểm thì chưa phải phát hiện."
+      },
+      {
+       "chu": "Xóa đi vì lạ quá",
+       "tot": false,
+       "phan_hoi": "Mẫu khó thấy có khi chính là thứ đang tìm."
+      }
+     ]
+    },
+    {
+     "canh": "Các trợ lý đã ghép xong bản nháp kết luận cho một gia đình. Bước cuối là gì?",
+     "chon": [
+      {
+       "chu": "Gửi thẳng cho gia đình",
+       "tot": false,
+       "phan_hoi": "Viện không làm vậy: AI không chẩn đoán thay bác sĩ."
+      },
+      {
+       "chu": "Nhờ thêm một trợ lý AI khác kiểm rồi gửi",
+       "tot": false,
+       "phan_hoi": "Vẫn là AI kiểm AI. Kết luận cho người bệnh cần người thật duyệt."
+      },
+      {
+       "chu": "Chuyên gia xem, diễn giải và duyệt từng kết luận",
+       "tot": true,
+       "phan_hoi": "Đúng như viện Garvan làm: AI làm nhanh, người thật kiểm."
+      }
+     ]
+    }
+   ],
+   "ket": "Phòng thí nghiệm ảo chạy nhanh vì mỗi trợ lý một việc rõ ràng và có nguồn để kiểm. Bước cuối luôn là người thật xem lại."
+  },
+  "484-claude-nho-gi-ve-ban": {
+   "loai": "phan_loai",
+   "ten": "Đúng hay sai: 5 hiểu lầm",
+   "moi": "Chấm từng câu đúng hay sai. Mỗi câu có chỗ để bạn tự kiểm trong Settings.",
+   "nhom": [
+    "Đúng",
+    "Sai"
+   ],
+   "the": [
+    {
+     "chu": "Xóa một đoạn chat thì Claude quên hết về bạn.",
+     "dung": 1,
+     "vi_sao": "Sai. Memory là chỗ lưu riêng: muốn Claude quên thì vào Settings, mở Memory và xóa mục đó."
+    },
+    {
+     "chu": "Memory bật sẵn cả ở gói miễn phí.",
+     "dung": 0,
+     "vi_sao": "Đúng. Memory bật sẵn cho Free, Pro và Max. Xem trong Settings, phần Memory."
+    },
+    {
+     "chu": "Tắt công tắc huấn luyện thì dữ liệu đã nằm trong model cũ cũng được rút ra.",
+     "dung": 1,
+     "vi_sao": "Sai. Tắt chỉ áp dụng cho chat về sau. Công tắc ở Settings, phần Privacy."
+    },
+    {
+     "chu": "Chat Incognito không vào lịch sử và không ghi vào Memory.",
+     "dung": 0,
+     "vi_sao": "Đúng. Dùng Incognito khi hỏi chuyện riêng."
+    },
+    {
+     "chu": "Ở chỗ làm dùng gói Team hay Enterprise thì cũng theo công tắc huấn luyện của gói cá nhân.",
+     "dung": 1,
+     "vi_sao": "Sai. Gói công ty theo điều khoản riêng, nên hỏi quản trị viên."
+    }
+   ],
+   "ket": "Bốn chỗ làm bốn việc khác nhau: công tắc huấn luyện ở Privacy, xóa chat chỉ xóa đoạn đó, Memory xóa riêng từng mục, Incognito không lưu gì."
+  },
+  "488-chatgpt-dots": {
+   "loai": "phan_loai",
+   "ten": "Dot tự làm hay phải hỏi bạn",
+   "moi": "Xếp từng việc vào đúng cột theo những gì OpenAI công bố.",
+   "nhom": [
+    "Dot tự làm",
+    "Hỏi bạn trước",
+    "Luôn để bạn làm"
+   ],
+   "the": [
+    {
+     "chu": "Theo dõi hóa đơn và giá hằng tháng",
+     "dung": 0,
+     "vi_sao": "Dot tự theo dõi hóa đơn, biên lai và giá, không cần hỏi."
+    },
+    {
+     "chu": "Kiểm lịch và tin nhắn mới mỗi sáng",
+     "dung": 0,
+     "vi_sao": "Dot tự kiểm lịch và tin nhắn bạn đã nối vào."
+    },
+    {
+     "chu": "Soạn nháp thư nhắc khách trả tiền",
+     "dung": 0,
+     "vi_sao": "Soạn nháp thì dot tự làm. Gửi đi mới cần bạn đồng ý."
+    },
+    {
+     "chu": "Báo bạn khi hai cuộc hẹn trùng giờ",
+     "dung": 0,
+     "vi_sao": "Dot tự báo khi thấy việc cần xử lý."
+    },
+    {
+     "chu": "Gửi email cho khách",
+     "dung": 1,
+     "vi_sao": "Dot cho bạn xem bản nháp và chờ bạn đồng ý rồi mới gửi."
+    },
+    {
+     "chu": "Mua một món hàng",
+     "dung": 1,
+     "vi_sao": "OpenAI nói bạn xem và duyệt từng lần mua."
+    },
+    {
+     "chu": "Xin hoàn tiền khi món vừa mua giảm giá",
+     "dung": 1,
+     "vi_sao": "Dot hỏi bạn trước khi gửi yêu cầu hoàn tiền."
+    },
+    {
+     "chu": "Đổi mật khẩu tài khoản",
+     "dung": 2,
+     "vi_sao": "Việc nhạy cảm như đổi mật khẩu luôn để bạn tự làm."
+    }
+   ],
+   "ket": "Dot tự theo dõi, kiểm và soạn nháp. Gửi đi, mua, xin hoàn tiền thì phải hỏi bạn. Đổi mật khẩu thì luôn là bạn."
   }
  }
 }
