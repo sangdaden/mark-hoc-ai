@@ -96,7 +96,7 @@
     '<form class="bit-hoi" action="' + hoiUrl + '" role="search"><input name="q" type="search" placeholder="' + T.hoiBit + '" aria-label="' + T.hoiBit + '" autocomplete="off" enterkeyhint="search">' +
     '<button type="submit">' + T.hoiNut + '</button></form><ul>' +
     menu.map(m => '<li><a href="' + m[2] + '"' + (/\.pdf$/.test(m[2]) ? " download" : "") + '>' + ic(m[0]) + esc(m[1]) + "</a></li>").join("") +
-    '</ul><div class="bit-meo"><b>' + ic("lightbulb") + T.meo + '</b><p></p><button type="button" class="bit-meo-khac">' + T.khac + '</button></div>' +
+    '</ul><div class="bit-meo"><b><img class="bit-meo-mat" src="' + hinh("giai-thich") + '" alt="" width="18" height="22">' + T.meo + '</b><p></p><button type="button" class="bit-meo-khac">' + T.khac + '</button></div>' +
     '<div class="bit-kenh" hidden><b>' + T.kenh + "</b></div></div>" +
     '<button class="bit-nut" type="button" aria-label="' + T.mo + '" aria-expanded="false" aria-controls="bit-menu"><img src="' + hinh(MAT) + '" alt="" width="64" height="77"></button>';
   document.body.appendChild(hop);

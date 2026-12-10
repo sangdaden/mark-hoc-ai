@@ -158,7 +158,7 @@
   };
   const at = document.getElementById("an-toan");
   if (at) {
-    at.innerHTML = '<div class="at-dau"><div><p class="eyebrow">' + ic("shield-check") + S.at.nhan + '</p><h2 id="an-toan-h">' + S.at.tieuDe + '</h2><p class="at-dan">' + S.at.dan +
+    at.innerHTML = '<div class="at-dau"><div><p class="eyebrow">' + ic("chong-lua-dao") + S.at.nhan + '</p><h2 id="an-toan-h">' + S.at.tieuDe + '</h2><p class="at-dan">' + S.at.dan +
       '</p></div><a class="btn btn-yt" href="tram-chong-lua-dao.html" data-at="tram">' + S.at.tram + '</a></div><div class="at-hang">' +
       AT_TRO.map((t, i) => theTro(t, i)).join("") + AT_VIDEO.map(theVideo).join("") + "</div>";
     at.hidden = false;

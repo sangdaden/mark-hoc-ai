@@ -76,6 +76,7 @@
 .di-chat small, .di-de small, .di-vo small, .di-sua small { font: 600 12px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .03em; opacity: .8; }
 .di-chat p { margin: 0; }
 .di-chat-con { align-self: flex-end; background: var(--blue); color: var(--on); border-bottom-right-radius: 6px; font: 600 17px/1.35 var(--f-body); }
+.di-chat-con small { opacity: 1; } /* chữ nhỏ trên nền xanh: mờ .8 thì thiếu tương phản (audit 10/12/2026) */
 .di-chat-ai { align-self: flex-start; background: var(--panel); border: 1.5px solid var(--edge); border-bottom-left-radius: 6px; }
 .di-cau, .di-buoc { display: block; width: 100%; padding: 10px 12px; text-align: left; cursor: pointer; border-radius: 12px;
   border: 1.5px dashed transparent; background: transparent; color: var(--ink); font: 500 16px/1.45 var(--f-body); transition: background .15s, border-color .15s; }

@@ -101,7 +101,7 @@
     const nhom = (h.nhom_moi || []).slice().sort((a, b) => (hopNhom(b) ? 1 : 0) - (hopNhom(a) ? 1 : 0));
     const tinhNang = (h.web || []).length + (v.web || []).length;
     const o = (so, chu, icon, cls) => '<li class="bt-o ' + cls + '">' + ic(icon) + "<b>" + so + "</b><span>" + chu + "</span></li>";
-    const tom = '<ul class="bt-tom">' + (h.tong_moi ? o(h.tong_moi, S.oVideo, "play", "o-ai") : "") + (v.tong_moi ? o(v.tong_moi, S.oBai, "book-open", "o-vtk") : "") + (tinhNang ? o(tinhNang, S.oTinhNang, "sparkles", "o-web") : "") + "</ul>";
+    const tom = '<ul class="bt-tom">' + (h.tong_moi ? o(h.tong_moi, S.oVideo, "play", "o-ai") : "") + (v.tong_moi ? o(v.tong_moi, S.oBai, "book-open", "o-vtk") : "") + (tinhNang ? o(tinhNang, S.oTinhNang, "wrench", "o-web") : "") + "</ul>";
     const theSeries = n => '<li><a class="bt-ser" href="' + esc(n.link) + '"><span class="bt-ser-bia">' +
       (n.bia ? '<img src="' + goc + esc(n.bia) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' :
         '<span class="bt-ser-chu">' + esc(ten(n)) + '</span><img class="bt-ser-bit" src="' + goc + 'assets/bit-giai-thich.svg" alt="" width="64" height="64">') +
@@ -109,7 +109,7 @@
       '</span><span class="bt-ser-ten">' + esc(ten(n)) + '</span><span class="bt-ser-so">' + n.so.map(x => "#" + esc(x)).join(" · ") + "</span></a></li>";
     const top = arr => '<ol class="bt-top">' + arr.map((m, i) => '<li><a href="' + esc(m.link) + '"><span class="bt-top-hang">' + (i + 1) + '</span><span class="bt-top-ten">' + esc(ten(m)) + "</span>" +
       (m.so ? '<span class="bt-so">' + esc(m.so) + "</span>" : "") + "</a></li>").join("") + "</ol>";
-    const tinh = arr => arr.length ? '<ul class="bt-tinh">' + arr.map(w => "<li>" + (w.link ? '<a href="' + esc(w.link) + '">' : "<span>") + ic("sparkles") + "<span>" + esc(ten(w)) + "</span>" + (w.link ? "</a>" : "</span>") + "</li>").join("") + "</ul>" : "";
+    const tinh = arr => arr.length ? '<ul class="bt-tinh">' + arr.map(w => "<li>" + (w.link ? '<a href="' + esc(w.link) + '">' : "<span>") + ic("wrench") + "<span>" + esc(ten(w)) + "</span>" + (w.link ? "</a>" : "</span>") + "</li>").join("") + "</ul>" : "";
     const bia = m => '<a class="bt-bia" href="' + esc(m.link) + '" style="--b1:' + esc((m.mau || [])[0] || "#0B1F3A") + ";--b2:" + esc((m.mau || [])[1] || "#1F3A75") + '">' +
       '<span class="bt-bia-hinh">' + (m.bia ? '<img src="' + goc + esc(m.bia) + '" alt="" width="120" height="120" loading="lazy" decoding="async">' : "") + "</span>" +
       '<span class="bt-bia-nhom">' + esc(EN ? m.nhom_en || m.nhom : m.nhom) + '</span><span class="bt-bia-ten">' + esc(ten(m)) + "</span></a>";
@@ -138,7 +138,7 @@
     if (!p || (!(p.moi || []).length && !p.sach)) return "";
     const icon = { game: "gamepad", clip: "clapperboard" };
     const tin = (p.moi || []).length ? tieuPho(S.phoMoi) + '<ul class="bt-tinh bt-tinh-pho">' + p.moi.map(w => "<li>" + (w.link ? '<a href="' + esc(w.link) + '">' : "<span>") +
-      ic(icon[w.loai] || "sparkles") + "<span>" + esc(ten(w)) + "</span>" + (w.link ? "</a>" : "</span>") + "</li>").join("") + "</ul>" : "";
+      ic(icon[w.loai] || "wrench") + "<span>" + esc(ten(w)) + "</span>" + (w.link ? "</a>" : "</span>") + "</li>").join("") + "</ul>" : "";
     const b = p.sach;
     const sach = b ? tieuPho(S.sachThang(EN ? S.thang[+b.thang.slice(5, 7) - 1] : b.thang.slice(5, 7) + "/" + b.thang.slice(0, 4))) +
       '<div class="bt-sach"><a class="bt-bia" href="' + esc(b.link) + '" style="--b1:' + esc((b.mau || [])[0] || "#0B1F3A") + ";--b2:" + esc((b.mau || [])[1] || "#1F3A75") + '">' +

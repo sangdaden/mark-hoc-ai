@@ -299,7 +299,7 @@
     return function (a4) {
       a4.className = "a4 a4-ln mau-" + st.mau;
       var dau = el("header", "a4-dau a4-dai");
-      dau.appendChild(icon("shield-check", "a4-khien"));
+      dau.appendChild(icon("file-text", "a4-khien"));
       var h = el("h2", "a4-h");
       var nha = st.nha.trim();
       // "Mai" thành "nhà Mai" (bản Việt), người xem gõ sẵn "nhà Mai" thì giữ nguyên
