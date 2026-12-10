@@ -12,7 +12,7 @@
     raMat: "Out ", goiY: "Tap a series to see its videos.", dong: "Close", xemYt: n => "Watch video #" + n + " on YouTube (in Vietnamese)", docBai: "Read the article ›",
     hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", xemThem: n => "Show more series (" + n + " left)",
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
-    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word or ask Bit above.",
+    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
     vxTieuDe: "Just watched a Mark video?", vxDan: "Type the number shown on the video to open its 1-minute lesson.", vxO: "Video number",
     vxMo: "Open lesson", vxKhong: n => "Video #" + n + " has no lesson here yet. Try the quick quiz below.", vxMoi: n => "Video #" + n + " is a new channel video, its lesson is not on the site yet.", vxXemKenh: "Watch it on YouTube ›",
     vxBai: n => "Lesson for video #" + n, vxDoc: "Read the 1-minute lesson ›", vxQuiz: "Quick quiz (2 min)", vxGame: "Play the AI game", vxDong: "Close",
@@ -30,7 +30,7 @@
     raMat: "Ra mắt ", goiY: "Bấm vào một series để xem danh sách video.", dong: "Đóng", xemYt: n => "Xem video #" + n + " trên YouTube", docBai: "Đọc bài viết ›",
     hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", xemThem: n => "Xem thêm series (còn " + n + ")",
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
-    soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn hoặc hỏi Bit ở trên.",
+    soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
     vxTieuDe: "Vừa xem video của Mark?", vxDan: "Gõ số in trên video để mở bài học 1 phút của video đó.", vxO: "Số video",
     vxMo: "Mở bài", vxKhong: n => "Video #" + n + " chưa có bài trên trang. Thử bài kiểm tra nhanh bên dưới nhé.", vxMoi: n => "Video #" + n + " là video mới trên kênh, bài trên trang chưa làm xong.", vxXemKenh: "Xem trên YouTube ›",
     vxBai: n => "Bài của video #" + n, vxDoc: "Đọc bài 1 phút ›", vxQuiz: "Kiểm tra nhanh (2 phút)", vxGame: "Chơi game học AI", vxDong: "Đóng",
@@ -441,6 +441,13 @@
     document.getElementById("rong").hidden = shown > 0;
     soKq.hidden = !q;
     soKq.textContent = q ? (shown ? S.soKq(shown) : S.kq0) : "";
+    // UX11 (10/12/2026): tìm không ra thì gợi 3 chữ hay tìm (bấm là tìm luôn) và đường sang Từ điển AI
+    if (q && !shown) {
+      const goi = document.createElement("span"); goi.className = "so-kq-goi";
+      S.goiYTim.forEach(w => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = w; b.addEventListener("click", () => { input.value = w; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); }); goi.appendChild(b); });
+      const td = document.createElement("a"); td.href = goc + "tu-dien.html"; td.textContent = S.tuDien; goi.appendChild(td);
+      soKq.appendChild(goi);
+    }
     soKq.classList.toggle("kq-rong", !!q && !shown);
   }
   render();

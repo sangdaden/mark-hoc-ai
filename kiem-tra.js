@@ -97,8 +97,7 @@
     const nut = q.loai === "chon"
       ? '<div class="q-opts">' + q.opts.map((o, k) => '<button class="q-btn q-opt" data-k="' + k + '">' + esc(o.x) + "</button>").join("") + "</div>"
       : '<div class="q-btns"><button class="q-btn" data-v="1">' + S.d + '</button><button class="q-btn" data-v="0">' + S.s + "</button></div>";
-    khung.innerHTML = '<div class="q-head"><img class="q-bit" src="' + goc + 'assets/bit-y-tuong.svg" alt="" width="64" height="77"><div><p class="q-num">' + S.so(i + 1) +
-      '</p><h2 class="q-text" tabindex="-1">' + esc(q.cau) + "</h2></div></div>" + nut + '<div id="giai"></div>';
+    khung.innerHTML = '<div class="q-head"><img class="q-bit" src="' + goc + 'assets/bit-y-tuong.svg" alt="" width="64" height="77"><div><h2 class="q-text" tabindex="-1">' + esc(q.cau) + "</h2></div></div>" + nut + '<div id="giai"></div>';
     khung.querySelector(".q-text").focus({ preventScroll: true });
   }
   function tra(b) {
@@ -162,10 +161,12 @@
       sai.map(s => "<li><p><b>" + esc(s.q.cau) + '</b></p><p class="kt-sai">' + S.banChon + esc(s.chon) + '</p><p class="kt-dung">' + S.dapAnDung + esc(s.dapAn) + "</p><p>" + esc(s.q.giai_thich) + "</p></li>").join("") +
       "</ol></details>" : "";
     khung.innerHTML = '<div class="result"><img src="' + goc + 'assets/mark-a-ra-the.svg" alt="" width="140" height="132"><div><p class="q-num">' + S.ketQua + '</p><h2 class="score" tabindex="-1">' +
-      S.diem(dung, n) + "</h2><p>" + loi + "</p></div></div>" + cc + xemLai +
-      '<h3 class="rec-h">' + (sai.length ? S.nenXem : S.diTiep) + '</h3><ul class="rec">' + ds.map(v => "<li>" + link(v) + "</li>").join("") + "</ul>" +
-      '<div class="q-actions"><button class="btn btn-yt" id="chia-se" data-chia-se>' + S.chiaSe + '</button><button class="btn" id="lam-lai">' + S.lamLai + '</button><button class="btn" id="bo-khac">' + S.boKhac +
-      '</button></div><p class="share-msg" id="bao" role="status"></p>';
+      S.diem(dung, n) + "</h2><p>" + loi + "</p></div></div>" +
+      // UX7 (10/12/2026): nút Làm lại, Chia sẻ, Chọn bộ khác nằm ngay dưới điểm; video gợi ý còn 3 (trước đây nút nằm sau 6 video)
+      '<div class="q-actions">' + (sai.length ? '<button class="btn btn-yt" id="lam-lai">' + S.lamLai + '</button><button class="btn" id="chia-se" data-chia-se>' : '<button class="btn btn-yt" id="chia-se" data-chia-se>') + S.chiaSe + '</button>' +
+      (sai.length ? "" : '<button class="btn" id="lam-lai">' + S.lamLai + '</button>') + '<button class="btn" id="bo-khac">' + S.boKhac +
+      '</button></div><p class="share-msg" id="bao" role="status"></p>' + xemLai + cc +
+      '<h3 class="rec-h">' + (sai.length ? S.nenXem : S.diTiep) + '</h3><ul class="rec">' + ds.slice(0, 3).map(v => "<li>" + link(v) + "</li>").join("") + "</ul>";
     khung.querySelector(".score").focus({ preventScroll: true });
     document.getElementById("lam-lai").addEventListener("click", () => batDau(B.id, true));
     document.getElementById("bo-khac").addEventListener("click", doiBo);

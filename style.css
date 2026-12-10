@@ -3410,3 +3410,14 @@ html[data-theme="dark"] .bn-gap-nc > summary, html[data-theme="dark"] .bn-gap-nc
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .bn-gap-nc > summary, html:not([data-theme="light"]) .bn-gap-nc > summary > span { color: color-mix(in srgb, var(--nc1) 55%, #fff); } }
 html .gh-loai-goc { background: #475569; }
 html .tl-sap .tl-o-chu small { color: var(--ink); }
+/* UX2: hàng icon vào nhanh trên điện thoại. Mép mờ báo còn mục để vuốt (cai-dat.js gắn .con-phai/.con-trai), mục dừng đúng mép */
+.nav-dai { scroll-snap-type: x proximity; scroll-padding-inline: 10px; }
+.nav-dai a { scroll-snap-align: start; }
+.nav-dai.con-phai { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.nav-dai.con-trai { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }
+.nav-dai.con-trai.con-phai { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 44px), transparent); }
+/* UX3: nút nổi mờ đi và không bắt chạm khi bên dưới là nút của trang (cai-dat.js gắn .noi-nhuong) */
+.noi-nhuong .to-top, .noi-nhuong .bit-tl:not(:has(.bit-menu:not([hidden]))) { opacity: .0; pointer-events: none; }
+/* UX11: gợi ý khi tìm không ra */
+.so-kq-goi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.so-kq-goi a { font-weight: 600; }

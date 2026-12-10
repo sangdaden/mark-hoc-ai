@@ -51,7 +51,7 @@ def _th_nhan():
         "ai_noi": t("AI nói:", "The AI says:"), "chac": t("💯 Chắc chắn", "💯 Totally sure"), "phieu_dem": t("Câu {n}/{tong}, đúng {d}", "Question {n}/{tong}, {d} right"),
         "dung_roi": t("Đúng rồi!", "Right!"), "chua_dung": t("Chưa đúng.", "Not quite."),
         "chon_viec": t("Chọn việc", "Choose a task"), "cau_lenh": t("Câu lệnh của bạn", "Your prompt"), "manh": t("Mảnh để ghép", "Pieces"),
-        "gui": t("Gửi cho AI", "Send to AI"), "chep_lenh": t("Chép câu lệnh", "Copy prompt"), "ghep_lai": t("Ghép lại", "Start over"),
+        "gui": t("Gửi cho AI", "Send to AI"), "chep_lenh": t("Chép prompt", "Copy prompt"), "ghep_lai": t("Ghép lại", "Start over"),
         "cau_goc": t("Câu gốc", "Starting line"), "lenh_trong": t("Chưa có mảnh nào. AI sẽ đoán bừa.", "No pieces yet. The AI will guess."),
         "lenh_bat_dau": t("Chạm mảnh bên dưới để ghép 👇", "Tap the pieces below to build 👇"),
         "lenh_dem": t("Đã ghép {n}/5 mảnh.", "{n}/5 pieces added."),

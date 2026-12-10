@@ -98,7 +98,7 @@ def tao_do_in():
         "bs_sua": t("Vy tự sửa", "Vy's fix"), "bs_nho": t("Ghi vào sổ lỗi", "Into the mistake log"),
         "bs_prompt_h": t("Câu dặn AI chấm bài, không giải hộ", "Prompt: AI marks your work, doesn't solve it"),
         "bs_prompt_meo": t("AI có thể đọc nhầm chữ viết tay. So đề nó chép lại với đề thật, và thử đáp số bằng máy tính cầm tay.", "AI can misread handwriting. Compare the problem it copied with the real one, and check the answer on a calculator."),
-        "chep": t("Chép câu lệnh", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"),
+        "chep": t("Chép prompt", "Copy prompt"), "da_chep": t("Đã chép!", "Copied!"),
         "bs_ten": t("Sổ lỗi của", "Mistake log for"), "bs_ten_goi_y": t("tên em", "your name"),
         "bs_dien_san": t("Ghi sẵn các lỗi vừa tìm được", "Pre-fill the mistakes you just found"),
         "bs_dong": t("Số dòng trống", "Blank rows"),

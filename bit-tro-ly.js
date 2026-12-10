@@ -123,6 +123,8 @@
     if (!bang.hidden || (nho.get("im") && !ngu)) return;
     // NH2 (18/11): không nói khi đang có hộp thoại mở (ví dụ hộp "Bạn là ai?"), đỡ chồng hai lớp lên nhau
     if (document.querySelector("dialog[open]")) return;
+    // UX3 (10/12): bên dưới Bit đang là nút của trang (đáp án, Làm lại...) thì không bật bóng thoại che lên
+    if (document.documentElement.classList.contains("noi-nhuong")) return;
     noiChu.textContent = cau;
     noi.hidden = false;
     hop.classList.remove("bit-lui");

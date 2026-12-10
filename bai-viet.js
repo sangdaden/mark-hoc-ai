@@ -1,4 +1,4 @@
-// Trang bài viết: nút YouTube và ngày theo lịch ra mắt + trình phát YouTube kiểu "lite" + nút "Sao chép prompt" + chia sẻ bài
+// Trang bài viết: nút YouTube và ngày theo lịch ra mắt + trình phát YouTube kiểu "lite" + nút "Chép prompt" + chia sẻ bài
 (function () {
   var EN = document.documentElement.lang === "en";
   var THANG = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
