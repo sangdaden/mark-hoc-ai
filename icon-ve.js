@@ -40,6 +40,7 @@
     return b;
   }
   function thay(t) {
+    if (!t.parentNode) return; // nút đã bị trang khác gỡ khỏi cây (dem-lai-xe): bỏ qua
     var v = t.nodeValue; RE.lastIndex = 0;
     if (!v || !RE.test(v) || bo_qua(t)) return;
     var f = document.createDocumentFragment(), cuoi = 0, m; RE.lastIndex = 0;
