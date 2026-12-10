@@ -3467,7 +3467,7 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
 
 /* SG3: Video mẫu trên điện thoại thành hàng vuốt ngang (trước đây 4 video xếp dọc, 4,7 màn) */
 @media (max-width: 520px) {
-  .dv-maus { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; margin-right: calc(-1 * var(--pad, 20px)); padding-right: var(--pad, 20px); }
+  .dv-maus { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
   .dv-mau { flex: 0 0 68%; scroll-snap-align: start; }
   .dv-mau video { max-height: 52vh; width: auto; max-width: 100%; margin: 0 auto; }
 }
@@ -3513,3 +3513,4 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
   .vm-dong a { grid-template-columns: 1fr auto; grid-template-areas: "ngay xem" "ten ten"; row-gap: 4px; }
   .vm-dong time { grid-area: ngay; } .vm-ten { grid-area: ten; } .vm-xem { grid-area: xem; }
 }
+.regions:focus-visible, .dv-maus:focus-visible, .sp-thes:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 12px; }
