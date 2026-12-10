@@ -480,7 +480,7 @@
       xoa(svg); hep();
       var q = Q[cau];
       catO.hidden = !(cau === "quan1" && loai === "cot");
-      svg.setAttribute("aria-label", loai ? (EN ? "Chart: " : "Biểu đồ: ") + loai : "");
+      svg.setAttribute("aria-label", loai ? (EN ? "Chart: " : "Biểu đồ: ") + loai : (EN ? "Chart" : "Biểu đồ"));
       if (!loai) { chuGiua(svg, W / 2, H / 2, L.chon, "pdl-nhan"); chu.textContent = ""; hop.hidden = true; return; }
       if (loai === "cot") veCot(q, false, cau === "quan1" && cat.checked ? B.cat_truc : 0);
       else if (loai === "duong") veDuong(q);

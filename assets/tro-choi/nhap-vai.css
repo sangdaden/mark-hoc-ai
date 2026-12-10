@@ -1,8 +1,10 @@
 /* Trò chơi "Nhập vai rẽ nhánh" (nhap-vai.html): CSS riêng, chỉ trang này nạp. Tiền tố .nv- */
+/* main.nv của trò Nhập vai trùng tên lớp .nv (nhân vật phụ, style.css) nên bị thành hàng flex, thẻ chọn vai co về 0 trên điện thoại (audit 10/12/2026) */
+main.nv { display: block; }
 .nv { max-width: 1112px; margin: 0 auto; padding: 28px 16px 56px; --nv-a: #2563EB; --nv-b: #0EA5E9; --nv-nhat: #DBEAFE; }
 .nv-mau-xanh { --nv-a: #2563EB; --nv-b: #0EA5E9; --nv-nhat: #DBEAFE; }
 .nv-mau-xanh-la { --nv-a: #0F766E; --nv-b: #22C55E; --nv-nhat: #D1FAE5; }
-.nv-mau-cam { --nv-a: #EA580C; --nv-b: #F59E0B; --nv-nhat: #FFEDD5; }
+.nv-mau-cam { --nv-a: #C2410C; --nv-b: #F59E0B; --nv-nhat: #FFEDD5; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .nv-mau-xanh { --nv-nhat: #13294B; }
   :root:not([data-theme="light"]) .nv-mau-xanh-la { --nv-nhat: #0F2E2A; }
