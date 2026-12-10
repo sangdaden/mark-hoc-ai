@@ -69,7 +69,10 @@
       var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
       var o_vn = /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(tz);
       var sang = ngon_ngu === "vi" ? "en" : "vi";
-      if (ngon_ngu === "vi" ? (co_vi || o_vn) : !co_vi) return;
+      // L9 (audit 10/12/2026): người đã bấm đổi thứ tiếng (mhai-lang, cai-dat.js) thì theo lựa chọn đó, không đoán theo trình duyệt nữa
+      var thich = localStorage.getItem("mhai-lang");
+      if (thich === ngon_ngu) return;
+      if (thich !== sang && (ngon_ngu === "vi" ? (co_vi || o_vn) : !co_vi)) return;
       var lk = document.querySelector('link[rel="alternate"][hreflang="' + sang + '"]');
       if (!lk) return;
       var den = lk.getAttribute("href").replace(/^https:\/\/markhocai\.com/, "");
