@@ -14,11 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  # Tách dựng và đăng thành hai job (mẫu chuẩn của GitHub): deploy-pages gọi ngay sau
+  # upload trong cùng job hay thấy "Found 0 artifact(s)" vì API danh sách artifact chưa kịp cập nhật.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -38,8 +37,23 @@ jobs:
         run: |
           find . -name "*.html" -not -path "./.git/*" -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
           echo "{\"v\":\"${GITHUB_SHA::7}\"}" > phien-ban.json
+      # Giữ v3: v4 bỏ file bắt đầu bằng dấu chấm (.nojekyll)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.lan-hai.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Lỗi tạm của API artifact thì chờ 60 giây rồi thử lại một lần, khỏi phải bấm chạy lại
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: lan-hai
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
