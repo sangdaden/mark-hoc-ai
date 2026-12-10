@@ -114,7 +114,8 @@
   const nut = hop.querySelector(".bit-nut"), anh = nut.querySelector("img");
   const noi = hop.querySelector(".bit-noi"), noiChu = noi.querySelector("p");
   const bang = hop.querySelector(".bit-menu"), meoChu = hop.querySelector(".bit-meo p");
-  let mat = MAT, soLanNoi = 0, henGio = 0;
+  let mat = MAT, soLanNoi = 0, henGio = 0, yNoi = 0;
+  const dt = matchMedia("(max-width: 760px)");
   const doiMat = t => { if (t !== mat) { mat = t; anh.src = hinh(t); } };
   const meoMoi = () => { meoChu.textContent = meo[Math.floor(Math.random() * meo.length)]; };
 
@@ -130,7 +131,9 @@
     hop.classList.add("bit-nay");
     setTimeout(() => hop.classList.remove("bit-nay"), 700);
     clearTimeout(henGio);
-    henGio = setTimeout(anNoi, 9000);
+    // Điện thoại chật: bóng thoại tắt sớm hơn và tắt ngay khi người xem kéo trang để đọc tiếp (audit 10/12/2026, L7)
+    yNoi = scrollY;
+    henGio = setTimeout(anNoi, dt.matches ? 5000 : 9000);
   }
   // Bóng thoại / menu mọc lên trên Bit; nút Đầu trang ở hàng dưới bên trái Bit nên không bị che (style.css)
   function dangNoi() { document.body.classList.toggle("bit-dang-noi", !noi.hidden || !bang.hidden); }
@@ -169,7 +172,6 @@
 
   // Lần 1 sau 6 giây, lần 2 khi đã kéo xuống được nửa trang.
   // Điện thoại: lần 1 đợi tới khi đã kéo qua phần đầu trang để bóng thoại không che các nút ở hero
-  const dt = matchMedia("(max-width: 760px)");
   const quaDau = () => !dt.matches || scrollY > innerHeight * 0.6;
   // NH2 (18/11): điện thoại chật, Bit chỉ tự nói một lần trong cả phiên (mọi trang), máy tính giữ 2 lần mỗi trang
   const noiLan = () => {
@@ -191,6 +193,7 @@
   let yTruoc = scrollY, henHien = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
+    if (dt.matches && !noi.hidden && !ngu && Math.abs(y - yNoi) > 60) anNoi();
     if (dt.matches && y > yTruoc + 4 && bang.hidden && noi.hidden) hop.classList.add("bit-lui");
     else if (y < yTruoc) hop.classList.remove("bit-lui");
     yTruoc = y;
