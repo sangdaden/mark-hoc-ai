@@ -3401,6 +3401,7 @@ body.vtk-trang h1, body.vtk-trang h2 { font-family: var(--f-display); font-weigh
    Nút đầu trang giữ hình cũ, chỉ nới vùng bấm bằng ::after; các nút trong nội dung nới đệm. */
 .top-tools button, .top-tools a { position: relative; }
 .top-tools button::after, .top-tools a::after { content: ""; position: absolute; inset: -5px -4px; }
+.top-tools a.nut-vtk::after { content: none; } /* nút VTK chỉ hiện ≥ 761 px và có chỗ position: static, vùng nới sẽ tràn ngang */
 html .chip, html .lt-nut, html .tl-loc-nut, html .hd-nut, html .hd-mo, html .cl-menu, html .cl-toan { min-height: 44px; }
 html .hd-x { width: 44px; height: 44px; top: 4px; right: 4px; }
 html .cl-xoa { min-height: 44px; display: inline-flex; align-items: center; }
