@@ -3483,3 +3483,11 @@ html .tl-sap .tl-o-chu small { color: var(--ink); }
   .sp-thes.sp-thes-3 { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
   .sp-thes-3 .sp-the { flex: 0 0 78%; scroll-snap-align: start; }
 }
+
+/* SG5: Câu hỏi khác gọn trên điện thoại */
+.hl-them { display: none; }
+@media (max-width: 760px) {
+  .hl-gon > .hl-an { display: none; }
+  .hl-them { display: block; width: 100%; margin-top: 10px; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--panel); color: var(--ink); font: 700 15px/1.3 var(--f-body); cursor: pointer; }
+  .hl-them:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+}
