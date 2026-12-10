@@ -15,6 +15,8 @@
     document.querySelectorAll("a.btn-yt[data-so]").forEach(function (a) {
       var d = lich[a.dataset.so] || a.dataset.ngay;  // tập phụ (5.1...) ghi ngày ra mắt ngay trên nút
       if (!d || d <= homNay) return;
+      // Bài học đã có video trên YouTube (không công khai, C1 audit 10/12/2026) dù chưa tới lịch đăng mạng xã hội: giữ nút xem video
+      if (d === "sap" && /youtube\.com\/(shorts|watch)/.test(a.href)) return;
       a.href = a.dataset.kenh;
       a.textContent = EN ? "Follow on YouTube" : "Theo dõi kênh YouTube";
       var note = a.nextElementSibling;
@@ -29,7 +31,7 @@
     // Video chưa có lịch đăng ("sap" trong lich-ra-mat.json, Sang chọn 24/11/2026): bỏ ngày cũ, ghi "Sắp ra mắt"
     var soBai = (location.pathname.match(/\/bai\/0*(\d+)-[^/]*$/) || [])[1], sap = !!soBai && lich[soBai] === "sap";
     document.querySelectorAll("time.ngay-dang").forEach(function (el) {
-      if (sap) el.textContent = EN ? "Coming soon" : "Sắp ra mắt";
+      if (sap) el.textContent = document.querySelector(".yt-lite") ? (EN ? "Lesson video" : "Có video bài học") : EN ? "Coming soon" : "Sắp ra mắt";
       else if (el.getAttribute("datetime") > homNay) el.textContent = el.textContent.replace(EN ? "Published" : "Lên kênh", EN ? "Coming" : "Ra mắt");
     });
   }).catch(function () {});
