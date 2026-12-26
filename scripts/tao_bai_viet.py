@@ -1803,10 +1803,21 @@ def tao_cam_bien():
         v = co_bai[int(so)]
         return {"so": so, "ten": seo[so], "url": f"bai/{ten_file(v)}.html"}
     cb = {k: {"ten": chu(x["ten"]), "mo_ta": chu(x["mo_ta"]), "video": video(x["video"]),
-              "bo_phan": [{"id": b["id"], "ten": chu(b["ten"]), "chu": chu(b["chu"])} for b in x["bo_phan"]]} for k, x in D["cam_bien"].items()}
+              "di_theo": chu(x["di_theo"]), "bo_phan": [{"id": b["id"], "mau": b["mau"], **{c: chu(b[c]) for c in ("ten", "chu", "so", "nhan_ra", "hoi")}} for b in x["bo_phan"]]} for k, x in D["cam_bien"].items()}
     tt = [{"id": c["id"], "thoi_tiet": c["thoi_tiet"], "can": c["can"], "de": chu(c["de"]), "giai": chu(c["giai"]), "video": video(c["video"])} for c in D["thu_thach"]]
     nhan = {
-        "tach": t("Tách rời", "Explode"), "gop": t("Lắp lại", "Assemble"), "cham": t("Chạm vào một bộ phận để xem nó làm gì. Kéo để xoay, chụm hai ngón để phóng to.", "Tap a part to see what it does. Drag to rotate, pinch to zoom."),
+        # phần 1 "Mổ xẻ cảm biến" (cam-bien-mo-xe.js)
+        "tach": t("Tách rời", "Explode"), "cat_lop": t("Cắt lớp", "Slice"), "keo_cat": t("Kéo để cắt vỏ ra", "Drag to slice the case open"), "keo_tach": t("Kéo để tách các bộ phận", "Drag to pull the parts apart"),
+        "chon_cam_bien": t("Chọn cảm biến", "Choose a sensor"), "cach_xem": t("Cách xem", "View mode"), "phong_to": t("Phóng to", "Zoom in"), "thu_nho": t("Thu nhỏ", "Zoom out"),
+        "hien_ten": t("Hiện tên bộ phận", "Show part names"), "dung_yen": t("Dừng chuyển động", "Pause motion"), "cho_chay": t("Cho chuyển động", "Play motion"), "ve_dau": t("Về góc nhìn đầu", "Reset view"),
+        "toan_man": t("Xem toàn màn hình", "Full screen"), "thoat_toan_man": t("Thoát toàn màn hình", "Exit full screen"),
+        "hoac_cham": t("Hoặc chạm thẳng vào một bộ phận", "Or tap any part"), "chang": t("Chặng", "Stop"), "so_that": t("Ngoài đời", "In real life"), "trong_mh": t("Trong mô hình", "In the model"),
+        "quay_lai": t("Quay lại", "Back"), "di_tiep": t("Đi tiếp", "Next"), "di_tu_day": t("Đi tiếp từ đây", "Tour from here"), "tat_ca": t("Tất cả bộ phận", "All parts"),
+        "tim_bp": t("Đố tìm bộ phận", "Find-the-part quiz"), "dau": t("Dấu", "Marker"), "cau": t("Câu", "Question"), "cach_tim": t("Chạm vào bộ phận trong mô hình, hoặc bấm chữ cái gắn trên nó.", "Tap the part in the model, or its lettered marker."),
+        "chi_cho": t("Chỉ cho mình", "Show me"), "cau_tiep": t("Câu tiếp", "Next question"), "xem_diem": t("Xem kết quả", "See my score"), "thoi_tim": t("Thôi đố", "Leave quiz"),
+        "dung_roi": t("Đúng rồi, đó là", "Correct, that is:"), "day_ne": t("Nó đây:", "Here it is:"), "chua_dung": t("Chưa đúng, đó là: %s. Thử lại nhé.", "Not quite, that is: %s. Try again."),
+        "diem_cao": t("Tìm trúng hết ngay lần đầu!", "Every one on the first try!"), "diem_kha": t("Khá lắm, gần hết rồi.", "Nice, almost all of them."), "diem_thap": t("Đi theo tín hiệu một vòng rồi thử lại nhé.", "Take the tour once, then try again."),
+        "diem_chu": t("Đây là số bộ phận bạn chạm đúng ngay lần đầu.", "That is how many parts you found on the first try."), "thu_cb": t("Mở tiếp %s", "Open up the %s"), "tim_lai": t("Đố lại", "Play again"),
         "xem_video": t("Xem video", "Watch video"), "ban": t("Bắn tia laser", "Fire the laser"), "khoang": t("Khoảng cách tới vật", "Distance to object"),
         "thoi_gian": t("Thời gian đi và về", "Round-trip time"), "cong_thuc": t("Ánh sáng đi 30 cm mỗi nano giây (ns). Tia phải đi tới vật rồi quay về, nên khoảng cách = thời gian × 30 cm ÷ 2.", "Light travels 30 cm per nanosecond (ns). The pulse goes out and back, so distance = time × 30 cm ÷ 2."),
         "ns": "ns", "m": "m", "nhin": t("Nhìn bằng", "View with"), "mat": t("Mắt người", "Human eye"),

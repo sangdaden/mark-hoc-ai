@@ -2072,6 +2072,93 @@ html:has(.bt-hop[open]) { overflow: hidden; }
   .cb-san { aspect-ratio: 1 / 1; max-height: 70vh; width: 100%; }
 }
 
+/* Mổ xẻ cảm biến (cam-bien-mo-xe.js): khung 3D và bảng cao bằng nhau, nút nổi trên khung, có chế độ toàn màn hình */
+.cb-o.cbm { grid-template-columns: minmax(0, 1fr) 380px; gap: 0; align-items: stretch; height: clamp(520px, 76vh, 700px); border: 1.5px solid var(--edge); border-radius: 22px; overflow: hidden; background: var(--panel); box-shadow: 0 20px 40px -28px rgba(15, 23, 42, .55); }
+.cbm .cb-san { aspect-ratio: auto; max-height: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.cbm .cb-san canvas { position: absolute; inset: 0; }
+.cbm .cb-san canvas:active { cursor: grabbing; }
+.cbm .cb-san canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.cbm .cb-ben { overflow-y: auto; padding: 22px 22px 0; border-left: 1.5px solid var(--edge); }
+.cbm-cc { position: absolute; inset: 0; pointer-events: none; }
+.cbm-cc[hidden] { display: none; }
+.cbm-cc > * { pointer-events: auto; }
+.cbm-ba, .cbm-duoi, .cbm-phai { position: absolute; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1.5px solid var(--edge); border-radius: 14px; }
+.cbm-ba { left: 12px; top: 12px; display: flex; padding: 3px; }
+.cbm-ba-nut, .cbm-cach-nut { min-height: 40px; padding: 0 16px; border: 0; border-radius: 11px; background: transparent; color: var(--ink); font: 600 15px/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
+.cbm-cach-nut { padding: 0 12px; font-size: 14px; }
+.cbm-ba-nut:hover, .cbm-cach-nut:hover, .cbm-o:hover { background: var(--bg2); }
+.cbm-ba-nut[aria-pressed="true"], .cbm-cach-nut[aria-pressed="true"], .cbm-o[aria-pressed="true"] { background: #1D4ED8; color: #fff; }
+.cbm-duoi { left: 50%; bottom: 12px; transform: translateX(-50%); width: min(460px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; padding: 3px 14px 3px 3px; }
+.cbm-cach { display: flex; flex: none; }
+.cbm-keo { flex: 1; min-width: 60px; height: 40px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.cbm-phai { right: 12px; top: 12px; display: grid; padding: 3px; }
+.cbm-o { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 11px; background: transparent; color: var(--ink); font: 700 18px/1 var(--f-body); cursor: pointer; }
+.cbm-o svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cbm-the { position: absolute; left: 0; top: 0; padding: 5px 10px; border-radius: 9px; background: color-mix(in srgb, var(--panel) 94%, transparent); color: var(--ink); border: 1.5px solid var(--edge); font: 600 13px/1.2 var(--f-body); white-space: nowrap; will-change: transform; }
+.cbm-the.is-chon { background: #0F172A; border-color: #0F172A; color: #fff; }
+.cbm-dau { position: absolute; left: 0; top: 0; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 2.5px solid #0F172A; background: #fff; color: #0F172A; font: 800 15px/1 var(--f-body); cursor: pointer; }
+.cbm-dau:hover { background: #FACC15; }
+.cbm-dau.is-dung { background: #047857; border-color: #047857; color: #fff; }
+.cbm-dau.is-sai { background: #B91C1C; border-color: #B91C1C; color: #fff; }
+.cbm-ten { margin: 0; font: 400 34px/1.2 var(--f-to); text-wrap: balance; }
+.cbm-ten:focus { outline: none; }
+.cbm-hoi { font: 800 22px/1.35 var(--f-display); }
+.cbm-chu { margin: 0; line-height: 1.6; color: var(--ink); }
+.cbm-hai { display: grid; gap: 8px; }
+.cbm-chinh { justify-content: center; min-height: 52px; font-size: 17px !important; }
+.cbm-phu { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--edge); background: transparent; color: var(--ink); font: 600 15px/1.2 var(--f-body); cursor: pointer; }
+.cbm-phu:hover:not(:disabled) { border-color: var(--blue); }
+.cbm-phu:disabled { opacity: .45; cursor: default; }
+.cbm-nhan { margin: 6px 0 -4px; font-size: 14px; color: var(--muted); }
+.cbm-ds { display: flex; flex-wrap: wrap; gap: 8px; }
+.cbm-bp { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 11px; border-radius: 999px; border: 1.5px solid var(--edge); background: transparent; color: var(--ink); font: 500 14px/1.2 var(--f-body); cursor: pointer; }
+.cbm-bp:hover { border-color: var(--blue); background: var(--bg2); }
+.cbm-cham { flex: none; width: 13px; height: 13px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
+.cbm-chang { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--muted); }
+.cbm-lien { margin-left: auto; min-height: 36px; padding: 0 2px; border: 0; background: none; color: var(--blue-chu); font: 600 14px/1.2 var(--f-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cbm-tien { flex: none; height: 5px; border-radius: 5px; background: var(--edge); overflow: hidden; }
+.cbm-tien i { display: block; height: 100%; background: var(--blue); }
+.cbm-so { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 2px 0 0; padding-top: 12px; border-top: 1.5px solid var(--edge); font-size: 14px; line-height: 1.45; }
+.cbm-so dt { color: var(--muted); }
+.cbm-so dd { margin: 0; font-weight: 600; }
+.cbm-nav { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: auto -22px 0; padding: 12px 22px 16px; background: var(--panel); }
+.cbm-nav .btn { flex: 1; justify-content: center; min-height: 44px; padding: 8px 16px; white-space: nowrap; }
+.cbm .cb-video { margin-block: auto 18px; }
+.cbm-loi { margin: 0; min-height: 3em; line-height: 1.55; color: var(--muted); }
+.cbm-loi.is-dung { color: #047857; font-weight: 600; }
+.cbm-loi.is-sai { color: #B91C1C; font-weight: 600; }
+:root[data-theme="dark"] .cbm-loi.is-dung { color: #34D399; }
+:root[data-theme="dark"] .cbm-loi.is-sai { color: #FCA5A5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cbm-loi.is-dung { color: #34D399; } :root:not([data-theme="light"]) .cbm-loi.is-sai { color: #FCA5A5; } }
+.cbm-diem { margin: 0; font: 400 64px/1.1 var(--f-to); color: var(--blue-chu); }
+.cb-o.cbm.cbm-full { position: fixed; inset: 0; z-index: 1000; height: 100vh; height: 100dvh; max-width: none; border: 0; border-radius: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+html.cbm-khoa, html.cbm-khoa body { overflow: hidden; }
+@media (max-width: 860px) {
+  .cb-o.cbm { --cbm-cao: min(54vh, 440px); grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  @supports (height: 1svh) { .cb-o.cbm { --cbm-cao: min(54svh, 440px); } }
+  .cbm .cb-san { height: var(--cbm-cao);  position: sticky; top: var(--dau-ghim, 0px); z-index: 3; border-radius: 20px 20px 0 0; border-bottom: 1.5px solid var(--edge); }
+  .cbm .cb-ben { overflow: visible; padding: 16px 16px 0; border-left: 0; gap: 10px; }
+  .cbm-ba { left: 8px; top: 8px; } .cbm-phai { right: 8px; top: 8px; } .cbm-duoi { bottom: 8px; width: calc(100% - 16px); }
+  .cbm .cbm-nav { order: -1; top: calc(var(--dau-ghim, 0px) + var(--cbm-cao)); bottom: auto; z-index: 2; margin-block: -16px 0; padding-block: 10px 6px; }
+  .cbm-ba-nut { padding: 0 13px; font-size: 14px; }
+  .cbm-ten { font-size: 28px; } .cbm-hoi { font-size: 19px; }
+  .cbm-nav { margin-inline: -16px; padding: 10px 16px 14px; }
+  .cbm .cb-video { margin-block: 4px 14px; }
+  .cbm .cb-ben { padding-bottom: 16px; }
+  .cb-o.cbm.cbm-full { grid-template-rows: minmax(0, 54fr) minmax(0, 46fr); }
+  .cbm.cbm-full .cb-san { height: 100%; position: relative; top: 0; border-radius: 0; }
+  .cbm.cbm-full .cbm-nav { top: 0; }
+  .cbm.cbm-full .cb-ben { overflow-y: auto; }
+}
+@media (max-width: 560px) {
+  .cbm-ba { right: 8px; } .cbm-ba-nut { flex: 1; padding: 0 6px; }
+  .cbm-phai { top: 62px; display: flex; }
+  .cbm-the { padding: 4px 8px; font-size: 12px; }
+}
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 480px) {
+  .cb-o.cbm.cbm-full { grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); }
+}
+
 /* Trò chơi "Lừa đảo hay thật?" (lua-dao-hay-that.html, lua-dao.js): màn hình điện thoại giả lập + bảng chọn */
 .ld { max-width: 940px; margin: 0 auto; padding: 28px 16px 56px; }
 .ld-dau { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font: 500 14px/1.4 var(--f-mono); color: var(--muted); }

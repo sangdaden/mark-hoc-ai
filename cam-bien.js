@@ -1,5 +1,5 @@
 /* Phòng thí nghiệm cảm biến 3D (phong-thi-nghiem-cam-bien.html, en/): 4 phần
-   1. Mổ xẻ: mô hình LiDAR, camera, radar, tách rời từng bộ phận, chạm để đọc giải thích.
+   1. Mổ xẻ (cam-bien-mo-xe.js): cắt lớp, tách rời, đi theo đường tín hiệu, đố tìm bộ phận trong LiDAR, camera, radar.
    2. Đo bằng ánh sáng: bắn xung laser tới vật rồi về, tính thời gian (ns) theo khoảng cách.
    3. Con phố: đổi nắng / đêm / mưa / sương và nhìn bằng mắt người, camera, LiDAR (đám mây điểm), radar (đốm + tốc độ), hoặc ghép cả ba.
    4. Thử thách: chọn ít cảm biến nhất mà vẫn đủ cho từng tình huống.
@@ -7,6 +7,7 @@
    Three.js r160 để sẵn trong assets/vendor/three (giấy phép MIT), không tải gì từ CDN. Không chạy được WebGL thì vẫn dùng được bảng và thử thách. */
 import * as THREE from "./assets/vendor/three/three.module.min.js";
 import { OrbitControls } from "./assets/vendor/three/OrbitControls.js";
+import { moXe } from "./cam-bien-mo-xe.js?v=dev";
 
 const nguon = document.getElementById("cb-du-lieu");
 const D = JSON.parse(nguon.textContent);
@@ -76,201 +77,7 @@ function texChu(chu, opt) {
   return t;
 }
 
-// ---------- 1. Mổ xẻ cảm biến ----------
-function moXe() {
-  const scene = new THREE.Scene();
-  scene.background = mauNen();
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb7d6, 1.6));
-  const den = new THREE.DirectionalLight(0xffffff, 2.2);
-  den.position.set(4, 8, 6);
-  scene.add(den);
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(7.5, 6, 10);
-  const san3 = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 }));
-  san3.rotation.x = -Math.PI / 2;
-  scene.add(san3);
-
-  const kinhMo = (mau, o) => ({ color: mau, transparent: true, opacity: o, roughness: 0.15, metalness: 0.2, depthWrite: false });
-  const mo = {};
-  // mỗi bộ phận: { id, vat: Object3D, goc: vị trí lắp, tach: dịch khi tách rời }
-  function bp(nhom, id, obj, goc, tach) {
-    obj.position.copy(goc);
-    obj.traverse((m) => { if (m.isMesh) m.userData.bp = id; });
-    nhom.add(obj);
-    return { id, vat: obj, goc: goc.clone(), tach: tach.clone() };
-  }
-
-  // LiDAR: đế, mạch, đầu quay (vỏ trong suốt) chứa bộ phát, gương, mắt thu
-  {
-    const g = new THREE.Group(), quay = new THREE.Group();
-    const ds = [];
-    ds.push(bp(g, "de", vat(new THREE.CylinderGeometry(1.25, 1.35, 0.7, 48), 0x334155, { metalness: 0.6, roughness: 0.35 }), new THREE.Vector3(0, 0.35, 0), new THREE.Vector3(0, -0.2, 0)));
-    ds.push(bp(g, "mach", vat(new THREE.CylinderGeometry(1.1, 1.1, 0.12, 6), 0x15803d), new THREE.Vector3(0, 0.78, 0), new THREE.Vector3(0, 0.9, 0)));
-    quay.position.set(0, 0, 0);
-    g.add(quay);
-    ds.push(bp(quay, "dau", vat(new THREE.CylinderGeometry(1.15, 1.15, 1.5, 48, 1, true), 0x0f172a, kinhMo(0x1e293b, 0.28)), new THREE.Vector3(0, 1.62, 0), new THREE.Vector3(0, 2.4, 0)));
-    const phat = new THREE.Group();
-    phat.add(vat(new THREE.BoxGeometry(0.42, 0.42, 0.42), 0x7f1d1d));
-    const dau_ = vat(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 20), MAU.red, { emissive: MAU.red, emissiveIntensity: 1.5 });
-    dau_.rotation.z = Math.PI / 2; dau_.position.x = 0.26; phat.add(dau_);
-    ds.push(bp(quay, "phat", phat, new THREE.Vector3(0.55, 1.45, 0.25), new THREE.Vector3(1.9, 1.4, 0.4)));
-    const guong = vat(new THREE.BoxGeometry(0.08, 0.7, 0.7), 0xe2e8f0, { metalness: 1, roughness: 0.05 });
-    guong.rotation.z = Math.PI / 4;
-    const gG = new THREE.Group(); gG.add(guong);
-    ds.push(bp(quay, "guong", gG, new THREE.Vector3(0, 1.75, -0.2), new THREE.Vector3(0, 1.6, -1.6)));
-    const thu = new THREE.Group();
-    const thuK = vat(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 32), 0x1d4ed8, { metalness: 0.3, roughness: 0.1 });
-    thuK.rotation.z = Math.PI / 2; thu.add(thuK);
-    ds.push(bp(quay, "thu", thu, new THREE.Vector3(-0.55, 1.45, 0.25), new THREE.Vector3(-1.9, 1.4, 0.4)));
-    // tia laser quay theo đầu
-    const tia = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 6, 6), new THREE.MeshBasicMaterial({ color: MAU.red, transparent: true, opacity: 0.75 }));
-    tia.rotation.z = Math.PI / 2; tia.position.set(3.8, 1.45, 0.25);
-    quay.add(tia);
-    mo.lidar = { nhom: g, ds, quay, tia };
-  }
-  // Camera: vỏ, ống kính 3 lớp, khẩu độ, cảm biến ảnh, chip AI
-  {
-    const g = new THREE.Group();
-    const ds = [];
-    ds.push(bp(g, "vo", vat(new THREE.BoxGeometry(2.2, 1.5, 2.4), 0x1e293b, kinhMo(0x334155, 0.3)), new THREE.Vector3(0, 1.05, 0), new THREE.Vector3(0, 2.4, 0)));
-    const kinh = new THREE.Group();
-    [0, 0.42, 0.84].forEach((z, i) => {
-      const k = vat(new THREE.CylinderGeometry(0.5 - i * 0.04, 0.5 - i * 0.04, 0.16, 40), 0x7dd3fc, kinhMo(0x38bdf8, 0.55));
-      k.rotation.x = Math.PI / 2; k.position.z = z; kinh.add(k);
-    });
-    const ong = vat(new THREE.CylinderGeometry(0.58, 0.58, 1.1, 40, 1, true), 0x0f172a, { side: THREE.DoubleSide });
-    ong.rotation.x = Math.PI / 2; ong.position.z = 0.42; kinh.add(ong);
-    ds.push(bp(g, "kinh", kinh, new THREE.Vector3(0, 1.05, 1.15), new THREE.Vector3(0, 0, 2.4)));
-    const khau = vat(new THREE.TorusGeometry(0.4, 0.09, 12, 40), 0x94a3b8, { metalness: 0.8, roughness: 0.3 });
-    ds.push(bp(g, "khau", khau, new THREE.Vector3(0, 1.05, 0.55), new THREE.Vector3(0, 0, 1.3)));
-    const anhCB = (() => {
-      const c = document.createElement("canvas"); c.width = c.height = 64;
-      const x = c.getContext("2d");
-      for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { x.fillStyle = ["#ef4444", "#22c55e", "#3b82f6"][(i + j) % 3]; x.fillRect(i * 4, j * 4, 3, 3); }
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; return t;
-    })();
-    const chipAnh = new THREE.Group();
-    chipAnh.add(vat(new THREE.BoxGeometry(0.9, 0.9, 0.08), 0x111827));
-    const mat = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: anhCB, roughness: 0.4 }));
-    mat.position.z = 0.05; chipAnh.add(mat);
-    ds.push(bp(g, "cam", chipAnh, new THREE.Vector3(0, 1.05, -0.2), new THREE.Vector3(0, 0, -0.3)));
-    const bo = new THREE.Group();
-    bo.add(vat(new THREE.BoxGeometry(1.8, 1.2, 0.1), 0x15803d));
-    const ic = vat(new THREE.BoxGeometry(0.6, 0.6, 0.12), 0x0f172a); ic.position.z = -0.1; bo.add(ic);
-    ds.push(bp(g, "chip", bo, new THREE.Vector3(0, 1.05, -0.85), new THREE.Vector3(0, 0, -1.6)));
-    mo.camera = { nhom: g, ds };
-  }
-  // Radar: nắp, dãy ăng-ten, chip, mạch, vỏ
-  {
-    const g = new THREE.Group();
-    const ds = [];
-    ds.push(bp(g, "vo", vat(new THREE.BoxGeometry(2.6, 2.0, 0.5), 0x64748b, { metalness: 0.7, roughness: 0.35 }), new THREE.Vector3(0, 1.2, -0.35), new THREE.Vector3(0, 0, -1.8)));
-    ds.push(bp(g, "mach", vat(new THREE.BoxGeometry(2.3, 1.75, 0.08), 0x15803d), new THREE.Vector3(0, 1.2, -0.02), new THREE.Vector3(0, 0, -0.8)));
-    const chip = vat(new THREE.BoxGeometry(0.5, 0.5, 0.12), 0x0f172a);
-    ds.push(bp(g, "chip", chip, new THREE.Vector3(0.7, 0.75, 0.08), new THREE.Vector3(1.6, -0.9, 0.3)));
-    const anten = new THREE.Group();
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) {
-      const p = vat(new THREE.BoxGeometry(0.18, 0.18, 0.03), 0xd97706, { metalness: 0.9, roughness: 0.25 });
-      p.position.set(-0.75 + j * 0.3, -0.45 + i * 0.3, 0); anten.add(p);
-    }
-    ds.push(bp(g, "anten", anten, new THREE.Vector3(-0.15, 1.35, 0.06), new THREE.Vector3(0, 0, 0.9)));
-    ds.push(bp(g, "nap", vat(new THREE.BoxGeometry(2.6, 2.0, 0.12), 0xf8fafc, kinhMo(0xf8fafc, 0.35)), new THREE.Vector3(0, 1.2, 0.3), new THREE.Vector3(0, 0, 1.9)));
-    // sóng radio lan ra phía trước
-    const song = [];
-    for (let i = 0; i < 4; i++) {
-      const s = new THREE.Mesh(new THREE.TorusGeometry(1, 0.02, 6, 48, Math.PI * 0.7), new THREE.MeshBasicMaterial({ color: MAU.sky, transparent: true, opacity: 0.6 }));
-      s.rotation.set(0, 0, Math.PI * 0.15);
-      s.userData.pha = i / 4;
-      g.add(s); song.push(s);
-    }
-    mo.radar = { nhom: g, ds, song };
-  }
-  Object.values(mo).forEach((m) => { m.nhom.visible = false; scene.add(m.nhom); });
-
-  let dang = "lidar", tach = 0, muonTach = 0, chon = null;
-  const raycaster = new THREE.Raycaster();
-
-  function to(id) {
-    Object.entries(mo).forEach(([k, m]) => m.ds.forEach((d) => d.vat.traverse((x) => {
-      if (!x.isMesh) return;
-      if (x.userData.goc === undefined) x.userData.goc = x.material.emissive ? x.material.emissive.getHex() : 0;
-      if (x.material.emissive) x.material.emissive.setHex(k === dang && d.id === id ? 0x1d4ed8 : x.userData.goc);
-    })));
-  }
-  function chonBP(id) {
-    chon = id;
-    to(id);
-    veBen();
-    if (id) do_("cam-bien-bo-phan", { cb: dang, bp: id });
-  }
-  function doiCB(k) {
-    dang = k; chon = null;
-    Object.entries(mo).forEach(([kk, m]) => { m.nhom.visible = kk === k; });
-    to(null);
-    veBen();
-  }
-  function veBen() {
-    ben.innerHTML = "";
-    const hang = el("div", "cb-chon-cb");
-    CB.slice().sort((a, b) => ["lidar", "camera", "radar"].indexOf(a) - ["lidar", "camera", "radar"].indexOf(b)).forEach((k) => {
-      const b = nut(D.cb[k].ten, "cb-chip" + (k === dang ? " is-chon" : ""), () => doiCB(k));
-      b.setAttribute("aria-pressed", k === dang ? "true" : "false");
-      hang.appendChild(b);
-    });
-    ben.appendChild(hang);
-    const c = D.cb[dang];
-    ben.appendChild(el("p", "cb-mo-ta", c.mo_ta));
-    ben.appendChild(nut(muonTach ? N.gop : N.tach, "btn btn-yt cb-tach", () => { muonTach = muonTach ? 0 : 1; veBen(); }));
-    const ds = el("div", "cb-bp");
-    c.bo_phan.forEach((b) => {
-      const x = nut(b.ten, "cb-bp-nut" + (b.id === chon ? " is-chon" : ""), () => chonBP(b.id === chon ? null : b.id));
-      x.setAttribute("aria-pressed", b.id === chon ? "true" : "false");
-      ds.appendChild(x);
-    });
-    ben.appendChild(ds);
-    const bpc = c.bo_phan.find((b) => b.id === chon);
-    const the = el("div", "cb-the");
-    if (bpc) { the.appendChild(el("b", null, bpc.ten)); the.appendChild(el("p", null, bpc.chu)); }
-    else the.appendChild(el("p", "cb-goi-y", N.cham));
-    ben.appendChild(the);
-    ben.appendChild(linkVideo(c.video));
-  }
-  function cham(x, y) {
-    const r = canvas.getBoundingClientRect();
-    const v = new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
-    raycaster.setFromCamera(v, camera);
-    const hit = raycaster.intersectObjects(mo[dang].nhom.children, true).find((h) => h.object.userData.bp);
-    chonBP(hit ? (hit.object.userData.bp === chon ? null : hit.object.userData.bp) : null);
-  }
-  function update(dt, t) {
-    tach += (muonTach - tach) * Math.min(1, dt * 5);
-    const m = mo[dang];
-    m.ds.forEach((d) => d.vat.position.copy(d.goc).addScaledVector(d.tach, tach));
-    if (m.quay) {
-      if (!IT_CHUYEN_DONG && tach < 0.05) m.quay.rotation.y += dt * 2.2;
-      m.tia.visible = tach < 0.05;
-    }
-    if (m.song) m.song.forEach((s) => {
-      const k = ((t * 0.5 + s.userData.pha) % 1);
-      s.visible = tach < 0.05;
-      s.scale.setScalar(0.6 + k * 3.2);
-      s.position.set(-0.15, 1.2, 0.5 + k * 3);
-      s.material.opacity = 0.65 * (1 - k);
-    });
-    // nhãn nổi trên bộ phận đang chọn
-    lop.innerHTML = "";
-    if (chon) {
-      const d = m.ds.find((x) => x.id === chon);
-      if (d) {
-        const p = new THREE.Vector3();
-        d.vat.getWorldPosition(p);
-        nhan3d(p, D.cb[dang].bo_phan.find((b) => b.id === chon).ten, camera);
-      }
-    }
-  }
-  doiCB("lidar");
-  return { scene, camera, update, veBen, cham, muc_tieu: new THREE.Vector3(0, 1.8, 0), kc: [5, 20] };
-}
+// ---------- 1. Mổ xẻ cảm biến: ở cam-bien-mo-xe.js ----------
 
 // nhãn chữ HTML gắn vào một điểm 3D
 function nhan3d(p, chu, camera, cls) {
@@ -551,11 +358,13 @@ const KHU = {};
 let tab = "mo-xe", khu = null, controls = null;
 function dungKhu(k) {
   if (!renderer) return null;
-  if (!KHU[k]) KHU[k] = k === "mo-xe" ? moXe() : k === "do-sang" ? doSang() : (KHU["con-pho"] || KHU["thu-thach"] || conPho());
+  if (!KHU[k]) KHU[k] = k === "mo-xe" ? moXe({ THREE, D, N, ben, san, lop, canvas, renderer, el, nut, do_, linkVideo, IT_CHUYEN_DONG }) : k === "do-sang" ? doSang() : (KHU["con-pho"] || KHU["thu-thach"] || conPho());
   return KHU[k];
 }
 function datControls(cam, k) {
   if (controls) controls.dispose();
+  controls = null;
+  if (k.tuLai) return; // phần tự lái camera, không dùng OrbitControls
   controls = new OrbitControls(cam, canvas);
   controls.enableDamping = true;
   controls.target.copy(k.muc_tieu);
@@ -678,10 +487,13 @@ function batThuThach() {
 
 function doiTab(k) {
   tab = k;
+  if (KHU["mo-xe"]) KHU["mo-xe"].bat(false);
+  document.getElementById("cb-khu").classList.toggle("cbm", k === "mo-xe");
   document.querySelectorAll(".cb-tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"));
   khu = dungKhu(k);
   coGian(); // cảnh mới dựng cần đúng tỉ lệ khung
   lop.innerHTML = "";
+  if (khu && khu.bat) khu.bat(true);
   if (khu) datControls(khu.camera, khu);
   if (k === "mo-xe" || k === "do-sang") { if (khu) khu.veBen(); else veKhongCo3D(k); }
   else if (k === "con-pho") { if (khu) { khu.S.ghep = null; if (khu.S.nhin === "mat" && !khu.S.daMo) { khu.S.nhin = "camera"; } khu.S.daMo = true; khu.apDung(); datCam(); } veConPho(); }
@@ -731,7 +543,7 @@ function coGian() {
   if (!renderer) return;
   const w = san.clientWidth, h = san.clientHeight;
   renderer.setSize(w, h, false);
-  Object.values(KHU).forEach((k) => { [k.camera, k.camXe].forEach((c) => { if (c) { c.userData.fov = c.userData.fov || c.fov; c.aspect = w / h;
+  Object.values(KHU).forEach((k) => { if (k.coGian) { k.coGian(w, h); return; } [k.camera, k.camXe].forEach((c) => { if (c) { c.userData.fov = c.userData.fov || c.fov; c.aspect = w / h;
     c.fov = w < h && c !== k.camXe ? c.userData.fov * 1.5 : c.userData.fov; // khung dọc trên điện thoại: lùi xa hơn để thấy trọn mô hình
     c.updateProjectionMatrix(); } }); });
 }
@@ -747,7 +559,7 @@ if (renderer) {
     renderer.render(khu.scene, cam);
   });
   // đổi nền sáng / tối của trang thì đổi nền cảnh 1, 2
-  new MutationObserver(() => { ["mo-xe", "do-sang"].forEach((k) => { if (KHU[k]) KHU[k].scene.background = mauNen(); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(() => { if (KHU["mo-xe"]) KHU["mo-xe"].doiNen(); if (KHU["do-sang"]) KHU["do-sang"].scene.background = mauNen(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 }
 doiTab("mo-xe");
 coGian();
