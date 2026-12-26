@@ -1792,7 +1792,7 @@ def tao_cam_bien():
     p = t("", "../")
     D = load("cam-bien")
     L = LG
-    chu = lambda x: x[L] if isinstance(x, dict) and L in x else x
+    chu = lambda x: x[L] if isinstance(x, dict) and L in x else {k: chu(y) for k, y in x.items()} if isinstance(x, dict) else [chu(y) for y in x] if isinstance(x, list) else x
     def video(so):
         so = str(so)
         if "." in so:
@@ -1803,24 +1803,48 @@ def tao_cam_bien():
         v = co_bai[int(so)]
         return {"so": so, "ten": seo[so], "url": f"bai/{ten_file(v)}.html"}
     cb = {k: {"ten": chu(x["ten"]), "mo_ta": chu(x["mo_ta"]), "video": video(x["video"]),
-              "bo_phan": [{"id": b["id"], "ten": chu(b["ten"]), "chu": chu(b["chu"])} for b in x["bo_phan"]]} for k, x in D["cam_bien"].items()}
-    tt = [{"id": c["id"], "thoi_tiet": c["thoi_tiet"], "can": c["can"], "de": chu(c["de"]), "giai": chu(c["giai"]), "video": video(c["video"])} for c in D["thu_thach"]]
+              "di_theo": chu(x["di_theo"]), "bo_phan": [{"id": b["id"], "mau": b["mau"], **{c: chu(b[c]) for c in ("ten", "chu", "so", "nhan_ra", "hoi")}} for b in x["bo_phan"]]} for k, x in D["cam_bien"].items()}
+    tt = [{"id": c["id"], "thoi_tiet": c["thoi_tiet"], "can": c["can"], "de": chu(c["de"]), "giai": chu(c["giai"]), "xong": chu(c["xong"]), "video": video(c["video"])} for c in D["thu_thach"]]
     nhan = {
-        "tach": t("Tách rời", "Explode"), "gop": t("Lắp lại", "Assemble"), "cham": t("Chạm vào một bộ phận để xem nó làm gì. Kéo để xoay, chụm hai ngón để phóng to.", "Tap a part to see what it does. Drag to rotate, pinch to zoom."),
-        "xem_video": t("Xem video", "Watch video"), "ban": t("Bắn tia laser", "Fire the laser"), "khoang": t("Khoảng cách tới vật", "Distance to object"),
-        "thoi_gian": t("Thời gian đi và về", "Round-trip time"), "cong_thuc": t("Ánh sáng đi 30 cm mỗi nano giây (ns). Tia phải đi tới vật rồi quay về, nên khoảng cách = thời gian × 30 cm ÷ 2.", "Light travels 30 cm per nanosecond (ns). The pulse goes out and back, so distance = time × 30 cm ÷ 2."),
-        "ns": "ns", "m": "m", "nhin": t("Nhìn bằng", "View with"), "mat": t("Mắt người", "Human eye"),
-        "muc": [t("Không biết", "Can't tell"), t("Mờ, ước chừng", "Rough guess"), t("Rõ", "Clear")],
-        "ghep": t("Ghép cả ba (sensor fusion)", "All three (sensor fusion)"), "bang": t("Cảm biến này biết gì?", "What does this sensor know?"),
-        "chon_cb": t("Chọn ít cảm biến nhất mà vẫn đủ", "Pick the fewest sensors that still do the job"), "kiem": t("Kiểm tra", "Check"), "tiep": t("Thử thách tiếp", "Next challenge"),
-        "dung_gon": t("Chuẩn, và gọn nhất!", "Right, and as lean as it gets!"), "dung_thua": t("Đủ rồi, nhưng có thể bỏ bớt một cảm biến.", "That works, but you could drop a sensor."), "thieu": t("Chưa đủ.", "Not enough."),
-        "thieu_gi": t("Còn thiếu", "Still missing"), "ket": t("Bạn giải gọn", "Solved leanly"), "lai": t("Làm lại", "Try again"), "thu_thach": t("Thử thách", "Challenge"),
-        "khong_3d": t("Máy của bạn chưa chạy được đồ họa 3D (WebGL). Bạn vẫn xem được bảng và thử thách bên dưới, hoặc xem video.", "Your device can't run 3D graphics (WebGL). The tables and challenges below still work, or watch the videos."),
-        "nguoi": t("Người đi bộ", "Pedestrian"), "xe_may": t("Xe máy", "Motorbike"), "kmh": "km/h",
-        "doc_den": t("Camera đọc: đèn ĐỎ", "Camera reads: RED light"), "doc_bien": t("Biển: tối đa 40 km/h", "Sign: 40 km/h limit"),
+        # phần 1 "Mổ xẻ cảm biến" (cam-bien-mo-xe.js)
+        "tach": t("Tách rời", "Explode"), "cat_lop": t("Cắt lớp", "Slice"), "keo_cat": t("Kéo để cắt vỏ ra", "Drag to slice the case open"), "keo_tach": t("Kéo để tách các bộ phận", "Drag to pull the parts apart"),
+        "chon_cam_bien": t("Chọn cảm biến", "Choose a sensor"), "cach_xem": t("Cách xem", "View mode"), "phong_to": t("Phóng to", "Zoom in"), "thu_nho": t("Thu nhỏ", "Zoom out"),
+        "hien_ten": t("Hiện tên bộ phận", "Show part names"), "dung_yen": t("Dừng chuyển động", "Pause motion"), "cho_chay": t("Cho chuyển động", "Play motion"), "ve_dau": t("Về góc nhìn đầu", "Reset view"),
+        "toan_man": t("Xem toàn màn hình", "Full screen"), "thoat_toan_man": t("Thoát toàn màn hình", "Exit full screen"),
+        "hoac_cham": t("Hoặc chạm thẳng vào một bộ phận", "Or tap any part"), "chang": t("Chặng", "Stop"), "so_that": t("Ngoài đời", "In real life"), "trong_mh": t("Trong mô hình", "In the model"),
+        "quay_lai": t("Quay lại", "Back"), "di_tiep": t("Đi tiếp", "Next"), "di_tu_day": t("Đi tiếp từ đây", "Tour from here"), "tat_ca": t("Tất cả bộ phận", "All parts"),
+        "tim_bp": t("Đố tìm bộ phận", "Find-the-part quiz"), "dau": t("Dấu", "Marker"), "cau": t("Câu", "Question"), "cach_tim": t("Chạm vào bộ phận trong mô hình, hoặc bấm chữ cái gắn trên nó.", "Tap the part in the model, or its lettered marker."),
+        "chi_cho": t("Chỉ cho mình", "Show me"), "cau_tiep": t("Câu tiếp", "Next question"), "xem_diem": t("Xem kết quả", "See my score"), "thoi_tim": t("Thôi đố", "Leave quiz"),
+        "dung_roi": t("Đúng rồi, đó là", "Correct, that is:"), "day_ne": t("Nó đây:", "Here it is:"), "chua_dung": t("Chưa đúng, đó là: %s. Thử lại nhé.", "Not quite, that is: %s. Try again."),
+        "diem_cao": t("Tìm trúng hết ngay lần đầu!", "Every one on the first try!"), "diem_kha": t("Khá lắm, gần hết rồi.", "Nice, almost all of them."), "diem_thap": t("Đi theo tín hiệu một vòng rồi thử lại nhé.", "Take the tour once, then try again."),
+        "diem_chu": t("Đây là số bộ phận bạn chạm đúng ngay lần đầu.", "That is how many parts you found on the first try."), "thu_cb": t("Mở tiếp %s", "Open up the %s"), "tim_lai": t("Đố lại", "Play again"),
+        # phần 2 tới 4 (cam-bien-canh.js), chung một con phố
+        "xem_video": t("Xem video", "Watch video"), "mat": t("Mắt người", "Human eye"), "kmh": "km/h", "muc": [t("Không biết", "Can't tell"), t("Ước chừng", "Rough guess"), t("Rõ", "Clear")],
+        "ban": t("Bắn tia laser", "Fire the laser"), "khoang": t("Khoảng cách tới vật", "Distance to object"),
+        "cong_thuc": t("Ánh sáng đi 30 cm mỗi nano giây (ns). Tia phải đi tới vật rồi quay về, nên khoảng cách = thời gian × 30 cm ÷ 2.", "Light travels 30 cm per nanosecond (ns). The pulse goes out and back, so distance = time × 30 cm ÷ 2."),
+        "cac_buoc": t("Các bước", "Steps"), "mot_xung": t("Một xung", "One pulse"), "mot_vong": t("Một vòng quét", "One sweep"), "dam_may": t("Cả đám mây", "The full cloud"),
+        "chu_xung": t("LiDAR bắn ra một xung laser rất ngắn, xung chạm vật rồi dội về. Bấm giờ là biết vật cách bao xa. Cảnh này chiếu chậm 10 triệu lần.", "LiDAR fires a very short laser pulse, which hits something and bounces back. Time it and you know how far away it is. This is slowed down 10 million times."),
+        "chu_vong": t("Bắn liên tục trong lúc quay đủ một vòng thì ra một đường chấm quanh xe. Chỗ nào có người, xe hay tường thì đường chấm dừng lại ở đó.", "Keep firing while spinning once around and you get a line of dots around the car. Wherever there is a person, a vehicle or a wall, the line stops there."),
+        "chu_may": t("Giờ xếp 128 tia ở 128 độ nghiêng khác nhau rồi cho quay cùng lúc. Kéo thanh ngang để so mắt người với đám mây điểm.", "Now stack 128 beams at 128 different tilts and spin them together. Drag the slider to compare the human eye with the point cloud."),
+        "that_xung": t("Vật cách 30 m thì xung về sau 200 ns. Một cái chớp mắt dài hơn thế khoảng một triệu lần.", "From 30 m away the pulse is back in 200 ns. A blink of an eye lasts about a million times longer."),
+        "that_vong": t("LiDAR xoay trên nóc xe thường quay 5 tới 20 vòng mỗi giây.", "Spinning roof LiDARs usually turn 5 to 20 times per second."),
+        "that_may": t("Đám mây trong cảnh này có khoảng 100.000 lần bắn cho một vòng. RoboSense EMX (2025) ghi được tới 2,88 triệu chấm mỗi giây.", "The cloud in this scene uses about 100,000 shots per turn. The RoboSense EMX (2025) records up to 2.88 million points per second."),
+        "ve_song": t("Đồ thị tín hiệu: xung bắn ra và xung dội về theo thời gian", "Signal graph: the outgoing pulse and the echo over time"), "ban_ra": t("Bắn ra", "Out"), "doi_ve": t("Dội về", "Echo"),
+        "bay_di": t("Đang bay tới vật", "Flying to the object"), "bay_ve": t("Đang dội về", "Bouncing back"), "bam_ban": t("Bấm bắn để đo", "Fire to measure"), "ghi_song": t("Vật càng xa thì xung dội về càng trễ và càng yếu.", "The further the object, the later and weaker the echo."), "dat_vat": t("Đặt vật trên đường", "Place on the road"), "sang_pho": t("Ra phố xem thử", "Take it to the street"),
+        "nguoi": t("Người đi bộ", "Pedestrian"), "xe_may": t("Xe máy", "Motorbike"), "o_to": t("Ô tô", "Car"),
+        "ca_ba": t("Cả ba", "All three"), "chon_troi": t("Chọn kiểu trời", "Choose the weather"), "khi": {"nang": t("giữa trời nắng", "in the sun"), "dem": t("trong đêm", "at night"), "mua": t("khi mưa to", "in heavy rain"), "suong": t("trong sương mù", "in fog")},
+        "tu_tren": t("Nhìn từ trên cao", "View from above"), "trong_xe": t("Ngồi trong xe", "Sit in the car"), "keo_gat": t("Kéo để so mắt người với cảm biến", "Drag to compare the human eye with the sensor"),
+        "bon_dieu": t("Xe cần biết 4 điều này. Chạm một dòng để tới xem tận nơi.", "The car needs these 4 things. Tap one to go and look."), "ca_pho": t("Cả con phố", "Whole street"), "vat_tiep": t("Vật tiếp theo", "Next object"),
+        "co_vat": t("Có vật", "Something"), "den_do": t("Đèn đỏ", "Red light"), "den_vang": t("Đèn vàng", "Yellow light"), "den_xanh": t("Đèn xanh", "Green light"), "khong_mau": t("Không rõ màu", "No colour"), "khong_chu": t("Không rõ số", "No number"), "bien_40": t("Tối đa 40", "Limit 40"),
+        "thu_thach": t("Thử thách", "Challenge"), "chon_cb": t("Chọn ít cảm biến nhất mà vẫn đủ", "Pick the fewest sensors that still do the job"), "cho_xe_chay": t("Cho xe chạy", "Let the car drive"),
+        "dang_chay": t("Xe đang chạy bằng những con mắt bạn chọn", "The car is driving with the eyes you picked"), "xem_ket": t("Xem kết quả luôn", "Skip to the result"), "dang_nhin": t("Đang quan sát phía trước", "Watching the road ahead"), "chua_chac": t("Chưa chắc chắn, dừng lại nhờ người lái", "Not sure, stopping for the driver"),
+        "dung_gon": t("Đủ, và gọn nhất rồi!", "Enough, and as lean as it gets!"), "dung_thua": t("Đủ rồi, nhưng bỏ bớt được một cảm biến.", "That works, but you could drop a sensor."), "thieu": t("Chưa đủ.", "Not enough."),
+        "xe_nho": t("Xe không đủ chắc chắn nên bật đèn khẩn cấp, dừng lại và nhờ người lái.", "The car wasn't sure enough, so it put its hazards on, stopped and asked the driver to take over."),
+        "ban_chon": t("Bạn chọn:", "You picked:"), "tiep": t("Thử thách tiếp", "Next challenge"), "xem_lai": t("Xem lại", "Replay"), "lai": t("Làm lại từ đầu", "Start over"),
+        "gon_het": t("Lần nào cũng chọn gọn nhất!", "The leanest pick every time!"), "gon_kha": t("Khá lắm, gần hết rồi.", "Nice, almost all of them."), "gon_thap": t("Ra con phố ngắm lại rồi thử lần nữa nhé.", "Take another look at the street, then try again."), "gon_chu": t("Đây là số lần bạn chọn đủ mà không thừa cảm biến nào.", "That is how many times you picked enough sensors with none to spare."),
     }
     du_lieu = json.dumps({"cb": cb, "thoi_tiet": {k: chu(x) for k, x in D["thoi_tiet"].items()}, "thong_tin": {k: chu(x) for k, x in D["thong_tin"].items()},
-                          "muc": D["muc"], "ly_do": {k: chu(x) for k, x in D["ly_do"].items()}, "thu_thach": tt, "nhan": nhan, "p": p},
+                          "muc": D["muc"], "cach_nhin": chu(D["cach_nhin"]), "vat": chu(D["vat"]), "ngoai_doi": chu(D["ngoai_doi"]), "thu_thach": tt, "nhan": nhan, "p": p},
                          ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     desc = t("Mô hình 3D chơi ngay trên web: tách rời LiDAR, camera, radar xem từng bộ phận, bắn tia laser đo khoảng cách, đổi trời nắng, đêm, mưa, sương mù để xem mỗi cảm biến của xe tự lái thấy gì.",
              "Interactive 3D models: take apart a LiDAR, camera and radar, fire a laser to measure distance, and switch between sun, night, rain and fog to see what each self-driving sensor sees.")
@@ -1833,7 +1857,7 @@ def tao_cam_bien():
     nut_tab = "".join(f'<button type="button" role="tab" class="cb-tab" id="cb-tab-{k}" aria-controls="cb-khu" aria-selected="{"true" if i == 0 else "false"}" data-tab="{k}">{esc(ten)}</button>' for i, (k, ten) in enumerate(tabs))
     main = f"""<main class="cb" id="cb">
 <div class="cb-tabs" role="tablist" aria-label="{t("Các phần của phòng thí nghiệm", "Lab sections")}">{nut_tab}</div>
-<div class="cb-o" id="cb-khu" role="tabpanel">
+<div class="cb-o cbm" id="cb-khu" role="tabpanel">
 <div class="cb-san" id="cb-san"><canvas id="cb-canvas" aria-label="{t("Mô hình 3D", "3D model")}"></canvas><div class="cb-nhan-3d" id="cb-nhan-3d" aria-hidden="true"></div><p class="cb-loi" id="cb-loi" hidden>{t("Máy của bạn chưa chạy được đồ họa 3D (WebGL). Bạn vẫn dùng được bảng và thử thách bên cạnh.", "Your device can't run 3D graphics (WebGL). The panels and challenges still work.")}</p></div>
 <div class="cb-ben" id="cb-ben" aria-live="polite"></div>
 </div>
