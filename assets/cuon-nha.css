@@ -1,0 +1,30 @@
+/* Hoạt ảnh theo tay cuộn cho trang chủ (học từ apple.com, Sang 27/12/2026). Chỉ dùng CSS: trình duyệt chưa hỗ trợ
+   animation-timeline hoặc người xem bật "giảm chuyển động" thì trang hiện đủ như thường, không mất gì.
+   Không giữ hay đổi tốc độ cuộn. Phần tử nằm trong khung overflow:hidden phải mượn timeline của khung (--cua). */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Sân thượng: cuộn xuống thì cảnh lại gần dần, chữ trôi lên trước */
+    /* z-index: đầu trang ghim nằm trong .band.san, phải ở trên các khối đang chuyển động */
+    .toa-nha .band.san { overflow: clip; z-index: 2; }
+    .san::before { transform-origin: 62% 80%; animation: cn-gan linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .san-chu { animation: cn-troi linear both; animation-timeline: scroll(root); animation-range: 8svh 62svh; }
+    @keyframes cn-gan { to { transform: scale(1.16); } }
+    @keyframes cn-troi { to { transform: translateY(-46px); opacity: 0; } }
+
+    /* Cuộn tới tầng nào, đèn phòng tầng đó bật lên */
+    .cs .k, .hoi-bit .k { view-timeline: --cua block; }
+    .cs .k img, .hoi-bit .k img { animation: cn-den linear both; animation-timeline: --cua; animation-range: entry 0% cover 36%; }
+    @keyframes cn-den {
+      0% { filter: brightness(.2) saturate(.5); scale: 1.16; }
+      50% { filter: brightness(.26) saturate(.5); }
+      68% { filter: brightness(1.12) saturate(1.05); }
+      100% { filter: none; scale: 1; }
+    }
+
+    /* Bảng tin: từng video dán lên bảng */
+    .bang li { animation: cn-dan linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    .bang li:nth-child(even) { --nghieng: 5deg; }
+    @keyframes cn-dan { from { transform: translateY(64px) rotate(var(--nghieng, -5deg)); } }
+  }
+}
