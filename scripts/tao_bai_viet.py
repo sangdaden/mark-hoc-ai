@@ -1153,7 +1153,7 @@ def tao_kiem_tra():
         nh = NHANH_KT.get(b.get("nhanh", ""))
         tag = (f'<span class="ltn-tag" style="--a:{nh["mau"][0]};--b:{nh["mau"][1]}' + (f';--c:{nh["chu"]}' if nh.get("chu") else "") + f'">{esc(nh["nhan"])}</span>') if nh else ""
         return (f'<li><a class="kt-the" href="?bo={b["id"]}" data-bo="{b["id"]}"><b>{tag}{esc(b["ten"])}</b><span>{esc(b["mo_ta"])}</span>'
-                f'<small class="kt-the-chan"><span>{t(f"{len(b["cau_hoi"])} câu", f"{len(b["cau_hoi"])} questions")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
+                f'<small class="kt-the-chan"><span>{t(f"{len(b["cau_hoi"])} câu · khoảng {round(len(b["cau_hoi"]) / 3)} phút", f"{len(b["cau_hoi"])} questions · about {round(len(b["cau_hoi"]) / 3)} min")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
     nhom = "".join(f'<h3 class="kt-nhom">{esc(n["ten"])}</h3><ul class="kt-ds">' + "".join(the(b) for b in bo if b["nhom"] == n["id"]) + "</ul>" for n in kiem_tra["nhom"])
     dau = bo[0]
     static = "\n".join(f'<li><p><b>{esc(c["cau"])}</b></p><p>{esc(dap_an_kt(c))}. {esc(c["giai_thich"])}</p></li>' for c in dau["cau_hoi"])

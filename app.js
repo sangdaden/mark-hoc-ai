@@ -10,7 +10,7 @@
     soTheoDoi: "followers", soLuotXem: "views", soVideo: "videos", soSeries: "series", soNgay: (d, n) => "Channel figures on " + d + " across " + n + " platforms · ", soKit: "Media kit ›",
     tatCa: "All", locThe: "Filter by tag", locSeries: "Filter by series", sapRa: "Coming soon", le: n => n + (n === 1 ? " standalone video" : " standalone videos"), phan: n => n + " parts",
     raMat: "Out ", goiY: "Tap a series to see its videos.", dong: "Close", xemYt: n => "Watch video #" + n + " on YouTube (in Vietnamese)", docBai: "Read the article ›",
-    hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", xemThem: n => "Show more series (" + n + " left)",
+    hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", coChoi: "Has games", dangDo: n => "Finish lesson #" + n, hocKe: n => "Next lesson: #" + n, xemThem: n => "Show more series (" + n + " left)",
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
     soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
     at: { nhan: "Online safety for the whole family", tieuDe: "AI scams: learn to spot them before you meet one", tram: "Open the AI scam help desk ›",
@@ -24,7 +24,7 @@
     soTheoDoi: "người theo dõi", soLuotXem: "lượt xem", soVideo: "video", soSeries: "series", soNgay: (d, n) => "Số liệu kênh ngày " + d + " trên " + n + " nền tảng · ", soKit: "Xem media kit ›",
     tatCa: "Tất cả", locThe: "Lọc theo thẻ", locSeries: "Lọc theo series", sapRa: "Sắp ra mắt", le: n => n + " video lẻ", phan: n => n + " phần",
     raMat: "Ra mắt ", goiY: "Bấm vào một series để xem danh sách video.", dong: "Đóng", xemYt: n => "Xem video #" + n + " trên YouTube", docBai: "Đọc bài viết ›",
-    hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", xemThem: n => "Xem thêm series (còn " + n + ")",
+    hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", coChoi: "Có trò chơi", dangDo: n => "Đọc nốt bài #" + n, hocKe: n => "Học tiếp bài #" + n, xemThem: n => "Xem thêm series (còn " + n + ")",
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
     soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
     at: { nhan: "An toàn số cho cả nhà", tieuDe: "Lừa đảo bằng AI: tập nhận ra trước khi gặp thật", tram: "Vào Trạm chống lừa đảo AI ›",
@@ -32,6 +32,22 @@
       tro: [["Lừa đảo hay thật?", "13 tình huống trên màn hình điện thoại", "Trò chơi"], ["Cuộc gọi giả giọng", "Nghe máy và chọn cách trả lời", "Trò chơi"],
         ["Dán hay không dán?", "Thứ gì không được dán vào AI", "Trò chơi"], ["Đồ in cho gia đình", "Thẻ mật khẩu gia đình dán tủ lạnh", "Đồ in"]] }
   };
+  // Người quay lại: thẻ mở đúng bài đang đọc dở hoặc bài kế (bai-viet.js ghi "mhai-hoc-do"), đứng trên cùng, không chờ tải dữ liệu
+  const onNhanh = document.getElementById("on-nhanh");
+  try {
+    const d = JSON.parse(localStorage.getItem("mhai-hoc-do"));
+    if (onNhanh && d && /^\d+-[\w-]+\.html$/.test(d.tep)) {
+      const a = document.createElement("a"), chu = document.createElement("span"), viec = document.createElement("small"), mui = document.createElement("span");
+      a.className = "hoc-do"; a.href = "bai/" + d.tep;
+      viec.textContent = d.nua ? S.dangDo(d.so) : S.hocKe(d.so);
+      chu.append(viec);
+      if (!!d.en === EN) { const ten = document.createElement("b"); ten.textContent = d.ten; chu.append(ten); }
+      mui.className = "hoc-do-mui"; mui.setAttribute("aria-hidden", "true"); mui.textContent = "›";
+      a.append(chu, mui);
+      a.addEventListener("click", () => { if (window.mhaiDo) window.mhaiDo("hoc-do", { noi: "hoc", so: String(d.so) }); });
+      onNhanh.before(a);
+    }
+  } catch (e) {}
   async function load(name) {
     if (window.__DATA && window.__DATA[name]) return window.__DATA[name];
     const r = await fetch(goc + "data/" + name + ".json", { cache: "no-cache" });
@@ -65,12 +81,13 @@
   // tuong-tac.json (tao_bai_viet.py): video có trò chơi trên web, nhãn "Tương tác" giống bên Vũ Trụ Khác
   const choi = new Set((tuongTac.video || []).map(String));
   const moi = so => !!lich[so] && lich[so] <= homNay && lich[so] >= truoc7;
-  const nhanHtml = (dsSo, the) => {
+  // trenBia: trên ảnh bìa loạt bài chỉ giữ nhãn hiếm, để không che mặt Mark; "có trò chơi" nằm dưới tên loạt
+  const nhanHtml = (dsSo, trenBia) => {
     const co = f => dsSo.some(f);
     return (co(so => chon.has(so)) ? '<span class="hh hh-chon">' + ic("star") + S.noiBat + "</span>" : "") +
       (co(so => hot.has(so)) ? '<span class="hh hh-hot">' + ic("flame") + S.hot + "</span>" : "") +
       (co(moi) ? '<span class="hh hh-moi">' + S.moi + "</span>" : "") +
-      (co(so => choi.has(String(so))) ? '<span class="hh hh-choi">' + ic("gamepad") + S.choi + "</span>" : "");
+      (!trenBia && co(so => choi.has(String(so))) ? '<span class="hh hh-choi">' + ic("gamepad") + S.choi + "</span>" : "");
   };
   // Thẻ của một series (để xếp series có thẻ lên đầu và lọc theo thẻ): Mới > Xem nhiều > Tương tác > Nổi bật
   const LOAI_THE = [["moi", () => S.moi, ""], ["hot", () => S.hot, "flame"], ["choi", () => S.choi, "gamepad"], ["chon", () => S.noiBat, "star"]];
@@ -308,10 +325,11 @@
   };
   // Xem "Tất cả" (không tìm): lưới ảnh bìa, mỗi thẻ là link #id-series mở hộp danh sách video của series đó
   const theHtml = g => {
-    const bia = biaSeries[g.id], nhan = nhanHtml(g.items.map(v => v.so));
+    const bia = biaSeries[g.id], nhan = nhanHtml(g.items.map(v => v.so), true);
     return '<li><a class="series-card" id="the-' + g.id + '" href="#' + g.id + '"><span class="sc-cover">' + (nhan ? '<span class="sc-hh">' + nhan + "</span>" : "") +
       (bia ? '<img src="' + goc + bia.bia + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : "") +
       '</span><span class="sc-body"><span class="sc-title">' + esc(g.ten) + '</span><span class="sc-foot"><span class="sc-meta">' + demPhan(g) + "</span>" +
+      (theCua(g).choi ? '<span class="sc-choi">' + ic("gamepad") + S.coChoi + "</span>" : "") +
       (sapRa(g) ? '<span class="soon">' + S.sapRa + "</span>" : "") + "</span></span></a></li>";
   };
 

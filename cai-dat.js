@@ -58,7 +58,7 @@
   const oVtk = /\/vu-tru-khac(\.html)?$/.test(location.pathname);
   hop.innerHTML = (vtk ? '<a class="nut-vtk" href="' + vtk + '"' + (oVtk ? ' aria-current="page"' : "") + ' title="' + (EN ? "Another Universe: Mark's reading corner" : "Vũ Trụ Khác: góc đọc sách của Mark") + '" aria-label="' + (EN ? "Another Universe: Mark's reading corner" : "Vũ Trụ Khác: góc đọc sách của Mark") +
     '"><img src="' + icGoc + 'assets/vu-tru-khac/logo-bieu-tuong-toi.svg" alt="" width="20" height="20"><span class="nhan">' + (EN ? "Another Universe" : "Vũ Trụ Khác") + "</span></a>" : "") + (doiNgu ? '<a class="nut-lang" lang="' + (EN ? "vi" : "en") + '" hreflang="' + (EN ? "vi" : "en") + '" href="' + doiNgu.replace(/"/g, "%22") + '" aria-label="' +
-    (EN ? "Chuyển sang tiếng Việt" : "Switch to English") + '">' + ic("languages") + (EN ? "VI" : "EN") + "</a>" : "") +
+    (EN ? "VI, chuyển sang tiếng Việt" : "EN, switch to English") + '">' + ic("languages") + (EN ? "VI" : "EN") + "</a>" : "") +
     '<button type="button" class="nut-theme"></button>' +
     '<button type="button" class="nut-menu" aria-expanded="false">' + ic("menu") + '<span class="nhan">Menu</span></button>';
   top.appendChild(hop);

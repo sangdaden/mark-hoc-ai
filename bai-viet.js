@@ -57,6 +57,41 @@
     });
   });
 
+  // Dải "Bài 5/16 của loạt" (scripts/bai_trong_loat.py): tô vàng vạch của bài đã xem. Nhớ bài đang đọc và bài kế ở "mhai-hoc-do"
+  // để nút ở trang chủ (trang-chu.js) và trang Học (app.js) đưa người quay lại vào đúng chỗ đang dở.
+  (function () {
+    var TD = window.mhaiTD, daXem = TD ? TD.daXem() : [];
+    document.querySelectorAll(".tl-vach [data-v]").forEach(function (v) { if (daXem.indexOf(+v.dataset.v) >= 0) v.classList.add("xong"); });
+    var m = location.pathname.match(/\/bai\/((\d+)-[^\/]+\.html)$/), h1 = document.querySelector("h1"), cua = document.querySelector("a.cua-sau"), het = document.querySelector("article.post .try, .post-end");
+    if (!m || !h1) return;
+    var ghi = function (o) { try { localStorage.setItem("mhai-hoc-do", JSON.stringify(Object.assign({ en: EN }, o))); } catch (e) {} };
+    // Mở ra rồi đóng ngay thì không tính là đang học dở
+    var hen = setTimeout(function () { ghi({ so: m[2], tep: m[1], ten: h1.textContent.trim(), nua: 1 }); }, 6000);
+    var ke = cua && (cua.getAttribute("href") || "").match(/((\d+)-[^\/]+\.html)$/), tenKe = cua && cua.querySelector("b");
+    if (!ke || !tenKe || !het || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (e, o) {
+      if (!e.some(function (x) { return x.isIntersecting; })) return;
+      o.disconnect(); clearTimeout(hen);
+      ghi({ so: ke[2], tep: ke[1], ten: tenKe.textContent.replace(/^#[\d.]+\s*·\s*/, "").trim() });
+    }).observe(het);
+  })();
+
+  // Vạch đọc mảnh trên mép màn hình: đầy khi tới hết phần chữ của bài (không tính ô thử ngay, câu kiểm, trò chơi phía dưới)
+  (function () {
+    var bai = document.querySelector("article.post"), het = document.querySelector("article.post .try, .post-end");
+    if (!bai || !het) return;
+    var v = document.createElement("div"), cho = false;
+    v.className = "vach-doc"; v.setAttribute("aria-hidden", "true"); document.body.appendChild(v);
+    var ve = function () {
+      cho = false;
+      var a = bai.getBoundingClientRect().top + scrollY, b = het.getBoundingClientRect().top + scrollY - innerHeight * 0.8;
+      var p = b > a ? (scrollY - a + 80) / (b - a + 80) : scrollY >= a ? 1 : 0;
+      v.style.transform = "scaleX(" + Math.max(0, Math.min(1, p)).toFixed(3) + ")";
+    };
+    addEventListener("scroll", function () { if (!cho) { cho = true; requestAnimationFrame(ve); } }, { passive: true });
+    ve();
+  })();
+
   // Khối "Xem 60 giây, thử 60 giây" (trang bài có trò chơi): bấm "Chơi ngay ở đây" thì tải trang trò chơi vào iframe (?nhung=1,
   // trang đó tự ẩn đầu/chân trang) và mở rộng tràn chiều ngang web; iframe cao theo nội dung nên không có thanh cuộn thứ hai.
   var kc = document.querySelector(".xem-choi");

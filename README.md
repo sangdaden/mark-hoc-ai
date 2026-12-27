@@ -10,6 +10,7 @@ Trang tĩnh (HTML, CSS, JS thuần), đăng bằng GitHub Pages qua `.github/wor
 - `vua-xem.js`: ô "Vừa xem video?" và link `/?v=số` cho người tới từ mạng xã hội.
 - Mỗi lần có video mới: sửa `data/video-kenh.json`, chạy `python3 scripts/tao_video_moi.py` (tự tải ảnh bìa về `assets/anh/kenh/`), rồi `python3 scripts/tao_trang_chu.py`.
 - Bài học kể lại bằng khung hình video mới (WM6): lời ở `data/bai-ke-lai.json`, khung hình ở `assets/anh/bai/<số>/` (960 px, webp, dưới 45 KB). Chạy `python3 scripts/ke_lai_bai.py --den YYYY-MM-DD` (chỉ làm bài có video mới lên kênh trước ngày đó), rồi `tao_hoc_bai.py` và `tao_hoi_dap.py`.
+- Dải "Bài 5/16 của loạt · đọc khoảng 1 phút" ở đầu bài: `python3 scripts/bai_trong_loat.py`, chạy sau mọi script tạo hoặc sửa bài. Bài đang đọc dở nhớ ở `mhai-hoc-do` (bai-viet.js ghi; trang-chu.js và app.js đọc để hiện nút học tiếp).
 - Cuối mỗi bài có một cửa sang phần sau: chạy `python3 scripts/cua_cuoi_bai.py` sau mọi script sinh trang bài (chạy lại nhiều lần được).
 - `mark-phan-ung.js`: Mark phản ứng khi làm bài kiểm tra và Lộ trình. Cảnh đầu trang (Từ điển, Trạm chống lừa, Lộ trình, Kiểm tra) dùng khối `.head-canh` trong `style.css`, ảnh ở `assets/anh/nha/dau-*.webp`.
 - Ngân sách nặng: ảnh đầu trang dưới 100 KB, ảnh khác `loading="lazy"`, chuyển động tắt khi máy bật giảm chuyển động, ảnh nào cũng có chữ thay thế.

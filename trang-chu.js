@@ -10,9 +10,17 @@
   addEventListener("DOMContentLoaded", () => {
     const nut = document.getElementById("nut-hoc"), EN = document.documentElement.lang === "en";
     const doc = k => { try { const a = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(a) ? a.map(Number) : []; } catch (e) { return []; } };
+    // Bài đang đọc dở hoặc bài kế (bai-viet.js ghi)
+    const hocDo = () => { try { const d = JSON.parse(localStorage.getItem("mhai-hoc-do")); return d && /^\d+-[\w-]+\.html$/.test(d.tep) ? d : null; } catch (e) { return null; } };
     if (!nut) return;
     const xong = doc("mhai-lo-trinh"), con = [1, 2, 3, 4, 5, 6, 7].find(n => xong.indexOf(n) < 0);
     if (xong.length && con) { nut.href = "lo-trinh-7-ngay.html#ngay-" + con; nut.textContent = (EN ? "Continue day " : "Học tiếp ngày ") + con; }
+    else if (hocDo()) {
+      const d = hocDo(), chu = document.createElement("span"), ten = document.createElement("small");
+      chu.textContent = (d.nua ? (EN ? "Finish lesson #" : "Đọc nốt bài #") : (EN ? "Next lesson: #" : "Học tiếp bài #")) + d.so;
+      nut.href = "bai/" + d.tep; nut.replaceChildren(chu); nut.classList.add("nut-do");
+      if (!!d.en === EN) { ten.textContent = d.ten; nut.append(ten); }
+    }
     else if (xong.length || doc("mhai-da-xem").length) { nut.href = "hoc.html"; nut.textContent = EN ? "Pick the next lesson" : "Chọn bài tiếp theo"; }
   });
   // Đếm cửa sổ nào được bấm (DO1), để sau 30 ngày biết tầng nào có người ghé

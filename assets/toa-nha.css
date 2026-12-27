@@ -25,7 +25,8 @@
 .san h1 span { color: #FDE047; }
 .toa-nha:lang(en) .san h1 { font-size: clamp(32px, 9.4vw, 48px); }
 .toa-nha .san .lead { margin: 6px 0 0; max-width: 32ch; font-size: 17px; line-height: 1.5; color: #fff; text-shadow: 0 1px 6px #0F172A; }
-.san-canh { flex: 1; min-height: 340px; }
+/* cảnh co lại theo màn hình thấp để nút chính luôn nằm trong màn hình đầu */
+.san-canh { flex: 1; min-height: 340px; min-height: clamp(180px, calc(100svh - 396px), 340px); }
 /* chừa chỗ cho nút Hỏi Bit nổi ở góc phải */
 .san-nut { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding-right: 68px; }
 .san-nut .phu { display: none; }
@@ -171,3 +172,8 @@
 .toa-nha #hoc-tiep:not([hidden]) { margin-block: 0 18px; }
 /* Điện thoại: đã có thẻ "Học tiếp" thì dải nghề đã chọn thu gọn, để cửa sổ tầng Học không bị đẩy quá sâu */
 @media (max-width: 759px) { #hoc-tiep:not([hidden]) + #cua-ban .btn:last-child:not(:first-child) { display: none; } }
+
+/* Nút học tiếp có tên bài (trang-chu.js) */
+.toa-nha .nut.nut-do { flex-direction: column; gap: 1px; min-width: 0; line-height: 1.3; }
+.nut-do small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; }
+@media (min-width: 900px) { .nut-do small { max-width: 340px; } }
