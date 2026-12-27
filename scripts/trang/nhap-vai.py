@@ -68,7 +68,7 @@ def tao_nhap_vai():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 3 vai · chơi trên điện thoại", "Game · 3 roles · works on your phone")}</p>\n'
             f'<h1>{t("Nhập vai rẽ nhánh", "Branching role-play")}</h1>\n'
             f'<p class="lead">{t("Tập trước những cuộc nói chuyện khó: phỏng vấn, deal lương, khách đang giận. Mỗi câu bạn chọn làm câu chuyện rẽ sang hướng khác.", "Rehearse the tough conversations: a job interview, a salary talk, an angry customer. Every line you pick sends the story a different way.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     main = f"""<main class="nv" id="nv">
 <div class="nv-chon-vai" id="nv-chon-vai">{the_vai}</div>
 <section class="nv-san" id="nv-san" hidden aria-live="polite"></section>

@@ -1,45 +1,53 @@
 (async function () {
-  // Trang tiếng Anh (en/index.html) dùng chung file này: dữ liệu ở ../data, bản dịch ở ../data/en
+  // Trang Học (hoc.html, trước 27/12/2026 là trang chủ): 7 vùng, danh sách video, ô tìm. Trang tiếng Anh (en/hoc.html) dùng chung file này: dữ liệu ở ../data, bản dịch ở ../data/en
   const EN = document.documentElement.lang === "en";
   const goc = EN ? "../" : "";
   const ic = n => '<svg class="ic" aria-hidden="true"><use href="' + goc + 'assets/icons.svg#i-' + n + '"/></svg>';
   const S = EN ? {
     hopTac: "Partnerships, sponsorships or feedback? Email us:", mediaKit: "Media kit ›", gopY: "Feedback or partnerships: message the channel's Facebook page.",
-    homNay: "Today on the channel", moiToanh: "Brand new? Start here", vung: "Area ", xemPhan1: "Watch part 1", xemVideo: "Watch the video",
+    homNay: "Today on the channel", moiToanh: "Start here", vung: "Area ", xemPhan1: "Watch part 1", xemVideo: "Watch the video",
     buoc: "Step ", batDau: "Start with #", stats: (a, b) => a + " videos · " + b + " series · a new video every day",
     soTheoDoi: "followers", soLuotXem: "views", soVideo: "videos", soSeries: "series", soNgay: (d, n) => "Channel figures on " + d + " across " + n + " platforms · ", soKit: "Media kit ›",
     tatCa: "All", locThe: "Filter by tag", locSeries: "Filter by series", sapRa: "Coming soon", le: n => n + (n === 1 ? " standalone video" : " standalone videos"), phan: n => n + " parts",
     raMat: "Out ", goiY: "Tap a series to see its videos.", dong: "Close", xemYt: n => "Watch video #" + n + " on YouTube (in Vietnamese)", docBai: "Read the article ›",
-    hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", xemThem: n => "Show more series (" + n + " left)",
+    hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", coChoi: "Has games", dangDo: n => "Finish lesson #" + n, hocKe: n => "Next lesson: #" + n, xemThem: n => "Show more series (" + n + " left)",
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
     soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
-    vxTieuDe: "Just watched a Mark video?", vxDan: "Type the number shown on the video to open its 1-minute lesson.", vxO: "Video number",
-    vxMo: "Open lesson", vxKhong: n => "Video #" + n + " has no lesson here yet. Try the quick quiz below.", vxMoi: n => "Video #" + n + " is a new channel video, its lesson is not on the site yet.", vxXemKenh: "See it in the new videos list ›",
-    vxBai: n => "Lesson for video #" + n, vxDoc: "Read the 1-minute lesson ›", vxQuiz: "Quick quiz (2 min)", vxGame: "Play the AI game", vxDong: "Close",
-    vxNho: "Hi, I'm Mark!", vxTikTok: "Just watched Mark on TikTok?", vxAnToan: "Worried about AI scams? Try one in 2 minutes", vxTrang: "Just look around the site ›",
     at: { nhan: "Online safety for the whole family", tieuDe: "AI scams: learn to spot them before you meet one", tram: "Open the AI scam help desk ›",
       dan: "Fake voices, fake video calls, fake texts. Three 2-minute games and short videos to watch with your family.",
       tro: [["Scam or real?", "13 situations on a phone screen", "Game"], ["The fake-voice call", "Pick up and choose what to say", "Game"],
         ["Paste or don't paste?", "What never to paste into AI", "Game"], ["Family printables", "A family password card for the fridge", "Print"]] }
   } : {
     hopTac: "Hợp tác, tài trợ hoặc góp ý? Gửi email cho kênh:", mediaKit: "Thông tin hợp tác ›", gopY: "Góp ý hoặc hợp tác: nhắn tin cho trang Facebook của kênh.",
-    homNay: "Hôm nay trên kênh", moiToanh: "Mới toanh? Bắt đầu ở đây", vung: "Vùng ", xemPhan1: "Xem phần 1", xemVideo: "Xem video",
+    homNay: "Hôm nay trên kênh", moiToanh: "Bắt đầu ở đây", vung: "Vùng ", xemPhan1: "Xem phần 1", xemVideo: "Xem video",
     buoc: "Bước ", batDau: "Bắt đầu với #", stats: (a, b) => a + " video" + " · " + b + " series · video mới mỗi ngày",
     soTheoDoi: "người theo dõi", soLuotXem: "lượt xem", soVideo: "video", soSeries: "series", soNgay: (d, n) => "Số liệu kênh ngày " + d + " trên " + n + " nền tảng · ", soKit: "Xem media kit ›",
     tatCa: "Tất cả", locThe: "Lọc theo thẻ", locSeries: "Lọc theo series", sapRa: "Sắp ra mắt", le: n => n + " video lẻ", phan: n => n + " phần",
     raMat: "Ra mắt ", goiY: "Bấm vào một series để xem danh sách video.", dong: "Đóng", xemYt: n => "Xem video #" + n + " trên YouTube", docBai: "Đọc bài viết ›",
-    hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", xemThem: n => "Xem thêm series (còn " + n + ")",
+    hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", coChoi: "Có trò chơi", dangDo: n => "Đọc nốt bài #" + n, hocKe: n => "Học tiếp bài #" + n, xemThem: n => "Xem thêm series (còn " + n + ")",
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
     soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
-    vxTieuDe: "Vừa xem video của Mark?", vxDan: "Gõ số in trên video để mở bài học 1 phút của video đó.", vxO: "Số video",
-    vxMo: "Mở bài", vxKhong: n => "Video #" + n + " chưa có bài trên trang. Thử bài kiểm tra nhanh bên dưới nhé.", vxMoi: n => "Video #" + n + " là video mới trên kênh, bài trên trang chưa làm xong.", vxXemKenh: "Xem trong danh sách video mới ›",
-    vxBai: n => "Bài của video #" + n, vxDoc: "Đọc bài 1 phút ›", vxQuiz: "Kiểm tra nhanh (2 phút)", vxGame: "Chơi game học AI", vxDong: "Đóng",
-    vxNho: "Chào bạn, mình là Mark!", vxTikTok: "Vừa xem Mark trên TikTok?", vxAnToan: "Đang lo lừa đảo bằng AI? Thử nhận ra trong 2 phút", vxTrang: "Mình chỉ muốn xem trang ›",
     at: { nhan: "An toàn số cho cả nhà", tieuDe: "Lừa đảo bằng AI: tập nhận ra trước khi gặp thật", tram: "Vào Trạm chống lừa đảo AI ›",
       dan: "Giọng giả, video call giả, tin nhắn giả. Ba trò chơi 2 phút và các video ngắn để cả nhà cùng xem.",
       tro: [["Lừa đảo hay thật?", "13 tình huống trên màn hình điện thoại", "Trò chơi"], ["Cuộc gọi giả giọng", "Nghe máy và chọn cách trả lời", "Trò chơi"],
         ["Dán hay không dán?", "Thứ gì không được dán vào AI", "Trò chơi"], ["Đồ in cho gia đình", "Thẻ mật khẩu gia đình dán tủ lạnh", "Đồ in"]] }
   };
+  // Người quay lại: thẻ mở đúng bài đang đọc dở hoặc bài kế (bai-viet.js ghi "mhai-hoc-do"), đứng trên cùng, không chờ tải dữ liệu
+  const onNhanh = document.getElementById("on-nhanh");
+  try {
+    const d = JSON.parse(localStorage.getItem("mhai-hoc-do"));
+    if (onNhanh && d && /^\d+-[\w-]+\.html$/.test(d.tep)) {
+      const a = document.createElement("a"), chu = document.createElement("span"), viec = document.createElement("small"), mui = document.createElement("span");
+      a.className = "hoc-do"; a.href = "bai/" + d.tep;
+      viec.textContent = d.nua ? S.dangDo(d.so) : S.hocKe(d.so);
+      chu.append(viec);
+      if (!!d.en === EN) { const ten = document.createElement("b"); ten.textContent = d.ten; chu.append(ten); }
+      mui.className = "hoc-do-mui"; mui.setAttribute("aria-hidden", "true"); mui.textContent = "›";
+      a.append(chu, mui);
+      a.addEventListener("click", () => { if (window.mhaiDo) window.mhaiDo("hoc-do", { noi: "hoc", so: String(d.so) }); });
+      onNhanh.before(a);
+    }
+  } catch (e) {}
   async function load(name) {
     if (window.__DATA && window.__DATA[name]) return window.__DATA[name];
     const r = await fetch(goc + "data/" + name + ".json", { cache: "no-cache" });
@@ -73,12 +81,13 @@
   // tuong-tac.json (tao_bai_viet.py): video có trò chơi trên web, nhãn "Tương tác" giống bên Vũ Trụ Khác
   const choi = new Set((tuongTac.video || []).map(String));
   const moi = so => !!lich[so] && lich[so] <= homNay && lich[so] >= truoc7;
-  const nhanHtml = (dsSo, the) => {
+  // trenBia: trên ảnh bìa loạt bài chỉ giữ nhãn hiếm, để không che mặt Mark; "có trò chơi" nằm dưới tên loạt
+  const nhanHtml = (dsSo, trenBia) => {
     const co = f => dsSo.some(f);
     return (co(so => chon.has(so)) ? '<span class="hh hh-chon">' + ic("star") + S.noiBat + "</span>" : "") +
       (co(so => hot.has(so)) ? '<span class="hh hh-hot">' + ic("flame") + S.hot + "</span>" : "") +
       (co(moi) ? '<span class="hh hh-moi">' + S.moi + "</span>" : "") +
-      (co(so => choi.has(String(so))) ? '<span class="hh hh-choi">' + ic("gamepad") + S.choi + "</span>" : "");
+      (!trenBia && co(so => choi.has(String(so))) ? '<span class="hh hh-choi">' + ic("gamepad") + S.choi + "</span>" : "");
   };
   // Thẻ của một series (để xếp series có thẻ lên đầu và lọc theo thẻ): Mới > Xem nhiều > Tương tác > Nổi bật
   const LOAI_THE = [["moi", () => S.moi, ""], ["hot", () => S.hot, "flame"], ["choi", () => S.choi, "gamepad"], ["chon", () => S.noiBat, "star"]];
@@ -96,7 +105,8 @@
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true;
   });
   const lienHe = document.getElementById("lien-he");
-  if (kenh.email) lienHe.innerHTML = '<b>' + S.hopTac + '</b><a class="btn btn-mail" href="mailto:' + kenh.email + '">' + ic("mail") + kenh.email + '</a><a class="btn" href="hop-tac.html">' + S.mediaKit + "</a>";
+  if (!lienHe) { /* trang Học không có khối liên hệ */ }
+  else if (kenh.email) lienHe.innerHTML = '<b>' + S.hopTac + '</b><a class="btn btn-mail" href="mailto:' + kenh.email + '">' + ic("mail") + kenh.email + '</a><a class="btn" href="hop-tac.html">' + S.mediaKit + "</a>";
   else lienHe.textContent = S.gopY;
   // TC1 (10/12/2026): trên điện thoại gập "Về kênh" thành một dòng bấm mở; máy tính giữ nguyên
   const aboutChu = document.querySelector(".about .about-text");
@@ -132,36 +142,22 @@
   const bySo = {};
   groups.forEach(g => g.items.forEach(v => { bySo[v.so] = { v, g }; }));
 
-  // Khối "Vừa xem video?": người tới từ mạng xã hội (hoặc link có utm_source / ?v=số) thấy ngay lối vào bài học,
-  // thay vì rơi vào trang chủ chung chung. Link trong bình luận đầu: markhocai.com/?v=64 mở thẳng bài của video #64.
-  const thamSo = new URLSearchParams(location.search);
-  const vSo = parseInt(thamSo.get("v"), 10);
-  const coBai = so => !!bySo[so];
-  const tuMxh = /(^|\.)(facebook|fb|tiktok|instagram|youtube|threads|messenger|zalo)\.(com|net|me|gg)$/i;
-  let refHost = "";
-  try { refHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
-  const nguon = thamSo.get("utm_source") || (tuMxh.test(refHost) ? refHost.replace(/^(www|m|l|lm)\./, "").split(".")[0] : "");
-  if (coBai(vSo)) {
-    if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "link-so", so: String(vSo), nguon: nguon || "khac" });
-    location.replace(baiLink(bySo[vSo].v) + location.search.replace(/[?&]v=\d+/, "").replace(/^&/, "?"));
-    return;
-  }
   // Góc "An toàn số" (Sang chọn W1, 19/10): video lừa đảo kéo người xem nhiều nhất nên trang chủ đưa thẳng tới 3 trò chơi và các video chống lừa đảo.
   // Nút chính dẫn vào Trạm chống lừa đảo AI (20/10); lộ trình chống lừa đảo nằm trong trạm.
-  // Chữ trong S.at, ảnh bìa video lấy ảnh chia sẻ của bài (assets/anh/chia-se/<số>-<slug>.jpg).
-  const AT_TRO = [["lua-dao-hay-that.html", "bit-sai-roi.svg", "lua-dao"], ["cuoc-goi-gia-giong.html", "bit-giai-thich.svg", "cuoc-goi"],
-    ["dan-hay-khong.html", "bit-y-tuong.svg", "dan"], ["do-in-gia-dinh.html", "bit-vui.svg", "do-in"]];
-  const AT_VIDEO = [14, 108, 109, 112];
+  // Chữ trong S.at, ảnh thẻ là cảnh trong assets/anh/nha/ (phong cách mới 27/12/2026).
+  const AT_TRO = [["lua-dao-hay-that.html", "anh/nha/lua" + (EN ? "-en" : "") + ".webp", "lua-dao"], ["cuoc-goi-gia-giong.html", "anh/nha/s-tr-ba-nam.webp", "cuoc-goi"],
+    ["dan-hay-khong.html", "anh/nha/s-an-toan-so-2.webp", "dan"], ["do-in-gia-dinh.html", "anh/nha/s-gia-dinh-ai.webp", "do-in"]];
+  const AT_VIDEO = [[14, "s-dung-de-ai-lua"], [108, "s-tr-ba-nam-bep"], [109, "s-hoi-ai-ra-ket-qua"], [112, "s-doc-tin-ai"]];
   const theTro = (t, i, nho) => '<a class="at-the at-tro at-k-' + t[2] + (nho ? " at-nho" : "") + '" href="' + t[0] + '" data-at="' + t[2] + '"><span class="at-anh"><img src="' + goc + "assets/" + t[1] +
-    '" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="at-chu"><span class="at-nhan">' + ic("gamepad") + S.at.tro[i][2] + "</span><b>" + S.at.tro[i][0] + "</b>" +
+    '" alt="" width="800" height="533" loading="lazy" decoding="async"></span><span class="at-chu"><span class="at-nhan">' + ic("gamepad") + S.at.tro[i][2] + "</span><b>" + S.at.tro[i][0] + "</b>" +
     (nho ? "" : "<span>" + S.at.tro[i][1] + "</span>") + "</span></a>";
-  const theVideo = so => {
+  const theVideo = ([so, canh]) => {
     const hit = bySo[so];
     if (!hit) return "";
     // Bài viết có sẵn trước ngày video ra mắt, nên thẻ vẫn hiện, kèm nhãn ngày ra mắt
     const v = hit.v, sap = chuaRa(so) ? '<span class="at-sap">' + nhanRa(so) + "</span>" : "";
-    return '<a class="at-the at-video" href="' + baiLink(v) + '" data-at="video-' + so + '"><span class="at-anh"><img src="' + goc + "assets/anh/chia-se/" + pad(so) + "-" + v.slug +
-      '.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="at-chu"><span class="at-nhan">' + ic("play") + "#" + so + "</span><b>" + esc(v.title) + "</b>" + sap + "</span></a>";
+    return '<a class="at-the at-video" href="' + baiLink(v) + '" data-at="video-' + so + '"><span class="at-anh"><img src="' + goc + "assets/anh/nha/" + canh +
+      '.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span><span class="at-chu"><span class="at-nhan">' + ic("play") + "#" + so + "</span><b>" + esc(v.title) + "</b>" + sap + "</span></a>";
   };
   const atDo = (e, noi) => {
     const l = e.target.closest("[data-at]");
@@ -174,59 +170,6 @@
       AT_TRO.map((t, i) => theTro(t, i)).join("") + AT_VIDEO.map(theVideo).join("") + "</div>";
     at.hidden = false;
     at.addEventListener("click", e => atDo(e, "trang-chu"));
-  }
-
-  // Popup "Vừa xem video?" (Sang 19/10: ô gõ số tập nên là popup, không chen trên đầu trang chủ).
-  // Mở khi người xem tới từ mạng xã hội hoặc link có utm_source / ?v=số; đóng rồi thì không mở lại trong phiên này.
-  let anVx = false;
-  try { anVx = sessionStorage.getItem("mhai-an-vua-xem") === "1"; } catch (e) {}
-  if (!anVx && (nguon || vSo) && !document.querySelector("dialog[open]")) {
-    const vx = document.createElement("dialog");
-    vx.className = "chao-hop vx-hop";
-    vx.setAttribute("aria-labelledby", "vx-ten");
-    vx.innerHTML = '<button type="button" class="hop-dong vx-dong" aria-label="' + S.vxDong + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
-      '<div class="chao-in"><div class="chao-dau"><img src="' + goc + 'assets/mark-thac-mac.svg" alt="" width="96" height="91"><div><p class="eyebrow">' + S.vxNho +
-      '</p><h2 id="vx-ten">' + (/tiktok/i.test(nguon) ? S.vxTikTok : S.vxTieuDe) + '</h2><p>' + S.vxDan + '</p></div></div>' +
-      '<form class="vx-tim"><label class="sr" for="vx-so">' + S.vxO + '</label><span class="vx-thang" aria-hidden="true">#</span>' +
-      '<input id="vx-so" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="64" autocomplete="off"' + (vSo ? ' value="' + vSo + '"' : "") + '>' +
-      '<button class="btn btn-yt" type="submit">' + S.vxMo + '</button></form><p class="vx-bao" role="status"></p>' +
-      '<p class="ltn-nhom">' + S.vxAnToan + '</p><div class="vx-at">' + AT_TRO.slice(0, 3).map((t, i) => theTro(t, i, true)).join("") + "</div>" +
-      '<p class="vx-them"><a class="btn" href="kiem-tra.html" data-vx="kiem-tra">' + S.vxQuiz + '</a><a class="btn" href="phieu-luu.html" data-vx="game">' + S.vxGame + '</a></p>' +
-      '<button type="button" class="chao-kham-pha vx-xem-trang">' + S.vxTrang + "</button></div>";
-    document.body.appendChild(vx);
-    window.mhaiVxMo = true;
-    const bao = vx.querySelector(".vx-bao");
-    const an = () => { try { sessionStorage.setItem("mhai-an-vua-xem", "1"); } catch (e) {} };
-    const dong = () => { an(); if (vx.open) vx.close(); };
-    const moSo = so => {
-      if (coBai(so)) {
-        if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "go-so", so: String(so), nguon: nguon || "khac" });
-        location.href = baiLink(bySo[so].v);
-      } else baoKhong(so);
-    };
-    // L4 (audit 10/12/2026): số lớn hơn mọi bài đang có là video mới của kênh (#400 trở lên): chỉ sang trang Video mới trên kênh (VK1, video-moi.html#v-N) thay vì báo cụt
-    const soLon = Math.max(...Object.keys(bySo).map(Number));
-    const baoKhong = so => {
-      if (so > soLon && kenh.youtube) {
-        bao.innerHTML = esc(S.vxMoi(so)) + ' <a href="video-moi.html#v-' + so + '">' + S.vxXemKenh + "</a>";
-        if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "so-moi", so: String(so), nguon: nguon || "khac" });
-      } else bao.textContent = S.vxKhong(so);
-    };
-    if (vSo) baoKhong(vSo);
-    vx.querySelector(".vx-tim").addEventListener("submit", e => {
-      e.preventDefault();
-      const so = parseInt(vx.querySelector("#vx-so").value, 10);
-      if (so) moSo(so);
-    });
-    vx.addEventListener("click", e => {
-      const l = e.target.closest("[data-vx]");
-      if (l && window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: l.dataset.vx, nguon: nguon || "khac" });
-      atDo(e, "popup");
-      if (e.target === vx || e.target.closest(".vx-dong, .vx-xem-trang")) dong();
-    });
-    vx.addEventListener("cancel", an);
-    vx.showModal();
-    if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "mo-popup", nguon: nguon || "khac" });
   }
 
   // Dải "Hôm nay trên kênh": video có ngày ra mắt đúng hôm nay; không có thì ẩn
@@ -251,7 +194,7 @@
   };
   document.getElementById("vung").innerHTML = banDo.vung.map((r, i) => {
     const bia = biaVung(r);
-    return '<li class="region">' + (bia ? '<a class="rg-bia" href="' + baiLink(bia.v) + '" tabindex="-1" aria-hidden="true"><img src="' + bia.anh + '" alt="" width="480" height="270" loading="lazy" decoding="async"></a>' : "") +
+    return '<li class="region' + (i ? "" : " is-mo") + '">' + (bia ? '<a class="rg-bia" href="' + baiLink(bia.v) + '" tabindex="-1" aria-hidden="true"><img src="' + bia.anh + '" alt="" width="480" height="270" loading="lazy" decoding="async"></a>' : "") +
       '<div class="region-top">' + (i === 0 ? '<span class="region-pick">' + S.moiToanh + '</span>' : "") + '<span class="region-emoji">' + ic(r.icon) + '</span><div><span class="region-num">' + S.vung + (i + 1) +
       '</span><h3>' + esc(r.ten) + '</h3></div></div><p class="region-desc">' + esc(r.mo_ta) + '</p><ul class="rg-mon">' +
       r.muc.map(m => {
@@ -260,6 +203,22 @@
         return "<li>" + (hit ? '<a href="' + baiLink(hit.v) + '">' + nhan + " ›</a>" : "<span>" + nhan + "</span>") + "</li>";
       }).join("") + "</ul></li>";
   }).join("");
+  // UX vòng 2 (27/12/2026): trên điện thoại 7 vùng là danh sách dọc, bấm tên vùng thì mở các series bên trong (trước đây thẻ vùng chỉ có tên, không bấm được)
+  const vungDt = matchMedia("(max-width: 760px)");
+  const ganVung = () => document.querySelectorAll("#vung .region").forEach((li, i) => {
+    const h = li.querySelector("h3"), ten = h.textContent;
+    if (!vungDt.matches) { h.textContent = ten; return; }
+    if (h.querySelector("button")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "rg-nut"; b.textContent = ten;
+    li.querySelector(".rg-mon").id = "vung-mon-" + (i + 1);
+    b.setAttribute("aria-controls", "vung-mon-" + (i + 1));
+    b.setAttribute("aria-expanded", li.classList.contains("is-mo"));
+    b.addEventListener("click", () => b.setAttribute("aria-expanded", li.classList.toggle("is-mo")));
+    h.replaceChildren(b);
+  });
+  ganVung();
+  vungDt.addEventListener("change", ganVung);
 
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const nSeries = groups.filter(g => !g.le).length;
@@ -273,8 +232,8 @@
   if (soLieu && soLieu.nguoi_theo_doi) oSo.push([soGon(soLieu.nguoi_theo_doi), S.soTheoDoi, "users"], [soGon(soLieu.luot_xem), S.soLuotXem, "flame"]);
   oSo.push([total + "", S.soVideo, "clapperboard"], [nSeries + "", S.soSeries, "book-open"]);
   const elSo = document.getElementById("stats");
-  elSo.innerHTML = oSo.map(o => '<li><span class="hs-ic">' + ic(o[2]) + '</span><b>' + o[0] + '</b><span>' + o[1] + '</span></li>').join("");
-  if (soLieu && soLieu.cap_nhat) {
+  if (elSo) elSo.innerHTML = oSo.map(o => '<li><span class="hs-ic">' + ic(o[2]) + '</span><b>' + o[0] + '</b><span>' + o[1] + '</span></li>').join("");
+  if (elSo && soLieu && soLieu.cap_nhat) {
     const [y, m, d] = soLieu.cap_nhat.split("-").map(Number);
     const ghi = document.createElement("p");
     ghi.className = "hero-so-ghi";
@@ -366,10 +325,11 @@
   };
   // Xem "Tất cả" (không tìm): lưới ảnh bìa, mỗi thẻ là link #id-series mở hộp danh sách video của series đó
   const theHtml = g => {
-    const bia = biaSeries[g.id], nhan = nhanHtml(g.items.map(v => v.so));
+    const bia = biaSeries[g.id], nhan = nhanHtml(g.items.map(v => v.so), true);
     return '<li><a class="series-card" id="the-' + g.id + '" href="#' + g.id + '"><span class="sc-cover">' + (nhan ? '<span class="sc-hh">' + nhan + "</span>" : "") +
       (bia ? '<img src="' + goc + bia.bia + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : "") +
       '</span><span class="sc-body"><span class="sc-title">' + esc(g.ten) + '</span><span class="sc-foot"><span class="sc-meta">' + demPhan(g) + "</span>" +
+      (theCua(g).choi ? '<span class="sc-choi">' + ic("gamepad") + S.coChoi + "</span>" : "") +
       (sapRa(g) ? '<span class="soon">' + S.sapRa + "</span>" : "") + "</span></span></a></li>";
   };
 
@@ -518,32 +478,5 @@
     const giam = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: giam ? "instant" : "smooth" });
     document.querySelector(".brand").focus({ preventScroll: true });
-  });
-})();
-
-// Chạm vào Mark và Bit ở đầu trang chủ trên điện thoại: Mark vẫy, Bit nhún như khi rê chuột trên máy tính (style.css .hx-dong)
-(function () {
-  const xoe = document.querySelector(".hero-xoe");
-  if (!xoe) return;
-  // Lần đầu vào kênh, hộp "Bạn là ai?" (lo-trinh-nganh.js) che mất màn chào: đóng hộp thì cho màn chào chạy lại một lần
-  // Màn chào xong thì bỏ lớp .mo-man: nếu không, rê chuột xong Bit chạy lại hiệu ứng bay xuống (có độ trễ) nên biến mất một lúc
-  const goc = document.documentElement;
-  let henChao = 0;
-  const choChaoXong = () => { clearTimeout(henChao); henChao = setTimeout(() => goc.classList.remove("mo-man"), 2000); };
-  if (goc.classList.contains("mo-man")) {
-    choChaoXong();
-    let xong = false;
-    document.addEventListener("close", e => {
-      if (xong || !e.target.matches(".chao-hop")) return;
-      xong = true;
-      goc.classList.remove("mo-man"); void goc.offsetWidth; goc.classList.add("mo-man");
-      choChaoXong();
-    }, true);
-  }
-  let hen = 0;
-  xoe.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" || e.target.closest("a")) return;
-    xoe.classList.remove("hx-dong"); void xoe.offsetWidth; xoe.classList.add("hx-dong");
-    clearTimeout(hen); hen = setTimeout(() => xoe.classList.remove("hx-dong"), 1800);
   });
 })();

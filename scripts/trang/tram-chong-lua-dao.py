@@ -46,7 +46,7 @@ def tao_tram_chong_lua_dao():
 <h2 id="tl-kt-h">{t("Vừa nhận cuộc gọi, tin nhắn hay quảng cáo lạ?", "Just got a strange call, message or ad?")}</h2>
 <p class="tl-dan">{t("Chọn điều bạn vừa gặp, trả lời 3 câu có hoặc không. Bạn sẽ biết mức nguy hiểm và việc cần làm ngay.", "Pick what just happened and answer 3 yes-or-no questions. You'll see how risky it is and what to do right now.")}</p>
 <div class="tl-lu" id="tl-lu" data-buoc="1">
-<img class="tl-lu-anh" src="{p}assets/nhan-vat/cho-lu.svg" alt="{t("Chó Lu, chú chó cầm kính lúp", "Lu the dog with a magnifying glass")}" width="100" height="120" loading="lazy" decoding="async">
+<img class="tl-lu-anh" src="{p}assets/nhan-vat/cho-lu.webp" alt="{t("Chó Lu, chú chó cầm kính lúp", "Lu the dog with a magnifying glass")}" width="100" height="120" loading="lazy" decoding="async">
 <div class="tl-lu-ben">
 <p class="tl-lu-noi" id="tl-lu-noi">{t("Gâu! Lu dẫn bạn 3 bước. Bạn vừa gặp gì? Chọn một ô bên dưới nhé.", "Woof! Lu will walk you through 3 steps. What just happened? Pick a box below.")}</p>
 <ol class="tl-lu-buoc">
@@ -169,13 +169,13 @@ def tao_tram_chong_lua_dao():
 
     desc = t("Trạm chống lừa đảo AI miễn phí: kiểm tra cuộc gọi giả giọng, video call deepfake, tin nhắn, quảng cáo lạ trong 30 giây, 8 chiêu lừa hay gặp, trò chơi tập nhận ra và việc cần làm khi lỡ bị lừa.",
              "A free AI scam help desk: check a fake-voice call, deepfake video call, strange text or ad in 30 seconds, see the 8 most common AI scams, practise with games, and know what to do if you've been scammed.")
-    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("An toàn số cho cả nhà · miễn phí · không lưu gì", "Online safety for the whole family · free · nothing saved")}</p>\n'
+    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Miễn phí · không lưu gì", "Free · nothing saved")}</p>\n'
             f'<h1>{t("Trạm chống lừa đảo AI", "AI scam help desk")}</h1>\n'
-            f'<p class="lead">{t("Giọng giả, mặt giả, tin nhắn giả. Kiểm tra điều bạn vừa gặp, xem kẻ gian hay dùng chiêu gì, tập nhận ra, rồi gửi cho bố mẹ.", "Fake voices, fake faces, fake messages. Check what just happened, learn the tricks scammers use, practise spotting them, then send this to your parents.")}</p>\n'
-            f'<nav class="tl-nhay" aria-label="{t("Trong trang", "On this page")}"><a href="#kiem-tra-nhanh">{t("Kiểm tra nhanh", "Quick check")}</a><a href="#chieu-lua">{t("Chiêu lừa", "Scams")}</a>'
-            f'<a href="#hoi-dap">{t("Hỏi đáp", "Q&amp;A")}</a><a href="#tap-nhan-ra">{t("Tập nhận ra", "Practise")}</a><a href="#cho-ca-nha">{t("Cho cả nhà", "Family")}</a><a href="#lo-bi-lua" class="tl-nhay-sos">{t("Lỡ bị lừa", "Scammed?")}</a></nav>\n'
+            f'<p class="lead">{t("Vừa nhận cuộc gọi hay tin nhắn lạ? Kiểm tra ngay, rồi xem kẻ gian hay dùng chiêu gì.", "Just got a strange call or message? Check it now, then see the tricks scammers use.")}</p>\n'
+            f'<nav class="tl-nhay" aria-label="{t("Trong trang", "On this page")}"><a href="#kiem-tra-nhanh" class="tl-nhay-chinh">{t("Kiểm tra nhanh", "Quick check")}</a><a href="#lo-bi-lua" class="tl-nhay-sos">{t("Lỡ bị lừa", "Scammed?")}</a><a href="#chieu-lua">{t("Chiêu lừa", "Scams")}</a>'
+            f'<a href="#hoi-dap">{t("Hỏi đáp", "Q&amp;A")}</a><a href="#tap-nhan-ra">{t("Tập nhận ra", "Practise")}</a><a href="#cho-ca-nha">{t("Cho cả nhà", "Family")}</a></nav>\n'
             f'</div><figure class="tl-ba"><p class="tl-ba-noi">{t("Cuộc gọi này thật không?", "Is this call real?")}</p>'
-            f'<img src="{p}assets/nhan-vat/ba-nam.svg" alt="{t("Bà Năm cầm điện thoại, đang lo không biết cuộc gọi có thật không", "Grandma Nam holding her phone, unsure if the call is real")}" width="170" height="204"></figure></div>')
+            f'<img src="{p}assets/nhan-vat/ba-nam.webp" alt="{t("Bà Năm cầm điện thoại, đang lo không biết cuộc gọi có thật không", "Grandma Nam holding her phone, unsure if the call is real")}" width="170" height="204"></figure></div>')
     main = f"""<main class="tl" id="tl">
 {kt}
 {chieu}

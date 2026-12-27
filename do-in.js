@@ -342,7 +342,7 @@
       hen_.appendChild(el("b", null, ngayVN(st.hen)));
       a4.appendChild(hen_);
       var anh = el("img", "a4-mascot");
-      anh.src = D.p + "assets/mark-va-bit.svg";
+      anh.src = D.p + "assets/mark/va-bit.webp";
       anh.alt = "";
       a4.appendChild(anh);
       a4.appendChild(chanTo(x));

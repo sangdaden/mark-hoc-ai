@@ -195,7 +195,7 @@
 
   // ---------- Mã chuyển tiến độ ----------
   const KHOA = ["mhai-lo-trinh", "mhai-nganh", "mhai-da-xem", "mhai-da-chao", "mhai-kiem-tra", "mhai-chung-chi", "mhai-ten", "mhai-phieu-luu-2",
-    "mhai-tram", "mhai-hoat-dong", "mhai-da-mo", "mhai-on", "mhai-nhac"];
+    "mhai-tram", "mhai-hoat-dong", "mhai-da-mo", "mhai-hoc-do", "mhai-on", "mhai-nhac"];
   const b64 = s => { let r = ""; new TextEncoder().encode(s).forEach(c => { r += String.fromCharCode(c); }); return btoa(r); };
   const tuB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
   $("hs-chep").addEventListener("click", () => {

@@ -173,7 +173,7 @@ body {{ margin: 0; }}
 </style>
 </head>
 <body{lop_bia}>
-<nav class="mhai-thanh" aria-label="{"Site" if en else "Điều hướng web"}"><a class="vtk-ve" href="../vu-tru-khac.html" aria-label="{"Back to Another Universe" if en else "Về Mark ở vũ trụ khác"}"><i aria-hidden="true">‹</i><img src="{p}assets/vu-tru-khac/logo-ngang-toi.webp" alt="Mark ở vũ trụ khác" width="760" height="168"></a><span><button type="button" class="mhai-theme" hidden></button>{'<a href="../../vu-tru-khac/' + b["slug"] + '.html" hreflang="vi" lang="vi">VI</a>' if en else '<a href="../en/vu-tru-khac/' + b["slug"] + '.html" hreflang="en" lang="en">EN</a>'}<a class="mhai" href="../" aria-label="Mark học AI"><img src="{p}assets/logo.png" alt="" width="24" height="24"><b>Mark học AI</b></a></span></nav>
+<nav class="mhai-thanh" aria-label="{"Site" if en else "Điều hướng web"}"><a class="vtk-ve" href="../vu-tru-khac.html" aria-label="{"Back to Another Universe" if en else "Về Mark ở vũ trụ khác"}"><i aria-hidden="true">‹</i><img src="{p}assets/vu-tru-khac/logo-ngang-toi.webp" alt="Mark ở vũ trụ khác" width="760" height="168"></a><span><button type="button" class="mhai-theme" hidden></button>{'<a href="../../vu-tru-khac/' + b["slug"] + '.html" hreflang="vi" lang="vi">VI</a>' if en else '<a href="../en/vu-tru-khac/' + b["slug"] + '.html" hreflang="en" lang="en">EN</a>'}<a class="mhai" href="../" aria-label="Mark học AI"><img src="{p}assets/logo.svg" alt="" width="24" height="24"><b>Mark học AI</b></a></span></nav>
 <main id="noi-dung">
 {bai.strip()}
 </main>
@@ -227,7 +227,7 @@ def chen_video(bai, b, en, p):
             f'{" <span>(in Vietnamese)</span>" if tieng_viet else ""}</p>\n'
             f'<div class="vtk-video-khung"><button type="button" class="vtk-video-xem" data-ma="{ma}" data-ten="{esc(ten)}" '
             f'aria-label="{("Play video: " if en else "Phát video: ") + esc(ten)}">'
-            f'<span class="vtk-video-bia" aria-hidden="true"><i>{esc(ten)}</i>{hinh}<img src="{p}assets/vu-tru-khac/mark/{mark}.svg" alt="" width="300" height="340" loading="lazy"></span>'
+            f'<span class="vtk-video-bia" aria-hidden="true"><i>{esc(ten)}</i>{hinh}<img src="{p}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340" loading="lazy"></span>'
             f'<span class="vtk-video-nut" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button></div>\n'
             f'<p class="vtk-video-yt"><a href="{xem}" target="_blank" rel="noopener">{"Open on YouTube" if en else "Mở trên YouTube"} ↗</a></p>\n</section>\n')
     # Đặt sau mục lục (điện thoại: hàng chip mục lục vẫn ngay dưới đầu bài), bài không có mục lục thì sau đầu bài
@@ -255,7 +255,7 @@ def chen_ray(bai, b, en, cd, sau, p):
     hinh = ('<span class="h">' + tep.read_text(encoding="utf-8").strip().replace(' xmlns="http://www.w3.org/2000/svg"', "") + "</span>") if tep.exists() else ""
     mark = b.get("mark") if b.get("mark") in TU_THE else TU_THE[(b["so"] - 1) % len(TU_THE)]
     ra = [f'<aside class="vtk-ray" aria-label="{"Reading tools" if en else "Tiện ích đọc"}">',
-          f'<div class="vtk-ray-bia" aria-hidden="true"><i>{esc(ten)}</i>{hinh}<img src="{p}assets/vu-tru-khac/mark/{mark}.svg" alt="" width="300" height="340"></div>',
+          f'<div class="vtk-ray-bia" aria-hidden="true"><i>{esc(ten)}</i>{hinh}<img src="{p}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340"></div>',
           f'<p class="vtk-ray-o"><small>{"Time left" if en else "Còn lại"}</small><b class="vtk-con-lai" data-phut="{phut}" data-chu="{"en" if en else "vi"}">'
           f'{f"about {phut} min read" if en else f"khoảng {phut} phút đọc"}</b></p>']
     tc = R / "data" / "vu-tru-khac-tro-choi.json"
@@ -270,7 +270,7 @@ def chen_ray(bai, b, en, cd, sau, p):
                   f'<b>{esc(es.get("ten", sau["ten"]))}</b><span>{esc(((cd or {}).get("en", {}) if en else (cd or {})).get("nhan", ""))} #{sau["so"]:03d} →</span></a>')
     ra.append("</aside>")
     bai = re.sub(r'(<div class="wrap">)', lambda m: m.group(1) + "\n" + "".join(ra), bai, count=1)
-    mark_toc = (f'<span class="vtk-toc-mark" aria-hidden="true"><img src="{p}assets/vu-tru-khac/mark-doc-sach.svg" alt="" width="150" height="170">'
+    mark_toc = (f'<span class="vtk-toc-mark" aria-hidden="true"><img src="{p}assets/vu-tru-khac/mark/doc-sach.webp" alt="" width="150" height="170">'
                 f'<small>{"Mark is reading with you" if en else "Mark đang đọc cùng bạn"}</small></span>')
     return re.sub(r'(<nav class="toc"[^>]*>.*?)(</nav>)', lambda m: m.group(1) + mark_toc + m.group(2), bai, count=1, flags=re.S)
 
@@ -287,7 +287,7 @@ def tro_choi(b, p):
             f'\n<script src="{p}assets/vu-tru-khac/tro-choi.js?v=dev" defer></script>')
 
 
-# Tư thế Mark trên bìa thu nhỏ: SVG gốc ở assets/vu-tru-khac/mark/<tư thế>.svg (chép từ branding/mark-chuan, không vẽ lại, không lật).
+# Tư thế Mark trên bìa thu nhỏ: ảnh ở assets/vu-tru-khac/mark/<tư thế>.webp (dáng rig7 đã duyệt, vẽ lại 27/12/2026).
 # Mỗi bài chọn bằng "mark" trong data/vu-tru-khac.json; thiếu thì lấy lần lượt theo số bài.
 TU_THE = ["doc-sach", "thac-mac", "a-ra-the", "cam-sach", "vui-mung", "ngac-nhien", "like", "chao", "buon-ngu"]
 
@@ -325,7 +325,7 @@ def the_bai(b, cd, en=False):
                  f'<svg viewBox="0 0 24 24" style="width:15px;height:15px;margin-left:2px;fill:currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>')
     return (f'<a class="vtk-the" href="vu-tru-khac/{esc(b["slug"])}.html" title="{esc(e.get("mo_ta", b.get("mo_ta")))}"{f" style={chr(34)}{mau}{chr(34)}" if mau else ""}>'
             f'{nhan}<span class="vtk-bia{lop}" aria-hidden="true"><i>{esc(ten)}</i>{hinh}'
-            f'<img src="{"../" if en else ""}assets/vu-tru-khac/mark/{mark}.svg" alt="" width="300" height="340" loading="lazy"><small>{esc(b.get("tac_gia"))}</small></span>'
+            f'<img src="{"../" if en else ""}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340" loading="lazy"><small>{esc(b.get("tac_gia"))}</small></span>'
             f'<span class="vtk-so">{esc(cd["nhan"])} #{b["so"]:03d}</span>'
             f'<b>{esc(ten)}</b><span class="vtk-tg">{tg}</span></a>')
 

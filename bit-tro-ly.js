@@ -70,7 +70,7 @@
     ["circle-check-big", "Quiz: how well do you know AI?", nha + "kiem-tra.html"],
     ["gift", "Download 50 sample prompts (PDF, in Vietnamese)", goc + "assets/50-prompt-mau.pdf"],
     ["download", "Free ebook (in Vietnamese)", nha + "sach.html"],
-    ["clapperboard", "See the video list", nha + "#video"]
+    ["clapperboard", "See the video list", nha + "hoc.html#video"]
   ] : [
     ["compass", "Mới bắt đầu? Đi theo lộ trình", goc + "#bat-dau"],
     ["award", "Lộ trình 7 ngày, có chứng nhận", goc + "lo-trinh-7-ngay.html"],
@@ -78,7 +78,7 @@
     ["circle-check-big", "Kiểm tra: bạn hiểu AI tới đâu?", goc + "kiem-tra.html"],
     ["gift", "Tải 50 prompt mẫu (PDF)", goc + "assets/50-prompt-mau.pdf"],
     ["download", "Sách Mark học AI miễn phí", goc + "sach.html"],
-    ["clapperboard", "Xem danh sách video", goc + "#video"]
+    ["clapperboard", "Xem danh sách video", goc + "hoc.html#video"]
   ];
   // Ô hỏi nhanh đầu menu: gõ câu hỏi, Enter là mở ô Hỏi Bit đầu trang Từ điển AI (tu-dien.html) với câu đó
   const hoiUrl = (EN ? nha : goc) + "tu-dien.html";
@@ -143,7 +143,7 @@
   function moMenu(mo) {
     bang.hidden = !mo;
     nut.setAttribute("aria-expanded", mo);
-    if (mo) { anNoi(); meoMoi(); doiMat("giai-thich"); const a = bang.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
+    if (mo) { hop.classList.remove("bit-lui"); anNoi(); meoMoi(); doiMat("giai-thich"); const a = bang.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
     else doiMat(MAT);
     dangNoi();
   }
@@ -191,15 +191,13 @@
   };
   addEventListener("scroll", khiCuon, { passive: true });
 
-  // Điện thoại: đang kéo xuống thì Bit mờ và nhỏ lại cho đỡ che chữ, dừng hoặc kéo lên thì hiện lại
-  let yTruoc = scrollY, henHien = 0;
+  // Điện thoại: kéo xuống đọc thì Bit nép vào mép màn hình (vẫn bấm được) và ở yên đó, kéo lên hoặc về đầu trang thì ra lại (UX vòng 2)
+  let yTruoc = scrollY;
   addEventListener("scroll", () => {
     const y = scrollY;
     if (dt.matches && !noi.hidden && !ngu && Math.abs(y - yNoi) > 60) anNoi();
-    if (dt.matches && y > yTruoc + 4 && bang.hidden && noi.hidden) hop.classList.add("bit-lui");
-    else if (y < yTruoc) hop.classList.remove("bit-lui");
+    if (dt.matches && y > yTruoc + 4 && y > 120 && bang.hidden && noi.hidden) hop.classList.add("bit-lui");
+    else if (y < yTruoc - 4 || y < 60) hop.classList.remove("bit-lui");
     yTruoc = y;
-    clearTimeout(henHien);
-    henHien = setTimeout(() => hop.classList.remove("bit-lui"), 700);
   }, { passive: true });
 })();

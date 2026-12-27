@@ -20,10 +20,12 @@ def tao_game():
     p = t("", "../")
     ds = _ds_game()
     noi, con = ds[0], ds[1:]
-    nen = lambda g: f'background:linear-gradient(135deg,{g["mau"][0]},{g["mau"][1]})'
-    hinh = lambda g, w, h: f'<img src="{p}assets/game/{g["id"]}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    # Cảnh phong cách mới (27/12/2026); game không có cảnh thì dùng hình nhân vật nền trong assets/game/<id>.webp
+    CANH = {"chan-lua": "s-dung-de-ai-lua", "duong-doan-chu": "s-tu-dien-song-ngu", "dem-lai-xe": "s-ai-doi-that", "phieu-luu": "s-tap-dac-biet"}
+    hinh = lambda g, w, h: (f'<img class="gm-canh" src="{p}assets/anh/nha/{CANH[g["id"]]}.webp" alt="" width="800" height="533" loading="lazy" decoding="async">'
+                            if g["id"] in CANH else f'<img src="{p}assets/game/{g["id"]}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">')
 
-    the_noi = (f'<section class="gm-noi" style="{nen(noi)}" aria-labelledby="gm-noi-ten">'
+    the_noi = (f'<section class="gm-noi" aria-labelledby="gm-noi-ten">'
                f'<div class="gm-noi-chu"><p class="gm-nhan">{esc(noi["nhan"])}</p>'
                f'<h2 id="gm-noi-ten">{esc(noi["ten"])}</h2><p>{esc(noi["moi"])}</p>'
                f'<a class="btn btn-yt gm-choi" href="{noi["url"]}" data-gm="{noi["id"]}">{t("Chơi ngay", "Play now")} ›</a></div>'
@@ -31,7 +33,7 @@ def tao_game():
 
     def the(g):
         return (f'<li><a class="gm-the" href="{g["url"]}" data-gm="{g["id"]}">'
-                f'<span class="gm-bia" style="{nen(g)}"><span class="gm-chip">{esc(g["chip"])}</span>{hinh(g, 400, 378)}</span>'
+                f'<span class="gm-bia"><span class="gm-chip">{esc(g["chip"])}</span>{hinh(g, 400, 378)}</span>'
                 f'<span class="gm-than"><b>{esc(g["ten"])}</b><span class="gm-moi">{esc(g["moi"])}</span>'
                 f'<small>{esc(g["nhan"])}</small><span class="gm-nut">{t("Chơi", "Play")} ›</span></span></a></li>')
 
@@ -43,7 +45,7 @@ def tao_game():
             f'<p class="lead">{t("Mỗi game là một bài học về AI giấu trong màn chơi: qua màn, giữ tim, gom sao. Chơi trên điện thoại thì xoay ngang máy cho đã tay.", "Every game hides an AI lesson inside the level: clear the stage, keep your hearts, collect stars. On a phone, turn it sideways for the full experience.")}</p>\n'
             f'</div><img class="head-art" src="{p}assets/game/game.webp" alt="{t("Mark và Bit đeo kính đen", "Mark and Bit in sunglasses")}" width="200" height="189"></div>')
     # Bé Na (em họ lớp 4 của Mark) làm người dẫn của trang
-    na = (f'<div class="nv gm-na"><img src="{p}assets/nhan-vat/be-na.svg" alt="" width="64" height="77">'
+    na = (f'<div class="nv gm-na"><img src="{p}assets/nhan-vat/be-na.webp" alt="" width="64" height="77">'
           f'<p class="nv-loi"><b>{t("Bé Na:", "Na:")}</b> {t("Chào bạn! Na lớp 4, em họ của Mark. Game nào ở đây Na cũng chơi rồi, mỗi game giấu một bí mật về AI. Chơi cùng Na nhé!", "Hi! I’m Na, Mark’s cousin, in 4th grade. I’ve played every game here, and each one hides a secret about AI. Come play with me!")}</p></div>')
     main = (f'<main class="gm">\n<link rel="stylesheet" href="{p}assets/game/game.css?v=dev">\n{na}\n{the_noi}\n'
             f'<section class="gm-ke-khoi" aria-labelledby="gm-them"><h2 id="gm-them">{t("Chơi thêm", "More games")}</h2>'

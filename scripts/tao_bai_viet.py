@@ -347,7 +347,7 @@ def header(p, hien_tai="", q=None):
     def a(href, ten, key, cls=""):
         cur = ' aria-current="page"' if key == hien_tai else ""
         return f'<a class="{cls}" href="{href}"{cur}>{ten}</a>' if cls else f'<a href="{href}"{cur}>{ten}</a>'
-    return (f'<header class="top">\n  <a class="brand" href="{q or "./"}"><img src="{p}assets/logo.png" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>\n'
+    return (f'<header class="top">\n  <a class="brand" href="{q or "./"}"><img src="{p}assets/logo.svg" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>\n'
             f'  <nav class="top-links" aria-label="{t("Trang", "Pages")}">\n    {a((q or "./") + "#bat-dau", t("Bắt đầu từ đây", "Start here"), "bat-dau", "nav-start")}\n'
             f'    {a(q + "lo-trinh-7-ngay.html", t("Lộ trình 7 ngày", "7-day path"), "lo-trinh")}\n'
             f'    {a(q + "tu-dien.html", t("Từ điển AI", "AI glossary"), "tu-dien")}\n    {a(q + "kiem-tra.html", t("Kiểm tra", "Quiz"), "kiem-tra")}\n'
@@ -374,8 +374,8 @@ def footer(p, q=None):
     links = (f'\n      <a class="vtk-nut" href="{esc(FANPAGE_VTK)}" target="_blank" rel="noopener" title="{t("Mark ở vũ trụ khác trên Facebook", "Mark ở vũ trụ khác on Facebook")}"><span class="nt nt-vtk" aria-hidden="true">'
              f'<img src="{p}assets/vu-tru-khac/logo-bieu-tuong.svg" alt="" width="28" height="28"></span>{ten_vtk}</a>')
     links += "".join("\n      " + nut_nen_tang(k, p) for k in NEN_TANG if kenh.get(k))
-    return (f'<footer class="foot-band">\n  <div class="foot">\n    <a class="brand" href="{q or "./"}"><img src="{p}assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>\n'
-            f'    <p class="foot-line">{t("Hiểu AI trong một phút, dùng được ngay sau đó.", "Understand AI in a minute, use it right after.")}</p>\n'
+    return (f'<footer class="foot-band">\n  <div class="foot">\n    <a class="brand" href="{q or "./"}"><img src="{p}assets/logo.svg" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>\n'
+            f'    <p class="foot-line">{t("Học AI dễ hiểu, dùng được ngay.", "Learn AI the easy way, use it right away.")}</p>\n'
             f'    <nav class="foot-links" aria-label="{t("Kênh ở chân trang", "Channel links")}">{links}\n    </nav>\n'
             f'    <nav class="foot-hoc" aria-label="{t("Học và thực hành", "Learn and practice")}"><b>{t("Học", "Learn")}</b>'
             f'<a href="{q}lo-trinh-7-ngay.html">{t("Lộ trình 7 ngày", "7-day path")}</a><a href="{q}lo-trinh-4-tuan.html">{t("Lộ trình 4 tuần", "4-week path")}</a><a href="{q}lo-trinh-nganh.html">{t("Lộ trình theo nghề", "Path for your job")}</a>'
@@ -655,7 +655,7 @@ def than_bai(v, muc_nd, thu_mo_ta, prompt, p, q):
         chip, ten, doan = s.get("chip", ""), s.get("title", ""), s.get("text", "")
         if s.get("try"):
             co_thu = True
-            muc.append(f'<aside class="try" aria-labelledby="thu-{so}">\n  <img src="{p}assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">\n'
+            muc.append(f'<aside class="try" aria-labelledby="thu-{so}">\n  <img src="{p}assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">\n'
                        f'  <div><p class="try-label">{thu_nhan}</p>\n  <h2 id="thu-{so}">{esc(ten)}</h2>\n  <p>{gan_link_video(doan, q, so)}</p>{khoi_prompt(so, prompt, p)}</div>\n</aside>')
             continue
         nhan = f'<p class="sec-chip">{esc(chip)}</p>\n' if chip else ""
@@ -666,7 +666,7 @@ def than_bai(v, muc_nd, thu_mo_ta, prompt, p, q):
             h2 = f"<h2>{esc(ten)}</h2>\n" if ten else ""
         muc.append(f'<section>\n{nhan}{h2}<p>{gan_link_video(doan, q, so)}</p>{anh_canh(v, i_muc, ten, p)}\n</section>')
     if not co_thu and thu_mo_ta:
-        muc.append(f'<aside class="try" aria-labelledby="thu-{so}">\n  <img src="{p}assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">\n'
+        muc.append(f'<aside class="try" aria-labelledby="thu-{so}">\n  <img src="{p}assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">\n'
                    f'  <div><p class="try-label">{thu_nhan}</p>\n  <h2 id="thu-{so}">{t("Làm ngay hôm nay", "Do it today")}</h2>\n'
                    f'  <p>{gan_link_video(thanh_doan([viet_hoa(thu_mo_ta)]), q, so)}</p>{khoi_prompt(so, prompt, p)}</div>\n</aside>')
 
@@ -901,7 +901,7 @@ def tao_bai(v):
          **({"about": [{"@type": "DefinedTerm", "name": x["thuat_ngu"], "url": BASE + GOC + "tu-dien.html#" + x["id"]} for x in lien_quan]} if lien_quan else {})},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Mark học AI", "item": BASE + GOC},
-            {"@type": "ListItem", "position": 2, "name": g["ten"], "item": BASE + GOC + "#" + g["id"]},
+            {"@type": "ListItem", "position": 2, "name": g["ten"], "item": BASE + GOC + "hoc.html#" + g["id"]},
             {"@type": "ListItem", "position": 3, "name": h1, "item": url}]},
     ]
     vo = video_object(so, h1, meta or lead, BASE + og, ngay)
@@ -995,14 +995,14 @@ def tao_bai_phu(s, x):
             f'<a class="next-step" href="{q}#bat-dau"><b>{t("Mới đến kênh?", "New to the channel?")}</b><span>{t("Bản đồ 7 vùng và lộ trình cho người mới.", "A 7-region map and a path for beginners.")}</span></a>\n</aside>\n</div>')
     url = BASE + GOC + goc
     ngay = x.get("ra_mat")
-    og = anh_chia_se_bai(goc, x["tieu_de"], s["ten"] + " · " + phan, so, ngay, None, s["ten"])
+    og = anh_chia_se_bai(goc, x["tieu_de"], s["ten"] + " · " + phan, so, ngay, SERIES_BIA.get(g["id"], {}).get("bia"), s["ten"])
     jsonld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": x["tieu_de"][:110], "description": meta, "inLanguage": LG,
          "url": url, "mainEntityOfPage": url, "image": [BASE + og], **({"datePublished": ngay_da_ra(ngay)} if ngay_da_ra(ngay) else {}), "author": TO_CHUC, "publisher": TO_CHUC,
          "isPartOf": {"@type": "CreativeWorkSeries", "name": s["ten"]}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Mark học AI", "item": BASE + GOC},
-            {"@type": "ListItem", "position": 2, "name": g["ten"], "item": BASE + GOC + "#" + g["id"]},
+            {"@type": "ListItem", "position": 2, "name": g["ten"], "item": BASE + GOC + "hoc.html#" + g["id"]},
             {"@type": "ListItem", "position": 3, "name": seo[str(cha["so"])], "item": BASE + GOC + f"bai/{ten_file(cha)}.html"},
             {"@type": "ListItem", "position": 4, "name": x["tieu_de"], "item": url}]},
     ]
@@ -1032,7 +1032,7 @@ def tao_tu_dien():
         tai = ' loading="lazy" decoding="async"' if lazy else ""
         if x.get("nhan_vat"):
             nv = TD_NHAN_VAT[x["nhan_vat"]]
-            return (f'<span class="tdai-nv tdai-nv-{x["nhan_vat"]}"><img src="{p}assets/nhan-vat/{x["nhan_vat"]}.svg" alt="" width="200" height="240"{tai}>'
+            return (f'<span class="tdai-nv tdai-nv-{x["nhan_vat"]}"><img src="{p}assets/nhan-vat/{x["nhan_vat"]}.webp" alt="" width="200" height="240"{tai}>'
                     f'<span class="tdai-nv-ten">{esc(t(nv["ten"], nv["en"]))}</span></span>')
         return f'<img src="{bia(x)}" alt="" width="480" height="270"{tai}>'
     def the(x):
@@ -1055,8 +1055,8 @@ def tao_tu_dien():
     desc = t(f"Giải thích {n} thuật ngữ AI bằng tiếng Việt dễ hiểu, xếp theo {len(khoi)} chủ đề: token, embedding, prompt, RAG, MCP, deepfake… Mỗi chữ một thẻ, kèm video. Hỏi Bit bất cứ chữ nào.",
              f"{n} AI terms explained in plain English, grouped into {len(khoi)} topics: token, embedding, prompt, RAG, MCP, deepfake… One card per term, with a video. Ask Bit about any word.")
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{n} {t("thuật ngữ", "terms")} · {len(khoi)} {t("chủ đề", "topics")}</p>\n<h1>{t("Từ điển AI", "AI glossary")}</h1>\n'
-            f'<p class="lead">{t("Gặp chữ lạ trên báo hay trong app AI? Mỗi chữ một thẻ giải thích bằng tiếng Việt đời thường, kèm video để hiểu kỹ hơn.", "Saw a strange word in the news or in an AI app? Each term gets one card in everyday words, plus a video (in Vietnamese) if you want to go deeper.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-chao.svg" alt="{t("Mark vẫy tay chào", "Mark waving hello")}" width="180" height="170"></div>')
+            f'<p class="lead">{t("Gặp chữ lạ thì tra ở đây. Mỗi chữ một thẻ, giải thích bằng tiếng Việt đời thường.", "Look up any strange word. Each term gets one card in everyday words. Videos are in Vietnamese.")}</p>\n'
+            f'</div><img class="head-art" src="{p}assets/mark/chao.webp" alt="{t("Mark vẫy tay chào", "Mark waving hello")}" width="180" height="170"></div>')
     goi_y = t(["Deepfake là gì?", "Vì sao AI bịa mà vẫn tự tin?", "Token là gì?", "Có nên dán mật khẩu vào chatbot?"],
               ["What is a deepfake?", "Why does AI make things up?", "What is a token?", "Should I paste passwords into a chatbot?"])
     hoi = (f'<section class="tdai-hoi" id="hoi-bit" aria-labelledby="h-hoi">\n<div class="tdai-hoi-dau"><img src="{p}assets/bit-giai-thich.svg" alt="" width="56" height="56">'
@@ -1145,15 +1145,15 @@ def tao_kiem_tra():
                          ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     desc = t(f"{len(bo)} bộ câu hỏi kiểm tra kiến thức AI ({so_cau} câu): hiểu lầm về AI, viết prompt, dùng AI an toàn, AI trong công việc và 8 ngành dữ liệu, công nghệ. Có giải thích ngay, đạt 80% nhận giấy chứng nhận có tên bạn.",
              f"{len(bo)} AI quizzes ({so_cau} questions): AI misconceptions, prompting, staying safe, AI at work and 8 data and tech fields. Explanations right away, and score 80% to get a certificate with your name.")
-    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t(f"{len(bo)} bộ câu hỏi · đạt 80% nhận giấy chứng nhận", f"{len(bo)} quizzes · score 80% for a certificate")}</p>\n<h1>{t("Bạn hiểu AI tới đâu?", "How well do you know AI?")}</h1>\n'
-            f'<p class="lead">{t("Chọn một bộ câu hỏi, trả lời từng câu và xem giải thích ngay. Câu hỏi đổi thứ tự mỗi lần làm. Đạt từ 80% là mở khóa giấy chứng nhận có tên bạn.", "Pick a quiz, answer each question and see the explanation right away. The order changes every time. Score 80% or more to unlock a certificate with your name.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="{t("Mark đang thắc mắc", "Mark wondering")}" width="180" height="170"></div>')
+    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t(f"{len(bo)} bộ câu hỏi · miễn phí", f"{len(bo)} quizzes · free")}</p>\n<h1>{t("Bạn hiểu AI tới đâu?", "How well do you know AI?")}</h1>\n'
+            f'<p class="lead">{t("Chọn một bộ, trả lời và xem giải thích ngay. Đạt 80% là có giấy chứng nhận tên bạn.", "Pick a quiz and see each explanation right away. Score 80% to get a certificate with your name.")}</p>\n'
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="{t("Mark đang thắc mắc", "Mark wondering")}" width="180" height="170"></div>')
 
     def the(b):
         nh = NHANH_KT.get(b.get("nhanh", ""))
         tag = (f'<span class="ltn-tag" style="--a:{nh["mau"][0]};--b:{nh["mau"][1]}' + (f';--c:{nh["chu"]}' if nh.get("chu") else "") + f'">{esc(nh["nhan"])}</span>') if nh else ""
         return (f'<li><a class="kt-the" href="?bo={b["id"]}" data-bo="{b["id"]}"><b>{tag}{esc(b["ten"])}</b><span>{esc(b["mo_ta"])}</span>'
-                f'<small class="kt-the-chan"><span>{t(f"{len(b["cau_hoi"])} câu", f"{len(b["cau_hoi"])} questions")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
+                f'<small class="kt-the-chan"><span>{t(f"{len(b["cau_hoi"])} câu · khoảng {round(len(b["cau_hoi"]) / 3)} phút", f"{len(b["cau_hoi"])} questions · about {round(len(b["cau_hoi"]) / 3)} min")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
     nhom = "".join(f'<h3 class="kt-nhom">{esc(n["ten"])}</h3><ul class="kt-ds">' + "".join(the(b) for b in bo if b["nhom"] == n["id"]) + "</ul>" for n in kiem_tra["nhom"])
     dau = bo[0]
     static = "\n".join(f'<li><p><b>{esc(c["cau"])}</b></p><p>{esc(dap_an_kt(c))}. {esc(c["giai_thich"])}</p></li>' for c in dau["cau_hoi"])
@@ -1171,7 +1171,7 @@ def tao_kiem_tra():
   <div id="khung"></div>
 </section>
 </main>"""
-    js = f'<script type="application/json" id="du-lieu">{du_lieu}</script>\n<script src="{p}chung-nhan.js?v=dev" defer></script>\n<script src="{p}kiem-tra.js?v=dev" defer></script>\n'
+    js = f'<script type="application/json" id="du-lieu">{du_lieu}</script>\n<script src="{p}chung-nhan.js?v=dev" defer></script>\n<script src="{p}mark-phan-ung.js?v=dev" defer></script>\n<script src="{p}kiem-tra.js?v=dev" defer></script>\n'
     jsonld = [{"@context": "https://schema.org", "@type": "Quiz", "name": b["ten"], "url": BASE + GOC + "kiem-tra.html?bo=" + b["id"], "inLanguage": LG,
                "description": b["mo_ta"], "publisher": TO_CHUC, "educationalLevel": "beginner",
                "hasPart": [{"@type": "Question", "eduQuestionType": "True/False" if c["loai"] == "dung-sai" else "Multiple choice", "text": c["cau"],
@@ -1226,7 +1226,7 @@ def tao_sach():
 <h2 id="xem-truoc">{t("Xem trước vài trang", "A peek inside")}</h2>
 <div class="peek">
 <figure><img src="{p}assets/sach/trang-mo-chuong.webp" alt="{t("Hai trang mở đầu chương 19, Sáng tạo với AI: Mark hỏi, kèm khung Gõ cho AI", "Two pages opening chapter 19, Getting creative with AI, with Mark's question and a prompt box")}" width="1200" height="847" loading="lazy"><figcaption>{t("Mở đầu một chương: Mark đặt câu hỏi, sách trả lời bằng lời dễ hiểu.", "A chapter opening: Mark asks, the book answers in plain words.")}</figcaption></figure>
-<figure><img src="{p}assets/sach/trang-trong.webp" alt="{t("Hai trang bên trong sách với lời nhắc của Bit và khung Thử ngay", "Two inside pages with a tip from Bit and a Try it now box")}" width="1200" height="847" loading="lazy"><figcaption>{t("Trang bên trong: lời nhắc của Bit và khung \"Thử ngay\".", "Inside pages: a tip from Bit and a \"Try it now\" box.")}</figcaption></figure>
+<figure><img src="{p}assets/sach/trang-trong.webp" alt="{t("Hai trang bên trong sách với lời nhắc của Bit", "Two inside pages with a tip from Bit")}" width="1200" height="847" loading="lazy"><figcaption>{t("Trang bên trong: lời nhắc của Bit và khung \"Thử ngay\".", "Inside pages: a tip from Bit and a \"Try it now\" box.")}</figcaption></figure>
 </div>
 </section>
 <section class="book-sec" id="muc-luc" aria-labelledby="muc-luc-h">
@@ -1310,10 +1310,10 @@ def tao_lo_trinh():
              f"A free 7-day AI course for beginners: each day has 3 short videos, a 10-minute task and 1 question. Finish all 7 days to get your Mark học AI basics certificate.")
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("7 ngày · mỗi ngày khoảng 15 phút · miễn phí", "7 days · about 15 minutes a day · free")}</p>\n'
             f'<h1>{t("Lộ trình 7 ngày: Mark học AI cơ bản", "The 7-day path: Mark học AI basics")}</h1>\n'
-            f'<p class="lead">{t(f"Mỗi ngày 3 video ngắn, 1 việc làm thử 10 phút và 1 câu hỏi nhỏ. Xong cả 7 ngày, bạn tự in giấy chứng nhận có tên mình.", f"Each day: 3 short videos, a 10-minute task and 1 small question. Finish all 7 days and make a certificate with your name on it.")}</p>\n'
+            f'<p class="lead">{t(f"Mỗi ngày 3 video ngắn, 1 việc 10 phút, 1 câu hỏi. Xong 7 ngày có giấy chứng nhận tên bạn.", f"Each day: 3 short videos, a 10-minute task, 1 question. Finish all 7 for a certificate with your name.")}</p>\n'
             + t("", '<p class="lead book-lang">The videos are in Vietnamese; each one links to a full English article.</p>\n')
             + f'<div class="cta"><a class="btn btn-yt" href="#ngay-1" id="nut-bat-dau">{t("Bắt đầu ngày 1", "Start day 1")} ›</a><a class="btn" href="#chung-nhan">{ic(p, "award")}{t("Giấy chứng nhận", "Certificate")}</a></div>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-chao.svg" alt="{t("Mark vẫy tay chào", "Mark waving hello")}" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/chao.webp" alt="{t("Mark vẫy tay chào", "Mark waving hello")}" width="180" height="170"></div>')
     the = []
     for i, d in enumerate(ngay, 1):
         vids = "".join(
@@ -1355,7 +1355,7 @@ def tao_lo_trinh():
 {chr(10).join(the)}
 </ol>
 <section class="cert" id="chung-nhan" aria-labelledby="cn-h">
-<div class="cert-head"><img src="{p}assets/mark-a-ra-the.svg" alt="" width="130" height="123" loading="lazy"><div>
+<div class="cert-head"><img src="{p}assets/mark/a-ra-the.webp" alt="" width="130" height="123" loading="lazy"><div>
 <p class="eyebrow">{t("Phần thưởng cuối lộ trình", "Your reward")}</p>
 <h2 id="cn-h">{t("Giấy chứng nhận", "Certificate")}</h2>
 <p id="cn-khoa">{t(f"Hoàn thành đủ {len(ngay)} ngày để mở khóa giấy chứng nhận có tên bạn.", f"Finish all {len(ngay)} days to unlock a certificate with your name.")}</p>
@@ -1380,7 +1380,7 @@ def tao_lo_trinh():
 <a class="next-step" href="sach.html"><b>{t("Sách miễn phí", "Free ebook")}</b><span>{t("Cả kênh gom thành một cuốn PDF, đọc lại lúc nào cũng được.", "The whole channel in one PDF (in Vietnamese).")}</span></a>
 </aside>
 </main>"""
-    js = f'<script type="application/json" id="du-lieu">{du_lieu}</script>\n<script src="{p}lo-trinh-tiep.js?v=dev" defer></script>\n<script src="{p}lo-trinh.js?v=dev" defer></script>\n'
+    js = f'<script type="application/json" id="du-lieu">{du_lieu}</script>\n<script src="{p}lo-trinh-tiep.js?v=dev" defer></script>\n<script src="{p}mark-phan-ung.js?v=dev" defer></script>\n<script src="{p}lo-trinh.js?v=dev" defer></script>\n'
     jsonld = [{"@context": "https://schema.org", "@type": "Course", "name": t("Lộ trình 7 ngày: Mark học AI cơ bản", "The 7-day path: Mark học AI basics"), "url": url, "inLanguage": LG,
                "description": desc, "provider": TO_CHUC, "isAccessibleForFree": True, "educationalLevel": "beginner",
                "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT15M"},
@@ -1405,7 +1405,7 @@ def tao_hop_tac():
             f'<p class="lead">{t("Kênh giải thích AI bằng tiếng Việt cho người không chuyên. Nếu sản phẩm của bạn giúp người Việt dùng AI tốt hơn, an toàn hơn, mình cùng làm một nội dung thật sự hữu ích cho người xem.", "A channel that explains AI in Vietnamese for non-experts. If your product helps Vietnamese people use AI better and more safely, let us make something genuinely useful for viewers together.")}</p>\n'
             f'<div class="cta">{nut_mail}<a class="btn" href="#hinh-thuc">{t("Các hình thức hợp tác", "Ways to work together")}</a>'
             f'<button type="button" class="btn" data-in-trang>{ic(p, "download")}{t("Lưu media kit (PDF)", "Save media kit (PDF)")}</button></div>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-va-bit.svg" alt="{t("Mark và robot Bit", "Mark and Bit the robot")}" width="200" height="189"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/va-bit.webp" alt="{t("Mark và robot Bit", "Mark and Bit the robot")}" width="200" height="189"></div>')
     doi_tuong = [("briefcase", t("Dân văn phòng", "Office workers"), t("Email, Excel, báo cáo, họp hành: muốn AI làm nhanh hơn mà không sai.", "Email, spreadsheets, reports, meetings: they want AI to speed things up without mistakes.")),
                  ("graduation-cap", t("Giáo viên, học sinh, sinh viên", "Teachers and students"), t("Soạn bài, ôn thi, học ngoại ngữ, dùng AI mà không đạo văn.", "Lesson plans, exam prep, languages, using AI without plagiarism.")),
                  ("wrench", t("Chủ tiệm, người bán hàng online", "Shop owners and online sellers"), t("Mô tả sản phẩm, trả lời khách, livestream, sổ sách.", "Product descriptions, customer replies, livestreams, bookkeeping.")),
@@ -1539,7 +1539,7 @@ def tao_dich_vu():
             f'<h1>{t("Làm video giải thích cho bạn", "Explainer videos made for you")}</h1>\n'
             f'<p class="lead">{t("Cùng cách làm các video của kênh: bạn gửi nội dung, mình viết kịch bản, vẽ hình động, lồng giọng và phụ đề. Video khoảng một phút, dễ hiểu, đăng được ngay lên TikTok, Reels, Shorts và Facebook.", "Made the same way as the channel videos: you send the content, we write the script, animate it, add voiceover and subtitles. About a minute long, easy to follow, ready for TikTok, Reels, Shorts and Facebook.")}</p>\n'
             f'<div class="cta">{nut_mess}<a class="btn" href="#bang-gia">{t("Xem bảng giá", "See prices")}</a></div>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-va-bit.svg" alt="{t("Mark và robot Bit", "Mark and Bit the robot")}" width="200" height="189"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/va-bit.webp" alt="{t("Mark và robot Bit", "Mark and Bit the robot")}" width="200" height="189"></div>')
     mau = [("dv-a-hien-tai-hoan-thanh", t("Trung tâm tiếng Anh", "English school"), t("Thì hiện tại hoàn thành trong 60 giây", "The present perfect in 60 seconds"),
             t("Gói Cơ bản: dùng nhân vật Mark và Bit, cuối video có chỗ cho logo trung tâm.", "Basic plan: uses Mark and Bit, with space for the school's logo at the end.")),
            ("dv-b-binh-giu-nhiet", t("Shop gia dụng", "Homeware shop"), t("Vì sao bình giữ nhiệt giữ nóng 12 tiếng?", "Why does a vacuum flask stay hot for 12 hours?"),
@@ -1851,7 +1851,7 @@ def tao_cam_bien():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Phòng thí nghiệm 3D · Ba con mắt của AI", "3D lab · The three eyes of AI")}</p>\n'
             f'<h1>{t("Phòng thí nghiệm cảm biến", "Sensor lab")}</h1>\n'
             f'<p class="lead">{t("Tự tay tách rời LiDAR, camera, radar, bắn tia laser đo khoảng cách, rồi đổi thời tiết để xem xe tự lái nhìn thấy gì qua từng con mắt.", "Take apart a LiDAR, a camera and a radar, fire a laser to measure distance, then change the weather to see what a self-driving car sees through each eye.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-a-ra-the.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/a-ra-the.webp" alt="" width="180" height="170"></div>')
     tabs = [("mo-xe", t("Mổ xẻ cảm biến", "Inside the sensors")), ("do-sang", t("Đo bằng ánh sáng", "Measuring with light")),
             ("con-pho", t("Con phố 4 kiểu trời", "One street, four weathers")), ("thu-thach", t("Thử thách", "Challenge"))]
     nut_tab = "".join(f'<button type="button" role="tab" class="cb-tab" id="cb-tab-{k}" aria-controls="cb-khu" aria-selected="{"true" if i == 0 else "false"}" data-tab="{k}">{esc(ten)}</button>' for i, (k, ten) in enumerate(tabs))
@@ -1909,7 +1909,7 @@ def tao_lua_dao():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 3 phút · chơi trên điện thoại", "Game · 3 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Lừa đảo hay thật?", "Scam or real?")}</h1>\n'
             f'<p class="lead">{t(f"{so_ca} tình huống trên điện thoại, mỗi lượt {luot} ca ngẫu nhiên. Chạm vào chỗ đáng ngờ, rồi chọn Lừa đảo hay Thật. Mỗi ca có Bit giải thích và video để xem lại.", f"{so_ca} situations on a phone screen, {luot} random ones per round. Tap what looks suspicious, then pick Scam or Real. Bit explains each case and links the video.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     main = f"""<main class="ld" id="ld">
 <div class="ld-dau"><p class="ld-tien" id="ld-tien" aria-live="polite"></p><p class="ld-diem" id="ld-diem"></p></div>
 <div class="ld-san" id="ld-san"></div>
@@ -2031,7 +2031,7 @@ def tao_bo_nao():
 <p class="bn-nhan">{t("Trạm 1 · Video 19, 146, 60", "Station 1 · Videos 19, 146, 60")}</p>
 <h2 id="h-cat-manh">{t("Gõ gì cũng được, xem AI cắt thành mảnh nào", "Type anything, see which tokens the AI cuts it into")}</h2>
 <p class="bn-mo">{t("AI không đọc từng chữ cái mà đọc từng <b>mảnh</b> (token). Mỗi màu dưới đây là một mảnh. Đây là bộ tách mảnh thật, cùng loại các chatbot đang dùng.", "AI doesn't read letter by letter. It reads <b>tokens</b>. Each colour below is one token. This is a real tokenizer, the same kind chatbots use.")}</p>
-<div class="nv bn-cc"><img src="{p}assets/nhan-vat/chu-con.svg" alt="" width="64" height="77"><p class="nv-loi"><b>{t("Chữ Con:", "The Token Kids:")}</b> {t("Tụi mình chính là các mảnh đó! Câu nào vào AI cũng bị cắt thành một hàng Chữ Con, rồi AI mới đọc.", "We are those tokens! Every sentence gets cut into a line of Token Kids before the AI reads it.")}</p></div>
+<div class="nv bn-cc"><img src="{p}assets/nhan-vat/chu-con.webp" alt="" width="64" height="77"><p class="nv-loi"><b>{t("Chữ Con:", "The Token Kids:")}</b> {t("Tụi mình chính là các mảnh đó! Câu nào vào AI cũng bị cắt thành một hàng Chữ Con, rồi AI mới đọc.", "We are those tokens! Every sentence gets cut into a line of Token Kids before the AI reads it.")}</p></div>
 <label class="bn-lbl" for="cm-chu">{t("Câu của bạn", "Your sentence")}</label>
 <textarea id="cm-chu" class="bn-o" rows="2" maxlength="600">{mau[0][0]}</textarea>
 <div class="bn-mau" role="group" aria-label="{t("Câu mẫu", "Sample sentences")}">{nut_mau}</div>
@@ -2319,7 +2319,7 @@ def tao_bo_loc():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Mô phỏng · 3 phút · chơi trên điện thoại", "Simulation · 3 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Tự dạy máy lọc hồ sơ", "Train a CV filter")}</h1>\n'
             f'<p class="lead">{t("Cho máy học hồ sơ năm ngoái, xem nó chọn ai đi phỏng vấn, rồi tìm cách sửa khi nó thiên vị.", "Teach a machine with last year&#39;s CVs, see who it picks for interviews, then find a way to fix it when it turns out biased.")}</p>\n'
-            f'</div><img class="head-art head-nv" src="{p}assets/nhan-vat/nhai.svg" alt="{t("Nhai, con quái vật ăn dữ liệu", "Munch, the data-eating monster")}" width="180" height="216"></div>')
+            f'</div><img class="head-art head-nv" src="{p}assets/nhan-vat/nhai.webp" alt="{t("Nhai, con quái vật ăn dữ liệu", "Munch, the data-eating monster")}" width="180" height="216"></div>')
     rut = [("1", t("Máy học lại cái lệch cũ", "It copies the old skew"), t("Dữ liệu năm ngoái lệch thì máy lệch theo, dù không ai dặn.", "Skewed history makes a skewed machine, even if nobody asked.")),
            ("2", t("Giấu một ô là chưa đủ", "Hiding one box isn't enough"), t("Máy tìm ra dấu vết khác, như chữ “nữ” trong hồ sơ.", "It finds other clues, like the word “women's”.")),
            ("3", t("Dữ liệu sạch, người thật duyệt", "Clean data, human review"), t("Quyết định về con người: AI gợi ý, người chịu trách nhiệm.", "Decisions about people: AI suggests, a person decides."))]
@@ -2587,10 +2587,10 @@ def tao_cuoc_goi():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 4 phút · chơi trên điện thoại", "Game · 4 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Cuộc gọi giả giọng", "The fake-voice call")}</h1>\n'
             f'<p class="lead">{t(f"{so_cuoc} cuộc gọi đổ chuông. Bạn chọn nghe hay không, nói gì, có chuyển tiền không. Cuối cùng tự đặt mật khẩu gia đình và in một thẻ nhỏ cho cả nhà.", f"{so_cuoc} calls ring in. You choose whether to answer, what to say and whether to send money. Then make your own family safe word and print a small card for everyone.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/nhan-vat/ba-nam.svg" alt="{t("Bà Năm, bà ngoại của Mark, cầm điện thoại", "Grandma Nam, Mark’s grandmother, holding her phone")}" width="160" height="192"></div>')
+            f'</div><img class="head-art" src="{p}assets/nhan-vat/ba-nam.webp" alt="{t("Bà Năm, bà ngoại của Mark, cầm điện thoại", "Grandma Nam, Mark’s grandmother, holding her phone")}" width="160" height="192"></div>')
     main = f"""<main class="cg" id="cg">
 <div class="cg-dau"><p class="cg-tien" id="cg-tien" aria-live="polite"></p><a class="cg-bo-qua" id="cg-bo-qua" href="#cg-mk">{t("Đặt mật khẩu gia đình ngay", "Make a family safe word now")} ↓</a><p class="cg-diem" id="cg-diem"></p></div>
-<div class="nv cg-ba"><img src="{p}assets/nhan-vat/ba-nam.svg" alt="" width="64" height="77"><p class="nv-loi"><b>{t("Bà Năm:", "Grandma Nam:")}</b> {t("Điện thoại bà cứ reo hoài mà bà không biết ai thật ai giả. Cháu nghe giúp bà, chọn giùm bà nên nói gì nhé!", "My phone keeps ringing and I can’t tell who’s real. Answer for me, dear, and pick what I should say!")}</p></div>
+<div class="nv cg-ba"><img src="{p}assets/nhan-vat/ba-nam.webp" alt="" width="64" height="77"><p class="nv-loi"><b>{t("Bà Năm:", "Grandma Nam:")}</b> {t("Điện thoại bà cứ reo hoài mà bà không biết ai thật ai giả. Cháu nghe giúp bà, chọn giùm bà nên nói gì nhé!", "My phone keeps ringing and I can’t tell who’s real. Answer for me, dear, and pick what I should say!")}</p></div>
 <div class="cg-san" id="cg-san"></div>
 <section class="cg-ket" id="cg-ket" hidden aria-live="polite">
 <div class="ld-ket-the"><img src="{p}assets/bit-vui.svg" alt="" width="96" height="96"><div><p class="ld-ket-so" id="cg-ket-so"></p><p class="ld-ket-hang" id="cg-ket-hang"></p><p class="ld-ket-phu" id="cg-ket-phu"></p></div></div>

@@ -126,7 +126,7 @@
   // Chặn đúng tin lừa: Cáo Giả, kẻ gửi tin, bị lật mặt ở chỗ tin vỡ rồi biến mất (trùm thì to hơn, ở lâu hơn)
   function latMat(x, y, to) {
     var w = to ? 120 : 70, cao = el("img", "cl-cao" + (to ? " is-to" : ""));
-    cao.src = GOC + "assets/nhan-vat/cao-gia.svg"; cao.alt = ""; cao.width = w; cao.height = Math.round(w * 1.2);
+    cao.src = GOC + "assets/nhan-vat/cao-gia.webp"; cao.alt = ""; cao.width = w; cao.height = Math.round(w * 1.2);
     cao.style.left = Math.round(x - w / 2) + "px"; cao.style.top = Math.round(y - w * 0.6) + "px";
     lop.appendChild(cao);
     setTimeout(function () { if (cao.parentNode) cao.parentNode.removeChild(cao); }, to ? 2400 : 1100);

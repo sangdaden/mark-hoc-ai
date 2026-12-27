@@ -49,7 +49,7 @@ def tao_dong_thoi_gian_ai():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 2 phút · chơi trên điện thoại", "Game · 2 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Xếp mốc lịch sử AI", "Build the AI timeline")}</h1>\n'
             f'<p class="lead">{t("Sáu mốc, bảy mươi năm. Bạn có xếp đúng năm hơn chatbot không?", "Six milestones, seventy years. Can you get the years right better than a chatbot?")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     rut = [("1", t("Ý tưởng có trước máy", "Ideas came before machines"), t("Câu hỏi của Turing có từ 1950, chatbot đến hơn 70 năm sau.", "Turing's question dates from 1950; chatbots came 70 years later.")),
            ("2", t("Hứa quá thì có mùa đông", "Overpromise, then winter"), t("Kết quả không theo kịp lời hứa thì tiền nghiên cứu bị cắt.", "When results lag behind promises, funding gets cut.")),
            ("3", t("Năm do chatbot ghi phải kiểm", "Check a chatbot's dates"), t("Máy đoán chữ tiếp theo, nên năm có thể lệch. Luôn so với nguồn.", "A model predicts the next token, so years can slip. Always check a source."))]

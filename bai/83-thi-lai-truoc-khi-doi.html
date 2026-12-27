@@ -34,12 +34,12 @@
 <script src="../theo-doi.js?v=dev" defer></script>
 <script src="../tien-do.js?v=dev" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluation là gì? Vì sao phải thi lại trước khi đổi model AI","description":"Hãng AI ra model mới, nhanh hơn, rẻ hơn. Đổi ngay được không? Khoan: mới hơn chưa chắc đã hợp hơn Đội làm chatbot có sẵn một eval set (bộ đề riêng): vài trăm…","inLanguage":"vi","url":"https://markhocai.com/bai/83-thi-lai-truoc-khi-doi.html","mainEntityOfPage":"https://markhocai.com/bai/83-thi-lai-truoc-khi-doi.html","image":["https://markhocai.com/assets/anh/chia-se/83-thi-lai-truoc-khi-doi.jpg"],"author":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"publisher":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"isPartOf":{"@type":"CreativeWorkSeries","name":"Hậu trường một hệ thống AI"},"about":[{"@type":"DefinedTerm","name":"Benchmark","url":"https://markhocai.com/tu-dien.html#benchmark"},{"@type":"DefinedTerm","name":"Eval set","url":"https://markhocai.com/tu-dien.html#eval-set"},{"@type":"DefinedTerm","name":"Evaluation","url":"https://markhocai.com/tu-dien.html#evaluation"},{"@type":"DefinedTerm","name":"LLM as a judge","url":"https://markhocai.com/tu-dien.html#llm-as-a-judge"},{"@type":"DefinedTerm","name":"Regression test","url":"https://markhocai.com/tu-dien.html#regression-test"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/"},{"@type":"ListItem","position":2,"name":"Hậu trường một hệ thống AI","item":"https://markhocai.com/#hau-truong"},{"@type":"ListItem","position":3,"name":"Evaluation là gì? Vì sao phải thi lại trước khi đổi model AI","item":"https://markhocai.com/bai/83-thi-lai-truoc-khi-doi.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/"},{"@type":"ListItem","position":2,"name":"Hậu trường một hệ thống AI","item":"https://markhocai.com/hoc.html#hau-truong"},{"@type":"ListItem","position":3,"name":"Evaluation là gì? Vì sao phải thi lại trước khi đổi model AI","item":"https://markhocai.com/bai/83-thi-lai-truoc-khi-doi.html"}]}</script>
 </head>
 <body class="sub">
 <div class="band">
 <header class="top">
-  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
   <nav class="top-links" aria-label="Trang">
     <a class="nav-start" href="../#bat-dau">Bắt đầu từ đây</a>
     <a href="../lo-trinh-7-ngay.html">Lộ trình 7 ngày</a>
@@ -52,11 +52,14 @@
   </nav>
 </header>
 <div class="band-in page-head">
-<nav class="crumbs" aria-label="Đường dẫn"><a href="../">Trang chủ</a> › <a href="../#hau-truong">Hậu trường một hệ thống AI</a> › <span>#83</span></nav>
+<div class="head-row co-canh"><div>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="../">Trang chủ</a> › <a href="../hoc.html#hau-truong">Hậu trường một hệ thống AI</a> › <span>#83</span></nav>
 <p class="eyebrow">Video #83 · Hậu trường một hệ thống AI · Phần 5/7 · <time class="ngay-dang" datetime="2026-11-18">Lên kênh 18/11/2026</time></p>
 <h1>Evaluation là gì? Vì sao phải thi lại trước khi đổi model AI</h1>
 <p class="lead">Hãng AI ra model mới, nhanh hơn, rẻ hơn. Đổi ngay được không? Khoan: mới hơn chưa chắc đã hợp hơn.</p>
+<p class="trong-loat"><span class="tl-chu"><b>Bài 5/7 của loạt</b> · đọc khoảng 1 phút</span><span class="tl-vach" aria-hidden="true"><i data-v="79"></i><i data-v="80"></i><i data-v="81"></i><i data-v="82"></i><i data-v="83" class="dang"></i><i data-v="84"></i><i data-v="85"></i></span></p>
 <div class="cta"><a class="btn btn-yt" data-so="83" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Theo dõi kênh YouTube</a><span class="soon-note">Video này sắp ra mắt</span></div>
+</div><img class="head-canh canh-bai" src="../assets/anh/nha/s-hau-truong.webp" alt="" width="800" height="533" loading="lazy"></div>
 </div>
 </div>
 <main class="doc doc-bai">
@@ -92,7 +95,7 @@
 <p>Không chỉ đổi model. Sửa một chữ trong prompt, thêm một tài liệu, cũng phải thi lại. Khác với benchmark ở series chấm điểm, eval set này là của riêng sản phẩm đó.</p>
 </section>
 <aside class="try" aria-labelledby="thu-83">
-  <img src="../assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">
+  <img src="../assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">
   <div><p class="try-label">Thử ngay</p>
   <h2 id="thu-83">Năm câu đề riêng</h2>
   <p>Khi ứng dụng AI bạn dùng ra model mới, lấy năm câu đề riêng như video <a href="../bai/48-de-thi-cua-ban.html">48</a>. Hỏi cả model cũ và mới, so kết quả rồi mới đổi hẳn.</p></div>
@@ -114,6 +117,8 @@
 <aside class="doc-ben" aria-label="Trong bài"><div class="ben-dinh"><p class="ben-h">Trong bài</p><ol class="ben-ml"><li><a href="#muc-1">Mới hơn chưa chắc hợp hơn</a></li><li><a href="#muc-2">Đề thi riêng của sản phẩm</a></li><li><a href="#muc-3">Cũ và mới cùng làm bài</a></li><li><a href="#muc-4">AI chấm, người kiểm</a></li><li><a href="#muc-5">Giỏi hơn, nhưng tụt chỗ quan trọng</a></li><li><a href="#muc-6">Sửa gì cũng thi lại</a></li><li><a href="#thu-83">Năm câu đề riêng</a></li><li><a href="#muc-7">Có chuyện thì lần lại bằng gì</a></li></ol><div class="ben-xem"><a class="btn btn-yt" data-so="83" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Theo dõi kênh YouTube</a><span class="soon-note">Video này sắp ra mắt</span></div></div></aside>
 </main>
 <div class="doc doc-cuoi">
+<a class="cua-sau" href="../bai/84-hop-den-cua-ai.html"><img src="../assets/anh/nha/cua.webp" alt="" width="760" height="507" loading="lazy" decoding="async"><span class="cua-chu"><span class="cua-nhan">Phần tiếp theo</span><b>#84 · Logging và tracing trong hệ thống AI là gì? Hộp đen của AI</b><span class="cua-vao" aria-hidden="true">Học tiếp ›</span></span></a>
+<details class="cuoi-khac"><summary>Bài liên quan và lối đi khác</summary>
 <section class="related" aria-labelledby="tu-lq">
 <h2 id="tu-lq">Thuật ngữ trong bài</h2>
 <ul class="term-chips"><li><a href="../tu-dien.html#benchmark">Benchmark</a></li><li><a href="../tu-dien.html#eval-set">Eval set</a></li><li><a href="../tu-dien.html#evaluation">Evaluation</a></li><li><a href="../tu-dien.html#llm-as-a-judge">LLM as a judge</a></li><li><a href="../tu-dien.html#regression-test">Regression test</a></li></ul>
@@ -124,18 +129,19 @@
 <ul class="xt-ds"><li><a href="../bai/45-bai-thi-cua-ai.html"><span class="num">#45</span>Benchmark AI là gì? AI đạt 90% nghĩa là sao</a></li><li><a href="../bai/46-ai-hoc-tu.html"><span class="num">#46</span>Nhiễm dữ liệu là gì? Khi AI học tủ đề thi benchmark</a></li><li><a href="../bai/59-do-san-pham-ai.html"><span class="num">#59</span>Đo chất lượng sản phẩm AI thế nào? Bộ câu hỏi mẫu và thử A/B</a></li><li><a href="../bai/85-phong-dieu-khien.html"><span class="num">#85</span>Monitoring hệ thống AI là gì? Dashboard, alert và drift</a></li></ul>
 </section>
 <nav class="series-nav" aria-label="Trong series">
-<p class="series-nav-head">Series <a href="../#hau-truong">Hậu trường một hệ thống AI</a> · Phần 5/7</p>
-<div class="nav-cards"><a class="nav-card" href="../bai/82-rao-chan-cong-ra.html"><span class="nav-dir">‹ Phần trước</span><b>#82 · Output guardrails là gì? Chatbot kiểm tra câu trả lời trước khi gửi</b></a><a class="nav-card next" href="../bai/84-hop-den-cua-ai.html"><span class="nav-dir">Phần tiếp theo ›</span><b>#84 · Logging và tracing trong hệ thống AI là gì? Hộp đen của AI</b></a></div>
+<p class="series-nav-head">Series <a href="../hoc.html#hau-truong">Hậu trường một hệ thống AI</a> · Phần 5/7</p>
+<div class="nav-cards"><a class="nav-card" href="../bai/82-rao-chan-cong-ra.html"><span class="nav-dir">‹ Phần trước</span><b>#82 · Output guardrails là gì? Chatbot kiểm tra câu trả lời trước khi gửi</b></a></div>
 </nav>
 <aside class="next-steps">
 <a class="next-step" href="../kiem-tra.html"><b>Bạn hiểu AI tới đâu?</b><span>Nhiều bộ câu hỏi, đạt 80% nhận giấy chứng nhận.</span></a>
 <a class="next-step" href="../#bat-dau"><b>Mới đến kênh?</b><span>Bản đồ 7 vùng và lộ trình cho người mới.</span></a>
 </aside>
+</details>
 </div>
 <footer class="foot-band">
   <div class="foot">
-    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
-    <p class="foot-line">Hiểu AI trong một phút, dùng được ngay sau đó.</p>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
+    <p class="foot-line">Học AI dễ hiểu, dùng được ngay.</p>
     <nav class="foot-links" aria-label="Kênh ở chân trang">
       <a class="vtk-nut" href="https://www.facebook.com/markovutrukhac/" target="_blank" rel="noopener" title="Mark ở vũ trụ khác trên Facebook"><span class="nt nt-vtk" aria-hidden="true"><img loading="lazy" decoding="async" src="../assets/vu-tru-khac/logo-bieu-tuong.svg" alt="" width="28" height="28"></span>Vũ Trụ Khác</a>
       <a class="nt nt-youtube" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener" aria-label="Mark học AI trên YouTube" title="YouTube"><svg aria-hidden="true"><use href="../assets/nen-tang.svg#nt-youtube"/></svg></a>

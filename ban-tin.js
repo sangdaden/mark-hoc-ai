@@ -76,7 +76,7 @@
     hop.className = "bt-hop";
     hop.setAttribute("aria-labelledby", "bt-ten");
     hop.innerHTML = '<button type="button" class="hop-dong" aria-label="' + S.dong + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
-      '<div class="bt-in"><div class="chao-dau"><img src="' + goc + 'assets/mark-chao.svg" alt="" width="80" height="76"><div><p class="eyebrow">' + S.eyebrow(ngay(s.tu), ngay(s.den)) + "</p>" +
+      '<div class="bt-in"><div class="chao-dau"><img src="' + goc + 'assets/mark/chao.webp" alt="" width="80" height="76"><div><p class="eyebrow">' + S.eyebrow(ngay(s.tu), ngay(s.den)) + "</p>" +
       '<h2 id="bt-ten">' + S.tieuDe + "</h2>" + (soKhop ? "<p>" + esc(S.choBan(tenChon, soKhop)) + "</p>" : "") + "</div></div>" + veTrang(s, true) + "</div>" +
       '<div class="bt-chan"><a class="btn" href="ban-tin.html#so-' + esc(s.id) + '">' + S.day + '</a><button type="button" class="btn btn-yt" data-da-xem>' + S.daXem + "</button></div>";
     document.body.appendChild(hop);
@@ -120,7 +120,7 @@
       (v.tong_moi > N ? '<li><a class="bt-bia bt-bia-them" href="vu-tru-khac.html"><b>+' + (v.tong_moi - N) + "</b><span>" + S.xemGoc + "</span></a></li>" : "");
     const docWeb = h.doc_nhieu.length ? '<p class="bt-doc-web"><span>' + S.docNhieu + ":</span> " + h.doc_nhieu.map(m => '<a href="' + esc(m.link) + '">' + esc(ten(m)) + "</a>").join(" · ") + "</p>" : "";
     return tom +
-      '<section class="bt-khoi bt-khoi-ai"><h2><img src="' + goc + 'assets/logo.png" alt="" width="32" height="32">' + S.hocAi + "</h2>" +
+      '<section class="bt-khoi bt-khoi-ai"><h2><img src="' + goc + 'assets/logo.svg" alt="" width="32" height="32">' + S.hocAi + "</h2>" +
       (nhom.length ? tieu(S.moiKenhNgan, S.demVideo(h.tong_moi)) + '<ul class="' + (gon ? "bt-cuon bt-cuon-ser" : "bt-sers") + '">' + nhom.map(theSeries).join("") + "</ul>" : "") +
       (h.xem_nhieu.length ? tieu(S.xemNhieu) + top(h.xem_nhieu) : "") + (gon ? "" : docWeb) +
       (h.web.length && !gon ? tieu(S.web) + tinh(h.web) : "") + "</section>" +

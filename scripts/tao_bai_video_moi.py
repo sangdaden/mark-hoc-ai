@@ -74,7 +74,7 @@ def trang(b, lg):
     hinh = (f'<figure class="post-cover yt-lite" data-yt="{b["yt"]}" data-tieu-de="{e(t["tieu_de"])}"><img src="https://i.ytimg.com/vi/{b["yt"]}/hqdefault.jpg" '
             f'width="480" height="360" alt="{e(t["tieu_de"])}" decoding="async" fetchpriority="high"><a class="yt-play" href="{yt}" target="_blank" rel="noopener" '
             f'aria-label="{s["phat"]}{e(t["tieu_de"])}">' + YT_SVG + '</a></figure>')
-    thu = (f'<aside class="try" aria-labelledby="thu-{b["so"]}">\n  <img src="{goc}assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">\n'
+    thu = (f'<aside class="try" aria-labelledby="thu-{b["so"]}">\n  <img src="{goc}assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">\n'
            f'  <div><p class="try-label">{s["thu"]}</p>\n  <h2 id="thu-{b["so"]}">{e(t["thu_h"])}</h2>\n  <p>{e(t["thu_p"])}</p></div>\n</aside>')
     chia = (f'<div class="chia-se">\n<p class="chia-se-h">{s["chia_h"]}</p>\n<div class="cta"><button type="button" class="btn" data-chia-se data-url="{url}" '
             f'data-tieu-de="{e(t["tieu_de"])}" hidden><svg class="ic" aria-hidden="true"><use href="{goc}assets/icons.svg#i-share"/></svg>{s["chia"]}</button></div></div>')

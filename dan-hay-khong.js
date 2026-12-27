@@ -48,7 +48,7 @@
     var dau = el("div", "dk-chat-dau");
     // Chatbot là Nhai, quái vật ăn dữ liệu: dán gì vào là vào bụng Nhai
     var av = el("img", "dk-chat-nhai");
-    av.src = D.p + "assets/nhan-vat/nhai.svg"; av.alt = ""; av.width = 40; av.height = 48;
+    av.src = D.p + "assets/nhan-vat/nhai.webp"; av.alt = ""; av.width = 40; av.height = 48;
     dau.appendChild(av);
     var ten = el("div");
     ten.appendChild(el("b", null, N.tro_ly));
@@ -127,7 +127,7 @@
     if (chon === "dan" && c.dap_an !== "dan") {
       var lu = el("div", "nv dk-lu");
       var anhLu = el("img");
-      anhLu.src = D.p + "assets/nhan-vat/cho-lu.svg"; anhLu.alt = ""; anhLu.width = 64; anhLu.height = 77;
+      anhLu.src = D.p + "assets/nhan-vat/cho-lu.webp"; anhLu.alt = ""; anhLu.width = 64; anhLu.height = 77;
       lu.appendChild(anhLu);
       lu.appendChild(el("p", "nv-loi", N.lu));
       ben.appendChild(lu);

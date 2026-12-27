@@ -364,7 +364,7 @@
     w.appendChild(el("h2", null, m.dau + " …"));
     // Chữ Con: đàn token xếp hàng thành câu, mỗi con cá câu lên là một Chữ Con nối vào câu
     var cc = el("div", "nv ddc-cc"), ccA = el("img");
-    ccA.src = D.p + "assets/nhan-vat/chu-con.svg"; ccA.alt = ""; ccA.width = 44; ccA.height = 53;
+    ccA.src = D.p + "assets/nhan-vat/chu-con.webp"; ccA.alt = ""; ccA.width = 44; ccA.height = 53;
     cc.appendChild(ccA);
     var ccL = el("p", "nv-loi"); ccL.appendChild(el("b", null, N.ccTen + ": ")); ccL.appendChild(document.createTextNode(N.ccNoi)); cc.appendChild(ccL);
     w.appendChild(cc);

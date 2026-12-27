@@ -81,7 +81,7 @@ def tao_goc_thuc_hanh():
             f'<section class="gth-nhom" aria-labelledby="gth-nghe"><h2 id="gth-nghe"><span aria-hidden="true">🧑‍💼</span> {t("Thực hành theo nghề", "Practice for your job")}</h2>'
             f'<div class="gth-nghe-ds">{"".join(the_nghe)}</div></section>\n'
             + "\n".join(nhom_html)
-            + f'\n<a class="gth-game" href="game.html"><img src="{p}assets/game/game.webp" alt="" width="200" height="189" loading="lazy">'
+            + f'\n<a class="gth-game" href="game.html"><img src="{p}assets/anh/nha/s-tr-game.webp" alt="" width="800" height="533" loading="lazy">'
               f'<span><b>{t("Tìm game nhiều màn, có tim, có sao?", "Looking for games with levels, hearts and stars?")}</b>'
               f'{t("Mark chặn lừa, Đường đoán chữ, Đêm lái xe, Mark phiêu lưu ở Thế giới game", "Mark blocks the scams, the Next-Word Road, Night drive and Mark’s Adventure live in the game world")} ›</span></a>'
             + f'\n<p class="gth-ghi">{t("Dấu ✓ chỉ lưu trên trình duyệt này, không gửi đi đâu.", "The ✓ marks are saved in this browser only and never sent anywhere.")}</p>\n</main>')

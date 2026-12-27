@@ -121,9 +121,9 @@
     document.dispatchEvent(new Event("lo-trinh-doi"));  // giấy chứng nhận xem trước vẽ lại
   }
 
-  // Mark chuyển động khi trả lời (assets/mascot); người bật "giảm chuyển động" thấy ảnh đứng yên
-  const mascot = (ten, w) => '<picture class="fb-mascot"><source media="(prefers-reduced-motion: reduce)" srcset="' + goc + "assets/mascot/" + ten +
-    '-tinh.webp"><img src="' + goc + "assets/mascot/" + ten + '.webp" alt="" width="' + w + '" height="150"></picture>';
+  // Mark phản ứng khi trả lời: mark-phan-ung.js
+  const mascot = ten => window.mhaiMark ? '<span class="fb-mascot">' + window.mhaiMark(ten) + "</span>" : "";
+  const chay = o => window.mhaiMarkChay && window.mhaiMarkChay(o);
   days.forEach(li => {
     const quiz = li.querySelector(".day-quiz"), dung = +quiz.dataset.dung, n = +li.dataset.ngay;
     const fb = li.querySelector(".day-fb"), nut = li.querySelector(".day-xong");
@@ -133,7 +133,7 @@
       const i = +b.dataset.i;
       if (i === dung) {
         quiz.querySelectorAll(".day-opt").forEach((x, j) => { x.disabled = true; x.classList.toggle("is-right", j === dung); x.classList.remove("is-wrong"); });
-        fb.innerHTML = mascot("mark-chien-thang", 114) + "<span>" + S.dung + "</span>"; fb.className = "day-fb ok co-hinh";
+        fb.innerHTML = mascot("mark-chien-thang") + "<span>" + S.dung + "</span>"; fb.className = "day-fb ok co-hinh"; chay(fb);
         li.querySelector(".day-why").hidden = false;
         nut.disabled = false;
         nut.focus({ preventScroll: true });
@@ -144,15 +144,15 @@
         const goiY = goiYNgay[n];
         if (lan >= 2) {
           quiz.querySelectorAll(".day-opt").forEach((x, j) => { x.disabled = true; x.classList.toggle("is-right", j === dung); });
-          fb.innerHTML = mascot("mark-dau-dau", 94) + "<span></span>"; fb.lastChild.textContent = S.dapAn(quiz.querySelectorAll(".day-opt")[dung].lastElementChild.textContent.trim());
-          fb.className = "day-fb no co-hinh";
+          fb.innerHTML = mascot("mark-dau-dau") + "<span></span>"; fb.lastChild.textContent = S.dapAn(quiz.querySelectorAll(".day-opt")[dung].lastElementChild.textContent.trim());
+          fb.className = "day-fb no co-hinh"; chay(fb);
           li.querySelector(".day-why").hidden = false;
           nut.disabled = false;
           do_("lo-trinh-sai-2", { ngay: n });
         } else {
-          fb.innerHTML = mascot("mark-dau-dau", 94) + "<span></span>";
+          fb.innerHTML = mascot("mark-dau-dau") + "<span></span>";
           fb.lastChild.textContent = goiY ? S.saiGoiY + goiY : S.sai;
-          fb.className = "day-fb no co-hinh";
+          fb.className = "day-fb no co-hinh"; chay(fb);
         }
       }
     });
@@ -199,14 +199,6 @@
   let urlCu = "";
 
   const taiAnh = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-  // SVG không có width/height: một số trình duyệt không vẽ được lên canvas, nên gắn kích thước trước khi tải
-  async function taiSvg(duong, w, h) {
-    try {
-      const r = await fetch(duong);
-      const txt = (await r.text()).replace("<svg ", '<svg width="' + w + '" height="' + h + '" ');
-      return await taiAnh("data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt));
-    } catch (e) { return taiAnh(duong); }
-  }
   const ngayIn = () => {
     const d = new Date();
     if (EN) return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -215,7 +207,7 @@
 
   // Ảnh dùng chung cho mọi lần vẽ (xem trước vẽ lại mỗi lần gõ tên)
   let anhChung = null;
-  const taiAnhChung = () => anhChung || (anhChung = Promise.all([taiAnh(goc + "assets/logo.png"), taiSvg(goc + "assets/mark-va-bit.svg", 540, 510)]));
+  const taiAnhChung = () => anhChung || (anhChung = Promise.all([taiAnh(goc + "assets/logo.png"), taiAnh(goc + "assets/mark/va-bit.webp")]));
 
   // ve(tên, canvas, mẫu): mẫu = true thì in chữ "MẪU"/"SAMPLE" mờ chéo qua giấy
   async function ve(ten, canvas, mau) {
