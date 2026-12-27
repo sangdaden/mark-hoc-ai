@@ -53,9 +53,9 @@ def tao_nghe_cua_ban():
         y["trang_ten"] = tro.get(x["trang"], {}).get("ten", {}).get(L, "")
         tram = _tram_theo_trang(x["trang"])
         y["so_tram"], y["tram_ten"] = len(tram), {k: ten[L] for k, ten, _, _ in tram}
-        # Cô Hạnh (nhân vật phụ) mặc đồ theo nghề: assets/nhan-vat/co-hanh-<id>.svg
-        if (R / "assets" / "nhan-vat" / f'co-hanh-{x["id"]}.svg').exists():
-            y["hinh"] = f'{p}assets/nhan-vat/co-hanh-{x["id"]}.svg'
+        # Cô Hạnh (nhân vật phụ) mặc đồ theo nghề: assets/nhan-vat/co-hanh-<id>.webp
+        if (R / "assets" / "nhan-vat" / f'co-hanh-{x["id"]}.webp').exists():
+            y["hinh"] = f'{p}assets/nhan-vat/co-hanh-{x["id"]}.webp'
         nghe.append(y)
     # nghề người xem tự gõ mà chưa có mô phỏng: dẫn sang lộ trình theo ngành
     LT_EN = load("en/lo-trinh-nganh")["nganh"] if L == "en" else {}
@@ -105,7 +105,7 @@ def tao_nghe_cua_ban():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Mô phỏng · 3 phút · chơi trên điện thoại", "Simulation · 3 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Nghề của bạn với AI", "Your job with AI")}</h1>\n'
             f'<p class="lead">{t("AI gánh được việc nào trong một ngày làm việc của bạn? Xem từng việc, rồi đấu thử với AI.", "Which of your daily tasks can AI take on? Go through your day, then take AI on.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     main = f"""<main class="nc" id="nc">
 <div class="nc-dau"><p class="nc-tien" id="nc-tien" aria-live="polite">{t("Bước 1 · Chọn nghề", "Step 1 · Pick your job")}</p><span class="hd-cho" data-hd-cho></span></div>
 <section class="nc-khoi" id="nc-chon" aria-labelledby="nc-chon-h">

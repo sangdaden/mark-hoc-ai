@@ -61,7 +61,7 @@ def tao_ho_so():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Không cần tài khoản · lưu trên máy bạn", "No account · saved on your device")}</p>\n'
             f'<h1>{t("Hồ sơ học của bạn", "Your learning profile")}</h1>\n'
             f'<p class="lead">{t("Mỗi ngày vài phút: làm việc tiếp theo, ôn 3–5 câu. Ôn cách quãng giúp nhớ lâu hơn học dồn.", "A few minutes a day: do the next step, review 3–5 questions. Spaced review sticks better than cramming.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-a-ra-the.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/a-ra-the.webp" alt="" width="180" height="170"></div>')
     main = f"""<main class="hs" id="hs">
 <link rel="stylesheet" href="{p}assets/ho-so.css?v=dev">
 <section class="hs-the hs-tuan" aria-labelledby="hs-tuan-h"><h2 id="hs-tuan-h">📅 {t("Tuần này", "This week")}</h2><ol class="hs-ngay" id="hs-ngay"></ol><p class="hs-tuan-chu" id="hs-tuan-chu"></p></section>

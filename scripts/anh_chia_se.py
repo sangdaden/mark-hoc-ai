@@ -1,7 +1,7 @@
 """Ảnh chia sẻ 1200x630 cho từng bài video (thẻ og:image khi dán link lên Facebook, Zalo, Messenger).
 
 scripts/tao_bai_viet.py gọi ve() cho mỗi bài, VI và EN riêng: assets/anh/chia-se/<tên bài>.jpg và
-assets/anh/chia-se/en/<tên bài>.jpg. Ảnh gồm nền màu logo, tên series và phần, tên video thật to, số video, ngày lên
+assets/anh/chia-se/en/<tên bài>.jpg. Ảnh gồm nền phố trời chiều (như đầu trang), tên series và phần, tên video thật to, số video, ngày lên
 kênh, bên phải là ảnh bìa series (data/series-bia.json) đặt nghiêng như một thẻ video có nút phát.
 Ảnh đã có và nội dung không đổi thì bỏ qua (dấu vân tay nội dung ghi trong data/anh-chia-se.json).
 """
@@ -12,7 +12,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 W, H = 1200, 630
 FONT_DAM = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 FONT_VUA = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-PHIEN_BAN = "3"  # đổi khi đổi bố cục để vẽ lại hết
+PHIEN_BAN = "4"  # đổi khi đổi bố cục để vẽ lại hết
 DAU = R / "data" / "anh-chia-se.json"
 _dau = json.loads(DAU.read_text(encoding="utf-8")) if DAU.exists() else {}
 _dung = set()
@@ -20,18 +20,16 @@ _nen = None
 
 
 def _nen_mau():
-    """Nền chuyển màu như assets/og.png: xanh dương góc trái trên sang xanh ngọc góc phải dưới."""
+    """Nền dải phố trời chiều của trang (assets/anh/nha/dai-pho.webp), nửa trái tối dần để chữ trắng luôn dễ đọc."""
     global _nen
     if _nen is None:
-        a, b, c = (37, 99, 235), (14, 165, 233), (6, 196, 160)
-        nho = Image.new("RGB", (120, 63))
-        px = nho.load()
-        for y in range(63):
-            for x in range(120):
-                k = (x / 119) * 0.75 + (y / 62) * 0.25
-                m, n, kk = (a, b, k / 0.5) if k < 0.5 else (b, c, (k - 0.5) / 0.5)
-                px[x, y] = tuple(round(m[i] + (n[i] - m[i]) * kk) for i in range(3))
-        _nen = nho.resize((W, H), Image.BICUBIC)
+        a = Image.open(R / "assets/anh/nha/dai-pho.webp").convert("RGB")
+        k = max(W / a.width, H / a.height)
+        a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS)
+        a = a.crop((a.width - W, a.height - H, a.width, a.height))
+        che = Image.new("L", (64, 1))
+        che.putdata([round(205 * min(1, max(0, (46 - x) / 26))) for x in range(64)])
+        _nen = Image.composite(Image.new("RGB", (W, H), (27, 32, 92)), a, che.resize((W, H), Image.BICUBIC))
     return _nen.copy()
 
 
@@ -107,11 +105,8 @@ def ve(duong_dan, tieu_de, nhan, so, ngay_chu, bia, ten_series="", logo="assets/
     im.alpha_composite(the, (W - the.width + 4, (H - the.height) // 2 + 6))
 
     # trên cùng: logo kênh
-    lg = Image.open(R / logo).convert("RGBA").resize((64, 64), Image.LANCZOS)
-    o = Image.new("RGBA", (76, 76), (0, 0, 0, 0))
-    ImageDraw.Draw(o).rounded_rectangle((0, 0, 75, 75), 18, fill=(255, 255, 255, 255))
-    o.alpha_composite(lg, (6, 6))
-    im.alpha_composite(o, (60, 48))
+    lg = Image.open(R / logo).convert("RGBA").resize((76, 76), Image.LANCZOS)
+    im.alpha_composite(lg, (60, 48))
     f_kenh = ImageFont.truetype(FONT_DAM, 36)
     d.text((152, 86), "Mark học", font=f_kenh, fill="white", anchor="lm")
     d.text((152 + d.textlength("Mark học ", font=f_kenh), 86), "AI", font=f_kenh, fill=(250, 204, 21), anchor="lm")

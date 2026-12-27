@@ -127,7 +127,7 @@ def _tao_hoi_dap(x):
     # Đầu trang: cảnh Bà Năm (nhân vật phụ, assets/nhan-vat/) cầm điện thoại cho 4 trang giọng giả, video giả; còn lại là ô biểu tượng
     if x.get("ba_nam"):
         dau_anh = (f'<figure class="hl-canh tl-m-{x["mau"]}"><span class="hl-canh-loi">{esc(chu(x["ba_nam"]))}</span>'
-                   f'<span class="hl-canh-hinh"><img src="{p}assets/nhan-vat/ba-nam.svg" alt="{t("Bà Năm, bà ngoại của Mark", "Grandma Nam, Mark's grandmother")}" width="150" height="180" decoding="async">'
+                   f'<span class="hl-canh-hinh"><img src="{p}assets/nhan-vat/ba-nam.webp" alt="{t("Bà Năm, bà ngoại của Mark", "Grandma Nam, Mark's grandmother")}" width="150" height="180" decoding="async">'
                    f'<span class="hl-canh-dt" aria-hidden="true">{tl_icon(x["icon"])}</span></span></figure>')
     else:
         dau_anh = f'<span class="hl-dau tl-m-{x["mau"]}" aria-hidden="true">{tl_icon(x["icon"], "hl-dau-ic")}</span>'

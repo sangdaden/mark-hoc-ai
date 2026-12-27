@@ -191,7 +191,7 @@
     if (c.dap_an === "lua") {
       var cao = el("div", "nv ld-cao");
       var anhCao = el("img");
-      anhCao.src = BIT + "nhan-vat/cao-gia.svg"; anhCao.alt = ""; anhCao.width = 64; anhCao.height = 77;
+      anhCao.src = BIT + "nhan-vat/cao-gia.webp"; anhCao.alt = ""; anhCao.width = 64; anhCao.height = 77;
       cao.appendChild(anhCao);
       cao.appendChild(el("p", "nv-loi", N.cao));
       ben.appendChild(cao);

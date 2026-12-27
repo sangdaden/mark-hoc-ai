@@ -79,7 +79,7 @@
     const thuoc = /\/bai\/[^/]*$/.test(location.pathname) ? "hoc" : THU_NHANH.test(tenTrang) ? "thuc-hanh" : /^hoi-dap-/.test(tenTrang) ? "tram" : "";
     const nhom = (ten, icon, ds, ma) => '<details class="nav-drop"><summary' + (ma === thuoc || ds.some(x => x[0] === tenTrang && x[0] !== "tram-chong-lua-dao.html") ? ' class="is-cur"' : "") + ">" + ic(icon) + "<span>" + ten + "</span>" + mui + '</summary><div class="nav-drop-ds">' +
       ds.map(x => x[0] ? lk(x[0], x[1]) : '<span class="nav-drop-nhom">' + x[1] + "</span>").join("") + "</div></details>";
-    const hoc = [["lo-trinh-7-ngay.html", EN ? "7-day path" : "Lộ trình 7 ngày"], ["lo-trinh-4-tuan.html", EN ? "4-week path" : "Lộ trình 4 tuần"],
+    const hoc = [["hoc.html", EN ? "All videos, by area" : "Tất cả video theo vùng"], ["lo-trinh-7-ngay.html", EN ? "7-day path" : "Lộ trình 7 ngày"], ["lo-trinh-4-tuan.html", EN ? "4-week path" : "Lộ trình 4 tuần"],
       ["lo-trinh-nganh.html", EN ? "Path by field" : "Lộ trình theo ngành"], ["kiem-tra.html", EN ? "Quiz: how well do you know AI?" : "Kiểm tra: bạn hiểu AI tới đâu?"],
       ["chung-nhan.html", EN ? "Certificates" : "Chứng nhận"], ["ho-so.html", EN ? "My profile · review" : "Hồ sơ học · Ôn hôm nay"]];
     const thucHanh = [["thuc-hanh.html", EN ? "Practice corner: quick tries" : "Góc thực hành: thử nhanh từng ý"], ["tram-chong-lua-dao.html", EN ? "AI scam help desk" : "Trạm chống lừa đảo AI"], ["", EN ? "Practice by field" : "Thực hành theo ngành"],
@@ -89,21 +89,22 @@
       ["ai-gia-dinh.html", EN ? "Families" : "Gia đình"], ["ai-ban-hang.html", EN ? "Small sellers" : "Người bán hàng"],
       ["bo-hoc-lieu-ai.html", EN ? "12-lesson kit" : "Học liệu 12 tiết"]];
     // Từ 20/10/2026 (Sang chọn mockup B, kiểu hàng icon của MoMo): mỗi mục có icon nằm trên chữ; Trạm chống lừa đảo AI đứng ngay sau "Bắt đầu",
-    // icon đỏ "kẻ gian đeo mặt nạ" (assets/icons.svg#i-chong-lua-dao). Từ điển AI dùng icon sách chữ A cho khỏi trùng nút EN
+    // icon khiên trong vòng đỏ. Từ điển AI dùng icon sách chữ A cho khỏi trùng nút EN.
+    // Mọi mục menu dùng một bộ nét đơn màu tự vẽ (i-nav-* trong assets/icons.svg), không trộn icon tô màu (Sang 27/12/2026)
     const tram = "tram-chong-lua-dao.html", tenTram = EN ? "Scam help" : "Chống lừa đảo";
     // Nút Game mở Thế giới game (game.html, Sang chọn 20/10/2026) và sáng cả khi đang ở một trang game (danh sách trong data/game.json)
     const GAME = ["phieu-luu.html", "chan-lua.html", "dem-lai-xe.html", "duong-doan-chu.html"];
     const sangGame = s => GAME.includes(tenTrang) ? s.replace('href="' + gocNgu + 'game.html"', 'href="' + gocNgu + 'game.html" aria-current="page"') : s;
-    navTrang.innerHTML = '<a class="nav-lua" href="' + gocNgu + tram + '"' + (tenTrang === tram ? ' aria-current="page"' : thuoc === "tram" ? ' aria-current="true"' : "") + '><span class="nav-lua-tron">' + ic("chong-lua-dao") + "</span><span>" + tenTram + "</span></a>" +
-      nhom(EN ? "Learn" : "Học", "graduation-cap", hoc, "hoc") + nhom(EN ? "Practice" : "Thực hành", "wrench", thucHanh, "thuc-hanh") +
-      lk("tu-dien.html", EN ? "AI glossary" : "Từ điển AI", "book-a") + sangGame(lk("game.html", "Game", "gamepad")) + lk("bai-bao.html", EN ? "AI papers" : "Bài báo AI", "file-text") + lk("sach.html", EN ? "Free book" : "Sách", "book-open");
+    navTrang.innerHTML = '<a class="nav-lua" href="' + gocNgu + tram + '"' + (tenTrang === tram ? ' aria-current="page"' : thuoc === "tram" ? ' aria-current="true"' : "") + '><span class="nav-lua-tron">' + ic("nav-khien") + "</span><span>" + tenTram + "</span></a>" +
+      nhom(EN ? "Learn" : "Học", "nav-mu", hoc, "hoc") + nhom(EN ? "Practice" : "Thực hành", "nav-co-le", thucHanh, "thuc-hanh") +
+      lk("tu-dien.html", EN ? "AI glossary" : "Từ điển AI", "nav-tu-dien") + sangGame(lk("game.html", "Game", "nav-tay-cam")) + lk("bai-bao.html", EN ? "AI papers" : "Bài báo AI", "nav-to-bao") + lk("sach.html", EN ? "Free book" : "Sách", "nav-sach");
     if (batDau) navTrang.prepend(batDau);
     // Máy tính bảng, điện thoại: menu chữ gom vào nút Menu, còn hàng icon vuốt ngang ngay dưới logo để vào nhanh (mục chống lừa đảo đứng đầu)
     const o = (f, chu, icon, cls) => '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + (/^https?:/.test(f) ? f : gocNgu + f) + '"' + (tenTrang === f ? ' aria-current="page"' : "") + '><span class="nav-dai-o">' + ic(icon) + "</span>" + chu + "</a>";
     top.insertAdjacentHTML("beforeend", '<nav class="nav-dai" aria-label="' + (EN ? "Quick links" : "Vào nhanh") + '">' +
-      o(tram, tenTram, "chong-lua-dao", "do") + (batDau ? o(batDau.href, EN ? "Start" : "Bắt đầu", "compass") : "") +
-      o("lo-trinh-7-ngay.html", EN ? "Learn" : "Học", "graduation-cap") + o("thuc-hanh.html", EN ? "Practice" : "Thực hành", "wrench") + sangGame(o("game.html", "Game", "gamepad")) +
-      o("tu-dien.html", EN ? "Glossary" : "Từ điển", "book-a") + o("sach.html", EN ? "Book" : "Sách", "book-open") + "</nav>");
+      o(tram, tenTram, "nav-khien", "do") + (batDau ? o(batDau.href, EN ? "Start" : "Bắt đầu", "nav-la-ban") : "") +
+      o("hoc.html", EN ? "Learn" : "Học", "nav-mu") + o("thuc-hanh.html", EN ? "Practice" : "Thực hành", "nav-co-le") + sangGame(o("game.html", "Game", "nav-tay-cam")) +
+      o("tu-dien.html", EN ? "Glossary" : "Từ điển", "nav-tu-dien") + o("sach.html", EN ? "Book" : "Sách", "nav-sach") + "</nav>");
     // UX2 (10/12): hàng icon rộng hơn khung điện thoại; mép mờ báo còn mục để vuốt, hết mục thì bỏ mờ
     const navDai = top.querySelector(".nav-dai");
     if (navDai) {
@@ -326,7 +327,7 @@
   const TEN = { markhocai: "Mark học AI", markovutrukhac: EN ? "Mark in Another Universe" : "Mark Ở Vũ Trụ Khác" };
   const LA_YT = /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i;
   const LA_KENH = /^https?:\/\/(www\.|m\.)?youtube\.com\/@([\w.-]+)\/?(\?(?!.*sub_confirmation)[^#]*)?(#.*)?$/i;
-  const BO_QUA = ".yt-play, .row-link, .ltn-v a, .vm-dong > a";
+  const BO_QUA = ".bang a, .yt-play, .row-link, .ltn-v a, .vm-dong > a";
   const nut = (lop, chu, kenh) => {
     const a = document.createElement("a");
     a.className = "nut-dk" + (lop ? " " + lop : "");

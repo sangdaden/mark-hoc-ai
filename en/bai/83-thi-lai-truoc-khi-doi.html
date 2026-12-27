@@ -34,12 +34,12 @@
 <script src="../../theo-doi.js?v=dev" defer></script>
 <script src="../../tien-do.js?v=dev" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What is evaluation? Why you test again before switching AI models","description":"An AI company releases a new model, faster and cheaper. Switch right away? Wait: newer isn't always a better fit. A chatbot team keeps an eval set, a few hundred real questions, and runs a regression test first.","inLanguage":"en","url":"https://markhocai.com/en/bai/83-thi-lai-truoc-khi-doi.html","mainEntityOfPage":"https://markhocai.com/en/bai/83-thi-lai-truoc-khi-doi.html","image":["https://markhocai.com/assets/anh/chia-se/en/83-thi-lai-truoc-khi-doi.jpg"],"author":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"publisher":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"isPartOf":{"@type":"CreativeWorkSeries","name":"Behind the scenes of an AI system"},"about":[{"@type":"DefinedTerm","name":"Benchmark","url":"https://markhocai.com/en/tu-dien.html#benchmark"},{"@type":"DefinedTerm","name":"Eval set","url":"https://markhocai.com/en/tu-dien.html#eval-set"},{"@type":"DefinedTerm","name":"Evaluation","url":"https://markhocai.com/en/tu-dien.html#evaluation"},{"@type":"DefinedTerm","name":"LLM as a judge","url":"https://markhocai.com/en/tu-dien.html#llm-as-a-judge"},{"@type":"DefinedTerm","name":"Regression test","url":"https://markhocai.com/en/tu-dien.html#regression-test"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/en/"},{"@type":"ListItem","position":2,"name":"Behind the scenes of an AI system","item":"https://markhocai.com/en/#hau-truong"},{"@type":"ListItem","position":3,"name":"What is evaluation? Why you test again before switching AI models","item":"https://markhocai.com/en/bai/83-thi-lai-truoc-khi-doi.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/en/"},{"@type":"ListItem","position":2,"name":"Behind the scenes of an AI system","item":"https://markhocai.com/en/hoc.html#hau-truong"},{"@type":"ListItem","position":3,"name":"What is evaluation? Why you test again before switching AI models","item":"https://markhocai.com/en/bai/83-thi-lai-truoc-khi-doi.html"}]}</script>
 </head>
 <body class="sub">
 <div class="band">
 <header class="top">
-  <a class="brand" href="../"><img src="../../assets/logo.png" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
+  <a class="brand" href="../"><img src="../../assets/logo.svg" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
   <nav class="top-links" aria-label="Pages">
     <a class="nav-start" href="../#bat-dau">Start here</a>
     <a href="../lo-trinh-7-ngay.html">7-day path</a>
@@ -52,11 +52,13 @@
   </nav>
 </header>
 <div class="band-in page-head">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#hau-truong">Behind the scenes of an AI system</a> › <span>#83</span></nav>
+<div class="head-row co-canh"><div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../hoc.html#hau-truong">Behind the scenes of an AI system</a> › <span>#83</span></nav>
 <p class="eyebrow">Video #83 · Behind the scenes of an AI system · Part 5/7 · <time class="ngay-dang" datetime="2026-11-18">Published Nov 18, 2026</time></p>
 <h1>What is evaluation? Why you test again before switching AI models</h1>
 <p class="lead">An AI company releases a new model, faster and cheaper. Switch right away? Wait: newer isn&#x27;t always a better fit.</p>
 <div class="cta"><a class="btn btn-yt" data-so="83" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Follow on YouTube</a><span class="soon-note">Coming soon</span><span class="lang-note">Video in Vietnamese</span></div>
+</div><img class="head-canh canh-bai" src="../../assets/anh/nha/s-hau-truong.webp" alt="" width="800" height="533" loading="lazy"></div>
 </div>
 </div>
 <main class="doc doc-bai">
@@ -92,7 +94,7 @@
 <p>It&#x27;s not just switching models. Changing one word in the prompt or adding a document also means testing again. Unlike the benchmarks in the grading series, this eval set belongs to that product alone.</p>
 </section>
 <aside class="try" aria-labelledby="thu-83">
-  <img src="../../assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">
+  <img src="../../assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">
   <div><p class="try-label">Try it now</p>
   <h2 id="thu-83">Five questions of your own</h2>
   <p>When an AI app you use gets a new model, take five questions of your own, like in video <a href="../bai/48-de-thi-cua-ban.html">48</a>. Ask both the old and new model, and compare before switching for good.</p></div>
@@ -114,6 +116,8 @@
 <aside class="doc-ben" aria-label="In this article"><div class="ben-dinh"><p class="ben-h">In this article</p><ol class="ben-ml"><li><a href="#muc-1">Newer isn&#x27;t always a better fit</a></li><li><a href="#muc-2">The product&#x27;s own test</a></li><li><a href="#muc-3">Old and new take the test</a></li><li><a href="#muc-4">AI grades, people check</a></li><li><a href="#muc-5">Better overall, worse where it matters</a></li><li><a href="#muc-6">Change anything, test again</a></li><li><a href="#thu-83">Five questions of your own</a></li><li><a href="#muc-7">When things go wrong, how do you trace it?</a></li></ol><div class="ben-xem"><a class="btn btn-yt" data-so="83" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Follow on YouTube</a><span class="soon-note">Coming soon</span></div></div></aside>
 </main>
 <div class="doc doc-cuoi">
+<a class="cua-sau" href="../bai/84-hop-den-cua-ai.html"><img src="../../assets/anh/nha/cua-en.webp" alt="" width="760" height="507" loading="lazy" decoding="async"><span class="cua-chu"><span class="cua-nhan">Next part</span><b>#84 · What are logging and tracing in AI systems? AI&#x27;s black box recorder</b><span class="cua-vao" aria-hidden="true">Keep learning ›</span></span></a>
+<details class="cuoi-khac"><summary>Related lessons and other ways to go</summary>
 <section class="related" aria-labelledby="tu-lq">
 <h2 id="tu-lq">Terms in this article</h2>
 <ul class="term-chips"><li><a href="../tu-dien.html#benchmark">Benchmark</a></li><li><a href="../tu-dien.html#eval-set">Eval set</a></li><li><a href="../tu-dien.html#evaluation">Evaluation</a></li><li><a href="../tu-dien.html#llm-as-a-judge">LLM as a judge</a></li><li><a href="../tu-dien.html#regression-test">Regression test</a></li></ul>
@@ -124,18 +128,19 @@
 <ul class="xt-ds"><li><a href="../bai/45-bai-thi-cua-ai.html"><span class="num">#45</span>What is an AI benchmark? What &quot;scored 90%&quot; really means</a></li><li><a href="../bai/46-ai-hoc-tu.html"><span class="num">#46</span>What is data contamination? When AI crams for benchmark tests</a></li><li><a href="../bai/59-do-san-pham-ai.html"><span class="num">#59</span>How to measure AI product quality: sample questions and A/B tests</a></li><li><a href="../bai/85-phong-dieu-khien.html"><span class="num">#85</span>What is AI system monitoring? Dashboards, alerts and drift</a></li></ul>
 </section>
 <nav class="series-nav" aria-label="In this series">
-<p class="series-nav-head">Series <a href="../#hau-truong">Behind the scenes of an AI system</a> · Part 5/7</p>
-<div class="nav-cards"><a class="nav-card" href="../bai/82-rao-chan-cong-ra.html"><span class="nav-dir">‹ Previous part</span><b>#82 · What are output guardrails? How chatbots check answers before sending</b></a><a class="nav-card next" href="../bai/84-hop-den-cua-ai.html"><span class="nav-dir">Next part ›</span><b>#84 · What are logging and tracing in AI systems? AI&#x27;s black box recorder</b></a></div>
+<p class="series-nav-head">Series <a href="../hoc.html#hau-truong">Behind the scenes of an AI system</a> · Part 5/7</p>
+<div class="nav-cards"><a class="nav-card" href="../bai/82-rao-chan-cong-ra.html"><span class="nav-dir">‹ Previous part</span><b>#82 · What are output guardrails? How chatbots check answers before sending</b></a></div>
 </nav>
 <aside class="next-steps">
 <a class="next-step" href="../kiem-tra.html"><b>How well do you know AI?</b><span>Several quizzes, score 80% for a certificate.</span></a>
 <a class="next-step" href="../#bat-dau"><b>New to the channel?</b><span>A 7-region map and a path for beginners.</span></a>
 </aside>
+</details>
 </div>
 <footer class="foot-band">
   <div class="foot">
-    <a class="brand" href="../"><img src="../../assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
-    <p class="foot-line">Understand AI in a minute, use it right after.</p>
+    <a class="brand" href="../"><img src="../../assets/logo.svg" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
+    <p class="foot-line">Learn AI the easy way, use it right away.</p>
     <nav class="foot-links" aria-label="Channel links">
       <a class="vtk-nut" href="https://www.facebook.com/markovutrukhac/" target="_blank" rel="noopener" title="Mark ở vũ trụ khác on Facebook"><span class="nt nt-vtk" aria-hidden="true"><img loading="lazy" decoding="async" src="../../assets/vu-tru-khac/logo-bieu-tuong.svg" alt="" width="28" height="28"></span>Another Universe</a>
       <a class="nt nt-youtube" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener" aria-label="Mark học AI on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../../assets/nen-tang.svg#nt-youtube"/></svg></a>

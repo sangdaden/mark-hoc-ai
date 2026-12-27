@@ -206,3 +206,5 @@ ol.tt-doan li { margin: 4px 0; }
 .hbai-dai li.is-xong button { border-color: var(--hb-dung); }
 .hbai-dai li.is-xong i { background: var(--hb-dung); color: var(--panel); }
 .hbai-dai-dem { font: 500 13px/1 var(--f-mono); color: var(--muted); }
+/* UX vòng 2: điện thoại chỉ giữ ba bước, bỏ chữ "xong 0/3" bị rớt xuống dòng riêng (dấu tích trên từng bước đã nói đủ) */
+@media (max-width: 480px) { .hbai-dai-dem { display: none; } }

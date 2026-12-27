@@ -34,12 +34,12 @@
 <script src="../theo-doi.js?v=dev" defer></script>
 <script src="../tien-do.js?v=dev" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Input guardrails là gì? Rào chắn cổng vào của chatbot","description":"Trước khi câu hỏi của bạn tới được AI, nó phải qua input guardrails, rào chắn cổng vào Ba việc ở cổng: che thông tin cá nhân (PII masking: số thẻ, số điện…","inLanguage":"vi","url":"https://markhocai.com/bai/81-rao-chan-cong-vao.html","mainEntityOfPage":"https://markhocai.com/bai/81-rao-chan-cong-vao.html","image":["https://markhocai.com/assets/anh/chia-se/81-rao-chan-cong-vao.jpg"],"author":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"publisher":{"@type":"Organization","name":"Mark học AI","url":"https://markhocai.com/","logo":{"@type":"ImageObject","url":"https://markhocai.com/assets/logo.png"}},"isPartOf":{"@type":"CreativeWorkSeries","name":"Hậu trường một hệ thống AI"},"about":[{"@type":"DefinedTerm","name":"Guardrails","url":"https://markhocai.com/tu-dien.html#guardrails"},{"@type":"DefinedTerm","name":"Input guardrails","url":"https://markhocai.com/tu-dien.html#input-guardrails"},{"@type":"DefinedTerm","name":"PII masking","url":"https://markhocai.com/tu-dien.html#pii-masking"},{"@type":"DefinedTerm","name":"Prompt injection","url":"https://markhocai.com/tu-dien.html#prompt-injection"},{"@type":"DefinedTerm","name":"System prompt","url":"https://markhocai.com/tu-dien.html#system-prompt"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/"},{"@type":"ListItem","position":2,"name":"Hậu trường một hệ thống AI","item":"https://markhocai.com/#hau-truong"},{"@type":"ListItem","position":3,"name":"Input guardrails là gì? Rào chắn cổng vào của chatbot","item":"https://markhocai.com/bai/81-rao-chan-cong-vao.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mark học AI","item":"https://markhocai.com/"},{"@type":"ListItem","position":2,"name":"Hậu trường một hệ thống AI","item":"https://markhocai.com/hoc.html#hau-truong"},{"@type":"ListItem","position":3,"name":"Input guardrails là gì? Rào chắn cổng vào của chatbot","item":"https://markhocai.com/bai/81-rao-chan-cong-vao.html"}]}</script>
 </head>
 <body class="sub">
 <div class="band">
 <header class="top">
-  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="40" height="40"><span>Mark học <b>AI</b></span></a>
   <nav class="top-links" aria-label="Trang">
     <a class="nav-start" href="../#bat-dau">Bắt đầu từ đây</a>
     <a href="../lo-trinh-7-ngay.html">Lộ trình 7 ngày</a>
@@ -52,11 +52,13 @@
   </nav>
 </header>
 <div class="band-in page-head">
-<nav class="crumbs" aria-label="Đường dẫn"><a href="../">Trang chủ</a> › <a href="../#hau-truong">Hậu trường một hệ thống AI</a> › <span>#81</span></nav>
+<div class="head-row co-canh"><div>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="../">Trang chủ</a> › <a href="../hoc.html#hau-truong">Hậu trường một hệ thống AI</a> › <span>#81</span></nav>
 <p class="eyebrow">Video #81 · Hậu trường một hệ thống AI · Phần 3/7 · <time class="ngay-dang" datetime="2026-11-16">Lên kênh 16/11/2026</time></p>
 <h1>Input guardrails là gì? Rào chắn cổng vào của chatbot</h1>
 <p class="lead">Trước khi câu hỏi của bạn tới được AI, nó phải qua input guardrails, rào chắn cổng vào.</p>
 <div class="cta"><a class="btn btn-yt" data-so="81" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Theo dõi kênh YouTube</a><span class="soon-note">Video này sắp ra mắt</span></div>
+</div><img class="head-canh canh-bai" src="../assets/anh/nha/s-hau-truong.webp" alt="" width="800" height="533" loading="lazy"></div>
 </div>
 </div>
 <main class="doc doc-bai">
@@ -87,7 +89,7 @@
 <p>Điểm quan trọng: guardrails là một lớp riêng, thường là một model nhỏ hoặc bộ lọc chuyên làm việc gác cổng. Không thể chỉ dặn model chính hãy ngoan, vì lời dặn cũng có thể bị dụ.</p>
 </section>
 <aside class="try" aria-labelledby="thu-81">
-  <img src="../assets/mark-a-ra-the.svg" alt="" width="96" height="91" loading="lazy">
+  <img src="../assets/mark/a-ra-the.webp" alt="" width="96" height="91" loading="lazy">
   <div><p class="try-label">Thử ngay</p>
   <h2 id="thu-81">Rào chắn đầu tiên của bạn</h2>
   <p>Nếu bạn có trợ lý riêng trong Project hay GPT tùy chỉnh, thêm một dòng vào system prompt: Chỉ trả lời về chủ đề này, ngoài phạm vi thì từ chối lịch sự. Đó là guardrail đầu tiên của bạn.</p>
@@ -111,6 +113,8 @@
 <aside class="doc-ben" aria-label="Trong bài"><div class="ben-dinh"><p class="ben-h">Trong bài</p><ol class="ben-ml"><li><a href="#muc-1">Trước khi tới AI</a></li><li><a href="#muc-2">Che thông tin nhạy cảm</a></li><li><a href="#muc-3">Giữ đúng phạm vi</a></li><li><a href="#muc-4">Chặn prompt injection</a></li><li><a href="#muc-5">Một lớp gác riêng</a></li><li><a href="#thu-81">Rào chắn đầu tiên của bạn</a></li><li><a href="#muc-6">Còn cửa ra?</a></li></ol><div class="ben-xem"><a class="btn btn-yt" data-so="81" data-kenh="https://www.youtube.com/@markhocai" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener">Theo dõi kênh YouTube</a><span class="soon-note">Video này sắp ra mắt</span></div></div></aside>
 </main>
 <div class="doc doc-cuoi">
+<a class="cua-sau" href="../bai/82-rao-chan-cong-ra.html"><img src="../assets/anh/nha/cua.webp" alt="" width="760" height="507" loading="lazy" decoding="async"><span class="cua-chu"><span class="cua-nhan">Phần tiếp theo</span><b>#82 · Output guardrails là gì? Chatbot kiểm tra câu trả lời trước khi gửi</b><span class="cua-vao" aria-hidden="true">Học tiếp ›</span></span></a>
+<details class="cuoi-khac"><summary>Bài liên quan và lối đi khác</summary>
 <section class="related" aria-labelledby="tu-lq">
 <h2 id="tu-lq">Thuật ngữ trong bài</h2>
 <ul class="term-chips"><li><a href="../tu-dien.html#guardrails">Guardrails</a></li><li><a href="../tu-dien.html#input-guardrails">Input guardrails</a></li><li><a href="../tu-dien.html#pii-masking">PII masking</a></li><li><a href="../tu-dien.html#prompt-injection">Prompt injection</a></li><li><a href="../tu-dien.html#system-prompt">System prompt</a></li></ul>
@@ -121,18 +125,19 @@
 <ul class="xt-ds"><li><a href="../bai/56-mo-hinh-chi-la-dong-co.html"><span class="num">#56</span>Một sản phẩm AI gồm những gì? Mô hình chỉ là động cơ</a></li><li><a href="../bai/79-hanh-trinh-mot-cau-hoi.html"><span class="num">#79</span>Chuyện gì xảy ra khi bạn gửi câu hỏi cho chatbot? Hai giây hậu trường</a></li><li><a href="../bai/15-bao-mat.html"><span class="num">#15</span>Không nên dán gì vào AI? Cách nhờ AI mà không lộ dữ liệu thật</a></li><li><a href="../bai/75-mcp-an-toan.html"><span class="num">#75</span>Dùng MCP có an toàn không? Prompt injection và 3 thói quen an toàn</a></li></ul>
 </section>
 <nav class="series-nav" aria-label="Trong series">
-<p class="series-nav-head">Series <a href="../#hau-truong">Hậu trường một hệ thống AI</a> · Phần 3/7</p>
-<div class="nav-cards"><a class="nav-card" href="../bai/80-ai-song-o-dau.html"><span class="nav-dir">‹ Phần trước</span><b>#80 · AI chạy ở đâu? Cloud, data center, API và on-device AI</b></a><a class="nav-card next" href="../bai/82-rao-chan-cong-ra.html"><span class="nav-dir">Phần tiếp theo ›</span><b>#82 · Output guardrails là gì? Chatbot kiểm tra câu trả lời trước khi gửi</b></a></div>
+<p class="series-nav-head">Series <a href="../hoc.html#hau-truong">Hậu trường một hệ thống AI</a> · Phần 3/7</p>
+<div class="nav-cards"><a class="nav-card" href="../bai/80-ai-song-o-dau.html"><span class="nav-dir">‹ Phần trước</span><b>#80 · AI chạy ở đâu? Cloud, data center, API và on-device AI</b></a></div>
 </nav>
 <aside class="next-steps">
 <a class="next-step" href="../kiem-tra.html"><b>Bạn hiểu AI tới đâu?</b><span>Nhiều bộ câu hỏi, đạt 80% nhận giấy chứng nhận.</span></a>
 <a class="next-step" href="../#bat-dau"><b>Mới đến kênh?</b><span>Bản đồ 7 vùng và lộ trình cho người mới.</span></a>
 </aside>
+</details>
 </div>
 <footer class="foot-band">
   <div class="foot">
-    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
-    <p class="foot-line">Hiểu AI trong một phút, dùng được ngay sau đó.</p>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="36" height="36" loading="lazy"><span>Mark học <b>AI</b></span></a>
+    <p class="foot-line">Học AI dễ hiểu, dùng được ngay.</p>
     <nav class="foot-links" aria-label="Kênh ở chân trang">
       <a class="vtk-nut" href="https://www.facebook.com/markovutrukhac/" target="_blank" rel="noopener" title="Mark ở vũ trụ khác trên Facebook"><span class="nt nt-vtk" aria-hidden="true"><img loading="lazy" decoding="async" src="../assets/vu-tru-khac/logo-bieu-tuong.svg" alt="" width="28" height="28"></span>Vũ Trụ Khác</a>
       <a class="nt nt-youtube" href="https://www.youtube.com/@markhocai" target="_blank" rel="noopener" aria-label="Mark học AI trên YouTube" title="YouTube"><svg aria-hidden="true"><use href="../assets/nen-tang.svg#nt-youtube"/></svg></a>

@@ -44,7 +44,7 @@ def tao_tach_giong_nhac():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Phòng thử · 3 phút · bật loa nhé", "Lab · 3 minutes · turn your sound on")}</p>\n'
             f'<h1>{t("Bàn tách giọng ca", "Vocal splitter desk")}</h1>\n'
             f'<p class="lead">{t("Bài hát thu chung một file, vậy mà máy vẫn rút được giọng ca ra. Tự tay thử xem nó làm thế nào.", "A song is mixed into one file, yet a machine can still pull the vocals out. Try it yourself and see how.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     rang_html = "".join(
         f'<div class="tg-rang" data-rang="{r["id"]}" style="--mau:{r["mau"]}"><button type="button" class="tg-bat" aria-pressed="true" data-rang="{r["id"]}">'
         f'<span class="tg-cham" aria-hidden="true"></span><b>{esc(r["ten"])}</b><small>{nhan["bat"]}</small></button>'
@@ -100,7 +100,7 @@ def tao_tach_giong_nhac():
 <section class="tg-phan tg-cuoi">
 <h2 class="ld-ket-h">{t("Ba điều rút ra", "Three takeaways")}</h2>
 <div class="tg-rut-ds">{the_rut}</div>
-<div class="tg-thu"><img src="{p}assets/mark-a-ra-the.svg" alt="" width="72" height="68"><p><b>{t("Thử ngay:", "Try it:")}</b> {t("thu một đoạn bạn vừa hát vừa bật nhạc nền, mở tính năng tách giọng trong app chỉnh âm, nghe phần giọng còn sót tiếng gì.", "record yourself singing over background music, open the vocal-separation feature in an audio app, and listen for what leaks into the vocal track.")}</p></div>
+<div class="tg-thu"><img src="{p}assets/mark/a-ra-the.webp" alt="" width="72" height="68"><p><b>{t("Thử ngay:", "Try it:")}</b> {t("thu một đoạn bạn vừa hát vừa bật nhạc nền, mở tính năng tách giọng trong app chỉnh âm, nghe phần giọng còn sót tiếng gì.", "record yourself singing over background music, open the vocal-separation feature in an audio app, and listen for what leaks into the vocal track.")}</p></div>
 <h2 class="ld-ket-h">{t("Xem video của bài này", "Watch the video")}</h2>
 <div class="ld-ket-video"><a class="ld-vid" href="{esc(kenh["youtube"])}" target="_blank" rel="noopener" data-so-video="555"><span class="ld-vid-so">#555</span><b>{t("Tách giọng ca và nhạc nền", "Separating vocals from the backing track")}</b><small class="muted">{t("Sắp ra mắt trên kênh", "Coming soon on the channel")}</small></a></div>
 {khoi_chia_se(BASE + GOC + "tach-giong-nhac.html", t("Bàn tách giọng ca: tự xem AI rút giọng ra khỏi bài hát", "Vocal splitter desk: see how AI pulls vocals out of a song"), p)}

@@ -7,7 +7,7 @@ HINH_CHOI["du-bao-lu"] = lambda: (
     '<span style="display:flex;align-items:end;gap:6px;height:70px;position:relative;width:100%;min-width:200px">'
     '<span style="position:absolute;left:0;right:0;bottom:46px;border-top:2px dashed #EF4444"></span>'
     + "".join(f'<span style="flex:1;height:{h}px;border-radius:6px 6px 2px 2px;background:{"#EF4444" if h > 46 else "var(--sky)"}"></span>' for h in (16, 26, 40, 56, 50, 36, 24))
-    + f'</span><span style="display:flex;justify-content:space-between;gap:12px;font:700 12px/1.3 var(--f-mono)"><span>{t("Mưa 120 mm", "Rain 120 mm")}</span><span style="color:#EF4444">{t("Ngày 4 ⚠", "Day 4 ⚠")}</span></span></span>')
+    + f'</span><span style="display:flex;justify-content:space-between;gap:12px;font:700 12px/1.3 var(--f-mono)"><span>{t("Mưa 120 mm", "Rain 120 mm")}</span><span style="color:var(--do-chu)">{t("Ngày 4 ⚠", "Day 4 ⚠")}</span></span></span>')
 
 
 @trang_rieng("du-bao-lu.html", "0.7")
@@ -41,7 +41,7 @@ def tao_du_bao_lu():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Mô phỏng · 3 phút · chơi trên điện thoại", "Simulation · 3 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Phòng dự báo lũ", "Flood forecast room")}</h1>\n'
             f'<p class="lead">{t("Mưa hôm nay trên núi, lũ về ngày kia ở đồng bằng. Kéo lượng mưa và xem nước dâng tới nhà nào.", "Rain on the mountains today, floodwater in the valley days later. Drag the rainfall and see whose homes the water reaches.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-thac-mac.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     gioi_han = [("ho", t("Hồ chứa xả nước", "Reservoir releases"), t("Lịch xả hồ không nằm trong dữ liệu mưa.", "Release schedules aren't in the rain data.")),
                 ("de", t("Đê vỡ", "Broken dikes"), t("Một chỗ vỡ đổi hẳn đường nước chảy.", "One breach changes where the water goes.")),
                 ("suoi", t("Lũ quét suối nhỏ", "Flash floods on streams"), t("Đến quá nhanh, quá cục bộ để báo trước nhiều ngày.", "Too fast and too local for days of warning."))]
@@ -78,7 +78,7 @@ def tao_du_bao_lu():
 <div class="lu-gh-ds">{the_gh}</div>
 <h2 class="ld-ket-h">{t("Ba điều rút ra", "Three takeaways")}</h2>
 <div class="lu-rut-ds">{the_rut}</div>
-<div class="lu-thu"><img src="{p}assets/mark-a-ra-the.svg" alt="" width="72" height="68"><p><b>{t("Thử ngay:", "Try it:")}</b> {t("nhờ chatbot cho biết nơi bạn ở thuộc lưu vực sông nào, rồi tìm kênh cảnh báo thiên tai chính thức của tỉnh và bật thông báo.", "ask a chatbot which river basin your home is in, then find your province's official disaster alert channel and turn on notifications.")}</p></div>
+<div class="lu-thu"><img src="{p}assets/mark/a-ra-the.webp" alt="" width="72" height="68"><p><b>{t("Thử ngay:", "Try it:")}</b> {t("nhờ chatbot cho biết nơi bạn ở thuộc lưu vực sông nào, rồi tìm kênh cảnh báo thiên tai chính thức của tỉnh và bật thông báo.", "ask a chatbot which river basin your home is in, then find your province's official disaster alert channel and turn on notifications.")}</p></div>
 <h2 class="ld-ket-h">{t("Xem video của bài này", "Watch the video")}</h2>
 <div class="ld-ket-video"><a class="ld-vid" href="{esc(kenh["youtube"])}" target="_blank" rel="noopener" data-so-video="564"><span class="ld-vid-so">#564</span><b>{t("Dự báo lũ sớm bảy ngày", "Flood forecasts a week ahead")}</b><small class="muted">{t("Sắp ra mắt trên kênh", "Coming soon on the channel")}</small></a></div>
 {khoi_chia_se(BASE + GOC + "du-bao-lu.html", t("Phòng dự báo lũ: kéo lượng mưa, xem nước dâng tới đâu", "Flood forecast room: drag the rain, watch the river rise"), p)}

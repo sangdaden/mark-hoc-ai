@@ -76,14 +76,8 @@ window.MHAI_CC = (function () {
 
   // ---------- Vẽ ----------
   const taiAnh = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-  async function taiSvg(duong, w, h) {
-    try {
-      const txt = (await (await fetch(duong)).text()).replace("<svg ", '<svg width="' + w + '" height="' + h + '" ');
-      return await taiAnh("data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt));
-    } catch (e) { return taiAnh(duong); }
-  }
   let anhChung = null;
-  const taiAnhChung = () => anhChung || (anhChung = Promise.all([taiAnh(goc + "assets/logo.png"), taiSvg(goc + "assets/mark-va-bit.svg", 540, 510)]));
+  const taiAnhChung = () => anhChung || (anhChung = Promise.all([taiAnh(goc + "assets/logo.png"), taiAnh(goc + "assets/mark/va-bit.webp")]));
 
   // o: { loai, tieuDe, mo, huy: [chữ to, chữ nhỏ], mau: [màu 1, màu 2], vang, ten, ngay (YYYY-MM-DD), ma, mauBan }
   async function ve(canvas, o) {

@@ -40,7 +40,7 @@ def tao_lo_trinh_4_tuan():
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("4 tuần · mỗi ngày 10–15 phút · không khóa tuần nào", "4 weeks · 10–15 minutes a day · nothing locked")}</p>\n'
             f'<h1>{t("Lộ trình 4 tuần", "The 4-week path")}</h1>\n'
             f'<p class="lead">{t("Học, thử tay, rồi ôn lại cách quãng. Chưa biết bắt đầu từ đâu thì làm 5 câu dưới đây.", "Learn, try it, then review spaced out. Not sure where to start? Answer the 5 questions below.")}</p>\n'
-            f'</div><img class="head-art" src="{p}assets/mark-chao.svg" alt="" width="180" height="170"></div>')
+            f'</div><img class="head-art" src="{p}assets/mark/chao.webp" alt="" width="180" height="170"></div>')
     main = (f'<main class="l4" id="l4">\n<link rel="stylesheet" href="{p}assets/lo-trinh-4-tuan.css?v=dev">\n'
             f'<section class="l4-xep" id="xep" aria-labelledby="l4-xep-h"><h2 id="l4-xep-h">🎯 {t("Bắt đầu từ tuần nào?", "Which week should you start?")}</h2>'
             f'<p class="l4-nhe">{t("5 câu, chừng 1 phút. Không tính điểm, chỉ để gợi ý.", "5 questions, about a minute. No score, just a suggestion.")}</p><div id="l4-xep" aria-live="polite"></div></section>\n'

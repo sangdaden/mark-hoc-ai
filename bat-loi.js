@@ -113,7 +113,7 @@
 
   function anhNv(id, cls) {
     var i = el("img", cls || null);
-    i.src = ASSET + "nhan-vat/" + id + ".svg"; i.alt = ""; i.width = 64; i.height = 77;
+    i.src = ASSET + "nhan-vat/" + id + ".webp"; i.alt = ""; i.width = 64; i.height = 77;
     return i;
   }
 

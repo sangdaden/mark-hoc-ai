@@ -1,5 +1,5 @@
-// Lộ trình theo ngành (Sang 11/10/2026): vừa vào trang chủ, Mark hỏi "Bạn là ai?". Người xem chọn ngành có sẵn, gõ nghề ngách, hoặc chỉ muốn tự khám phá.
-// - Trang chủ (index.html): hộp chào <dialog> chỉ tự mở ở lần đầu ghé; chọn xong sang lo-trinh-nganh.html. Đã chọn rồi thì hiện dải "Lộ trình của bạn" trong #bat-dau.
+// Lộ trình theo ngành (Sang 11/10/2026): ở trang chủ, Mark hỏi "Bạn là ai?" ngay trong trang (#ban-la-ai, từ 27/12/2026). Người xem chọn ngành có sẵn, gõ nghề ngách, hoặc chỉ muốn tự khám phá.
+// - Trang chủ (index.html): hàng nút trong tầng Học; chọn xong sang lo-trinh-nganh.html. Đã chọn rồi thì hiện dải "Lộ trình của bạn" (#cua-ban).
 // - lo-trinh-nganh.html: ô chọn ở đầu trang, bên dưới là lộ trình từng bước và video phù hợp. ?ai=<id> (ngành có sẵn) hoặc ?nghe=<chữ> (nghề ngách) để chia sẻ link.
 // Dữ liệu: data/lo-trinh-nganh.json (ngành, bước, từ khóa nghề ngách), videos.json (1-300), video-nhanh.json (303-376), lich-ra-mat.json.
 // Lựa chọn và video đã xem lưu trên máy người xem nếu được (mhai-nganh, mhai-da-xem); không lưu được thì trang vẫn chạy bình thường.
@@ -15,8 +15,8 @@
   const goc = EN ? "../" : "";
   const S = EN ? {
     nghePH: "Your job or field", ngheNhan: "Not listed? Type your job, for example “hairdresser”, “accountant”, “shrimp farmer”.", xem: "See my path ›",
-    dong: "Close", chao1: "Hi, I'm Mark!", chao2: "Who are you?", chao3: "Pick one and I'll line up a learning path and videos that fit you. No sign-up needed. Videos are in Vietnamese; every article is in English.",
-    khamPha: "I just want to explore the channel ›", nghe: n => "Job “" + n + "”", cuaBan: t => "Your path: " + t, cuaBan2: "Pick up the steps and the videos you've ticked.",
+    chao2: "Who are you?",
+    chaoTrang: "Pick one and I'll line up a path and videos that fit you.", ngheKhac: "Data and tech fields, or type your own job", nghe: n => "Job “" + n + "”", cuaBan: t => "Your path: " + t, cuaBan2: "Pick up the steps and the videos you've ticked.",
     tiep: "Continue ›", doi: "Change my choice", raMat: d => "Out " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)) + ", " + d.slice(0, 4),
     lamTheo: "Walkthrough", sapRa: "Coming soon", danhDau: "Mark as watched", daXemSo: so => "Watched video " + so,
     buoc: "Step ", series: (t, n) => " · series " + t + ", " + n + " parts", choBan: "Your path", note: "Tick the box next to each video once you've watched it. Progress is saved in this browser.",
@@ -37,8 +37,8 @@
     muon2: "Want the channel to make videos for this job?", ngheCuaBan: n => "Your job: " + n, banTin: "This week's digest"
   } : {
     nghePH: "Nghề hoặc ngành của bạn", ngheNhan: "Nghề của bạn không có ở trên? Gõ vào đây, ví dụ “tiệm tóc”, “kế toán”, “nuôi tôm”.", xem: "Xem lộ trình ›",
-    dong: "Đóng", chao1: "Chào bạn, mình là Mark!", chao2: "Bạn là ai?", chao3: "Chọn một ô, mình đưa lộ trình và video hợp với bạn. Không cần đăng ký.",
-    khamPha: "Mình chỉ muốn tự khám phá kênh ›", nghe: n => "Nghề “" + n + "”", cuaBan: t => "Lộ trình của bạn: " + t, cuaBan2: "Xem tiếp các bước và video đã đánh dấu.",
+    chao2: "Bạn là ai?",
+    chaoTrang: "Chọn một ô, mình đưa lộ trình và video hợp với bạn.", ngheKhac: "Ngành dữ liệu, công nghệ, hoặc gõ nghề của bạn", nghe: n => "Nghề “" + n + "”", cuaBan: t => "Lộ trình của bạn: " + t, cuaBan2: "Xem tiếp các bước và video đã đánh dấu.",
     tiep: "Xem tiếp ›", doi: "Đổi lựa chọn", raMat: d => "Ra mắt " + d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4),
     lamTheo: "Bài làm theo", sapRa: "Sắp ra mắt", danhDau: "Đánh dấu đã xem", daXemSo: so => "Đã xem video " + so,
     buoc: "Bước ", series: (t, n) => " · series " + t + ", " + n + " phần", choBan: "Lộ trình cho bạn", note: "Bấm ô vuông cạnh mỗi video để đánh dấu đã xem. Tiến độ lưu ngay trên trình duyệt này.",
@@ -136,48 +136,41 @@
     });
   }
 
-  // ===== Trang chủ: hộp chào lần đầu và dải "Lộ trình của bạn" =====
+  // ===== Trang chủ: hàng nút "Bạn là ai?" và dải "Lộ trình của bạn" =====
   async function trangChu() {
+    const o = document.getElementById("ban-la-ai");
+    if (!o) return;
     const D = await loadD();
     const chon = docChon();
-    const hop = document.createElement("dialog");
-    hop.className = "chao-hop";
-    hop.setAttribute("aria-labelledby", "chao-ten");
-    hop.innerHTML = '<button type="button" class="hop-dong" aria-label="' + S.dong + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
-      '<div class="chao-in"><div class="chao-dau"><img src="' + goc + 'assets/mark-chao.svg" alt="" width="96" height="91"><div><p class="eyebrow">' + S.chao1 + '</p>' +
-      '<h2 id="chao-ten">' + S.chao2 + '</h2><p>' + S.chao3 + '</p></div></div>' +
-      oChon(D, chon && chon.ai) +
-      '<button type="button" class="chao-kham-pha" data-kham-pha>' + S.khamPha + '</button></div>';
-    document.body.appendChild(hop);
-    // DO1 (18/11): đếm hộp chào mở, đóng không chọn (và đóng bằng cách nào), chọn ô, để so trước/sau khi đưa ô chọn ra trang chủ (NH1)
     const do1 = (ten, d) => { if (window.mhaiDo) window.mhaiDo(ten, d); };
-    let daChon = false;
-    const dong = cach => { nho.set(KHOA_CHAO, "1"); if (hop.open) { if (!daChon) do1("chao-dong", { cach: cach }); hop.close(); } };
-    ganChon(hop, D, c => { daChon = true; do1("chao-chon", { nganh: c.ai && D.nganh[c.ai] ? c.ai : "tu-go" }); nho.set(KHOA_CHAO, "1"); nho.set(KHOA_NGANH, JSON.stringify(c)); location.href = linkChon(c); });
-    hop.addEventListener("click", e => {
-      if (e.target === hop || e.target.closest(".hop-dong")) dong(e.target === hop ? "ngoai" : "x");
-      if (e.target.closest("[data-kham-pha]")) {
-        dong("kham-pha");
-        const s = document.getElementById("bat-dau");
-        if (s) s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-      }
-    });
-    hop.addEventListener("cancel", () => { nho.set(KHOA_CHAO, "1"); if (!daChon) do1("chao-dong", { cach: "esc" }); });
-    document.querySelectorAll("[data-mo-chao]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); hop.showModal(); do1("chao-mo", { cach: "bam" }); }));
+    // WM4 (Sang chọn 27/12/2026): câu "Bạn là ai?" nằm trong trang, dưới tầng Học, không còn hộp chào tự bật che trang.
+    // Nhóm nghề đầu hiện sẵn; ngành dữ liệu và ô gõ nghề gập trong một dòng.
+    const tam = document.createElement("div");
+    tam.innerHTML = oChon(D, chon && chon.ai);
+    const dau = tam.querySelector(".ltn-nuts"), them = document.createElement("details");
+    tam.querySelector(".ltn-nhom").remove();
+    them.className = "bla-them";
+    them.innerHTML = "<summary>" + S.ngheKhac + "</summary>";
+    dau.remove();
+    while (tam.firstChild) them.appendChild(tam.firstChild);
+    o.innerHTML = '<h3 id="ban-la-ai-h">' + S.chao2 + '</h3><p>' + S.chaoTrang + "</p>";
+    o.append(dau, them);
+    ganChon(o, D, c => { do1("chao-chon", { nganh: c.ai && D.nganh[c.ai] ? c.ai : "tu-go", noi: "trong-trang" }); nho.set(KHOA_CHAO, "1"); nho.set(KHOA_NGANH, JSON.stringify(c)); location.href = linkChon(c); });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(ds => { if (ds.some(d => d.isIntersecting)) { io.disconnect(); do1("chao-mo", { cach: "trong-trang" }); } }, { threshold: .4 });
+      io.observe(o);
+    }
 
-    // Đã chọn trước đó: dải nhắc trong "Bắt đầu từ đây"
+    // Đã chọn trước đó: hiện dải "Lộ trình của bạn", ô chọn chỉ mở lại khi bấm "Đổi lựa chọn"
     const dai = document.getElementById("cua-ban");
     if (dai && chon && (chon.nghe || D.nganh[chon.ai])) {
       const ten = chon.ai ? D.nganh[chon.ai].ngan : S.nghe(chon.nghe);
       dai.innerHTML = '<span class="cua-ban-text"><b>' + esc(S.cuaBan(ten)) + '</b><span>' + S.cuaBan2 + '</span></span>' +
-        '<a class="btn btn-yt" href="' + linkChon(chon) + '">' + S.tiep + '</a><button type="button" class="btn" data-mo-chao-2>' + S.doi + '</button>' +
+        '<a class="btn btn-yt" href="' + linkChon(chon) + '">' + S.tiep + '</a><button type="button" class="btn" data-doi>' + S.doi + '</button>' +
         '<a class="btn" href="ban-tin.html">' + S.banTin + '</a>';
       dai.hidden = false;
-      dai.querySelector("[data-mo-chao-2]").addEventListener("click", () => hop.showModal());
-    }
-    // Chỉ tự mở ở lần ghé đầu tiên, và không chen ngang khi vào bằng link tới một series (#id) hay đang thử ngày (?hom-nay=)
-    // Người tới từ mạng xã hội đã có popup "Vừa xem video?" (app.js, window.mhaiVxMo) thì không mở thêm hộp chào
-    if (!nho.get(KHOA_CHAO) && !chon && !location.hash && !location.search) setTimeout(() => { if (!window.mhaiVxMo && !document.querySelector("dialog[open]")) { hop.showModal(); do1("chao-mo", { cach: "tu-mo" }); } }, 700);
+      dai.querySelector("[data-doi]").addEventListener("click", e => { o.hidden = false; e.currentTarget.hidden = true; const n = o.querySelector("button"); if (n) n.focus(); });
+    } else o.hidden = false;
   }
 
   // ===== Trang lộ trình =====
@@ -232,7 +225,7 @@
     }
     function veLoTrinh(tieuDe, chao, ghiChu, buoc, nhanhId) {
       const tatCa = [...new Set(buoc.flatMap(dsSo))];
-      kq.innerHTML = '<div class="ltn-dau"><img src="' + goc + 'assets/mark-a-ra-the.svg" alt="" width="110" height="104"><div class="ltn-bong"><p class="eyebrow">' + S.choBan + '</p><h2 id="ltn-ten">' + esc(tieuDe) +
+      kq.innerHTML = '<div class="ltn-dau"><img src="' + goc + 'assets/mark/a-ra-the.webp" alt="" width="110" height="104"><div class="ltn-bong"><p class="eyebrow">' + S.choBan + '</p><h2 id="ltn-ten">' + esc(tieuDe) +
         '</h2><p>' + esc(chao) + "</p>" + (ghiChu || "") + '</div></div><div class="ltn-tien"><b id="ltn-dem"></b><div class="bar" aria-hidden="true"><i id="ltn-thanh"></i></div>' +
         '<p class="course-note">' + S.note + '</p></div><ol class="ltn-buocs">' + buoc.map(buocHtml).join("") + "</ol>" +
         (nhanhId ? '<div class="ltn-cc">' + ic("award") + '<p>' + S.ghiCc + '</p><p class="ltn-cc-nut"><a class="btn btn-yt" href="kiem-tra.html?bo=' + nhanhId + '">' + S.ktNganh + '</a><a class="btn" href="chung-nhan.html">' + S.ccNganh + "</a></p></div>" : "") +

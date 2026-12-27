@@ -26,7 +26,7 @@ def doc_bai(p):
     series = re.sub(r"\s*·\s*#\d+$", "", sach(m.group(1)).removeprefix("Series ").strip()) if m else ""
     bai = re.search(r'<article class="post">(.*?)<div class="post-end">', h, re.S)
     muc = []
-    for khoi in re.finditer(r"<section>(.*?)</section>|<aside class=\"try\"[^>]*>(.*?)</aside>", bai.group(1) if bai else "", re.S):
+    for khoi in re.finditer(r"<section(?: class=\"canh\")?>(.*?)</section>|<aside class=\"try\"[^>]*>(.*?)</aside>", bai.group(1) if bai else "", re.S):
         k = khoi.group(1) or khoi.group(2)
         chip = re.search(r'<p class="sec-chip">(.*?)</p>', k, re.S)
         sau = bool(chip and re.fullmatch(r"(PHẦN|PART) (\d+|SAU|CUỐI)|LAST PART|NEXT( PART)?|TIẾP THEO", sach(chip.group(1)).upper()))
