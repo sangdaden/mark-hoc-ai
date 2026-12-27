@@ -69,20 +69,12 @@ NGHE = ["ai-y-te", "ai-hoc-sinh", "ai-van-phong", "ai-giao-vien", "ai-gia-dinh",
 CO_CHU = {"lich", "kiemtra", "thuchanh", "game", "lua", "hoibit", "pho"}  # cảnh có chữ trong hình, bản Anh dùng ảnh -en
 
 
-def canh_dien(S, r):
-    """Cảnh Mark bước lên ba bậc, dien-mo-dau.js lấy ra dùng; hình nằm trong template nên không JS thì không tải."""
-    hinh = lambda ten, cls="": f'<img{f' class="{cls}"' if cls else ""} src="{r}assets/anh/nha/dien/{ten}.webp" alt="">'
-    lop = lambda c: f'<div class="v v-{c}">{hinh(c + "-chieu", "l chieu")}{hinh(c + "-toi", "l toi")}</div>'
-    bac = "".join(
-        f'<g class="b{i}"><rect x="{x}" y="{178 - i * 50}" width="{101 if i < 3 else 135}" height="{i * 50 + 70}" rx="8" fill="{mau}" stroke="#0F172A" stroke-width="7"/>'
-        f'<path d="M{x + 7} {186 - i * 50} H{x + 94 if i < 3 else 326}" stroke="#BFDBFE" stroke-width="8" stroke-linecap="round"/><text x="{tx}" y="{ty}" text-anchor="middle" font-size="{co}">{i}</text></g>'
-        for i, x, mau, tx, ty, co in ((1, 4, "#60A5FA", 54, 172, 38), (2, 101, "#3B82F6", 151, 154, 56), (3, 198, "#2563EB", 264, 142, 80)))
+def canh_dien(S):
+    """Cảnh Mark bước lên ba bậc: canvas cho dien-mo-dau.js vẽ và bốn khối chữ; nằm trong template nên không JS thì không hiện."""
     buoc, *y, ket = S["dien"]
     chu = "".join(f'<div class="y" data-y="{i}"><p class="y-so">{buoc} {i}</p><h2>{h}</h2><p>{c}</p></div>' for i, (h, c) in enumerate(y, 1))
     return f'''<template id="dien-canh">
-<div class="sk-canh" aria-hidden="true"><div class="troi"></div><div class="troi dem"></div>{hinh("sao", "l sao")}<i class="mt"></i><i class="tr"></i>
-<div class="cam">{lop("p0")}{lop("p1")}{lop("p2")}
-<div class="v v-san">{hinh("san-chieu", "l chieu")}{hinh("san-toi", "l toi")}<b class="tham"></b><b class="bong"></b><svg class="bac" viewBox="0 0 340 180">{bac}</svg><canvas class="mk" width="440" height="664"></canvas><div class="bit">{hinh("bit-nguong")}{hinh("bit-cuoi-lon")}</div></div></div>{hinh("den", "l den")}</div>
+<canvas class="sk-canh" aria-hidden="true"></canvas>
 <div class="ys">{chu}<div class="y" data-y="4"><h2>{ket}</h2><p><a class="nut" data-tang="hero-cuoi" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a></p></div></div>
 </template>'''
 
@@ -173,7 +165,7 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
 <p class="san-nut"><a class="nut" id="nut-hoc" data-tang="hero" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a><a class="nut phu" href="{kenh["youtube"]}" target="_blank" rel="noopener">{S["yt"]}</a></p>
 </div>
 </div>
-{canh_dien(S, r)}
+{canh_dien(S)}
 <script src="{r}dien-mo-dau.js?v=dev"></script>
 
 <main class="nha">

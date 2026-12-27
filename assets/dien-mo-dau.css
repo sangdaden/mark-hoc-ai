@@ -1,35 +1,15 @@
 /* Đầu trang chủ diễn theo tay cuộn (Sang duyệt 28/12/2026). Chỉ bật khi dien-mo-dau.js gắn .dien;
-   không có JS hoặc bật "giảm chuyển động" thì giữ sân thượng đứng yên trong toa-nha.css. --u = 1 đơn vị cảnh (cảnh cao 900) */
+   không có JS hoặc bật "giảm chuyển động" thì giữ sân thượng đứng yên trong toa-nha.css. Cảnh là một canvas do dien-mo-dau.js vẽ */
 .sk { display: contents; }
 .sk-canh, .ys { display: none; }
-.dien .band.san { position: relative; display: block; height: 390svh; min-height: 0; padding: 0; background: #14194F; overflow: visible; }
+.dien .band.san { position: relative; display: block; height: 390svh; min-height: 0; padding: 0; background: none; overflow: visible; }
 .dien .san::before { content: none; }
 .dien .band.san > .top { position: absolute; z-index: 5; left: 16px; right: 16px; width: auto; }
 .dien .band.san > .top.ghim { position: fixed; }
-.dien .sk { display: block; position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
-.dien .sk-canh { display: block; position: absolute; inset: 0; z-index: -1; }
-.dien .sk-canh > *, .dien .v, .dien .v > * { position: absolute; }
-.troi { inset: 0; background: linear-gradient(#25286F, #4B3A8C 25%, #B45C92 50%, #F0838A 66%, #FFC979 80%); }
-.troi.dem { background: linear-gradient(#070B2E, #141A52 33%, #2C2F7E 66%, #54489A 92%); opacity: var(--dem); }
-.l { display: block; max-width: none; width: calc(2400 * var(--u)); left: calc(50% - 1200 * var(--u)); }
-.v .l { left: calc(-1200 * var(--u)); top: 0; }
-.l.toi { opacity: var(--dem); }
-.l.sao { top: 0; opacity: var(--dem); }
-.l.den { top: calc(-10 * var(--u)); opacity: calc(.45 + .55 * var(--dem)); }
-.mt, .tr { border-radius: 50%; }
-.mt { width: calc(170 * var(--u)); aspect-ratio: 1; left: calc(50% + 260 * var(--u)); top: calc(100% - 640 * var(--u)); background: #FFF3C8; box-shadow: 0 0 calc(120 * var(--u)) calc(70 * var(--u)) #FFE9A866; opacity: calc(1 - var(--dem)); }
-.tr { width: calc(100 * var(--u)); aspect-ratio: 1; right: calc(50% + 30 * var(--u)); top: 15%; box-shadow: inset calc(-26 * var(--u)) calc(10 * var(--u)) 0 0 #FFF6D0; rotate: 160deg; opacity: var(--dem); }
-.cam { inset: 0; transform-origin: 62% 100%; }
-.v { left: 50%; bottom: 0; width: 0; height: calc(900 * var(--u)); will-change: transform; }
-.v-p0 .l, .v-p1 .l, .v-p2 .l { top: calc(300 * var(--u)); }
-.v-san .l { top: calc(640 * var(--u)); }
-.tham { left: calc((var(--mx) - 230) * var(--u)); top: calc(826 * var(--u)); width: calc(860 * var(--u)); height: calc(70 * var(--u)); border-radius: 50%; background: #D9596B; box-shadow: 0 calc(8 * var(--u)) 0 calc(6 * var(--u)) #B8455F; }
-.bac { overflow: hidden; left: calc((var(--mx) + 44) * var(--u)); top: calc((846 - 178 * .8) * var(--u)); width: calc(340 * .8 * var(--u)); }
-.bac text { font-family: var(--f-to); fill: #fff; }
-.mk { background: url(anh/nha/dien/mark-chao.webp) 0 0/100% 100% no-repeat; width: calc(440 * .8 * var(--u)); left: 0; top: 0; will-change: transform; }
-.bong { left: calc((var(--mx) - 72) * var(--u)); top: calc(836 * var(--u)); width: calc(150 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: #1A114859; }
-.bit { left: 0; top: 0; width: calc(300 * var(--u)); will-change: transform; }
-.bit img { display: block; width: 100%; } .bit img + img { position: absolute; inset: 0; opacity: 0; }
+.dien .band.san > .top-cho { position: absolute; top: 0; } /* đầu trang đã nằm nổi: khoảng giữ chỗ của cai-dat.js làm cảnh nhảy xuống một nhịp */
+.dien .sk { display: block; position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; background: linear-gradient(#25286F, #4B3A8C 25%, #B45C92 50%, #F0838A 66%, #FFC979 80%); }
+.dien .sk-canh { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity .25s; }
+.dien .sk-canh.du { opacity: 1; }
 /* chữ */
 .dien .san-canh { display: none; }
 .dien .san-chu { padding: 76px 16px 0; }
@@ -42,7 +22,7 @@
 .y .y-so { margin: 0; font: 400 20px/1.4 var(--f-to); letter-spacing: .02em; }
 .y p { margin: 6px 0 0; font-size: 18px; line-height: 1.5; max-width: 30ch; text-shadow: 0 1px 8px #0F172A; }
 .y .nut { text-shadow: none; }
-@media (max-width: 759px) { .tr { left: 4%; right: auto; top: 34.5%; } .y[data-y="4"] { height: calc(100svh - 96px); } .y[data-y="4"] p { position: absolute; bottom: 0; left: 0; right: 132px; max-width: none; } .y[data-y="4"] .nut { display: flex; } }
+@media (max-width: 759px) { .y[data-y="4"] { height: calc(100svh - 96px); } .y[data-y="4"] p { position: absolute; bottom: 0; left: 0; right: 132px; max-width: none; } .y[data-y="4"] .nut { display: flex; } }
 @media (min-width: 760px) {
   .dien .san-chu, .dien .san-nut { max-width: none; margin-inline: 0; padding-inline: max(24px, calc(50% - 620px)); }
   .dien .san-chu { padding-top: clamp(110px, 21vh, 210px); }
