@@ -33,6 +33,7 @@ T = {
         desc="Học AI bằng tiếng Việt cho người không rành kỹ thuật: video ngắn, bài học, trò chơi thực hành, trạm chống lừa đảo và sách miễn phí.",
         loi="Học AI dễ hiểu, <span>dùng được ngay</span>", lead="Video ngắn và bài học bằng tiếng Việt, cho người không rành kỹ thuật.",
         bat_dau="Học bài đầu tiên", thang=("Trong trang", "Học", "Làm thử", "Tra cứu", "Video mới", "Sách"), yt="Đăng ký kênh YouTube", canh="Mark và robot Bit trên sân thượng tòa nhà, phía sau là thành phố",
+        dien=("Bước", ("Đọc trong một phút", "Mỗi bài chỉ nói một ý, bằng lời dễ hiểu."), ("Làm thử ngay", "Bấm, kéo, chọn ngay trên trang, không cần cài gì."), ("Trả lời vài câu", "Biết liền mình đã hiểu hay chưa."), "Xong một bài, <span>lên một bậc</span>"),
         t4="Tầng 4: Học", t3="Tầng 3: Làm thử", t2="Tầng 2: Tra cứu", t1="Tầng trệt: Tiệm sách", bang="Bảng tin: video mới", het="Xem hết",
         hoc=("Tất cả bài học", "Chia thành 7 vùng dễ chọn"), lich=("Lộ trình 7 ngày", "Mỗi ngày 3 video và 1 việc 10 phút"),
         kiemtra=("Bạn hiểu AI tới đâu?", "12 bộ câu hỏi, giải thích ngay"), thuchanh=("Góc thực hành", "25 trò ngắn, chơi ngay trên web"),
@@ -50,6 +51,7 @@ T = {
         desc="Learn AI in plain words, made for people who are not technical: short lessons, hands-on games, a scam help desk and a glossary.",
         loi="Learn AI the easy way, <span>use it right away</span>", lead="Short lessons in plain words. The videos are in Vietnamese.",
         bat_dau="Start lesson 1", thang=("On this page", "Learn", "Try it", "Look up", "New videos", "Books"), yt="Subscribe on YouTube", canh="Mark and Bit the robot on a rooftop, with the city behind them",
+        dien=("Step", ("Read for a minute", "Each lesson makes one point, in plain words."), ("Try it yourself", "Tap, drag and choose right on the page. Nothing to install."), ("Take a quick quiz", "See right away if you got it."), "Finish a lesson, <span>move up a step</span>"),
         t4="Floor 4: Learn", t3="Floor 3: Try it", t2="Floor 2: Look it up", t1="Ground floor: Bookshop", bang="Notice board: new videos", het="See all",
         hoc=("All lessons", "Sorted into 7 easy areas"), lich=("7-day path", "3 videos and one 10-minute task a day"),
         kiemtra=("How well do you know AI?", "12 quizzes with instant answers"), thuchanh=("Practice corner", "25 short games, right in your browser"),
@@ -65,6 +67,24 @@ T = {
 }
 NGHE = ["ai-y-te", "ai-hoc-sinh", "ai-van-phong", "ai-giao-vien", "ai-gia-dinh", "ai-ban-hang"]
 CO_CHU = {"lich", "kiemtra", "thuchanh", "game", "lua", "hoibit", "pho"}  # cảnh có chữ trong hình, bản Anh dùng ảnh -en
+
+
+def canh_dien(S, r):
+    """Cảnh Mark bước lên ba bậc, dien-mo-dau.js lấy ra dùng; hình nằm trong template nên không JS thì không tải."""
+    hinh = lambda ten, cls="": f'<img{f' class="{cls}"' if cls else ""} src="{r}assets/anh/nha/dien/{ten}.webp" alt="">'
+    lop = lambda c: f'<div class="v v-{c}">{hinh(c + "-chieu", "l chieu")}{hinh(c + "-toi", "l toi")}</div>'
+    bac = "".join(
+        f'<g class="b{i}"><rect x="{x}" y="{178 - i * 50}" width="{101 if i < 3 else 135}" height="{i * 50 + 70}" rx="8" fill="{mau}" stroke="#0F172A" stroke-width="7"/>'
+        f'<path d="M{x + 7} {186 - i * 50} H{x + 94 if i < 3 else 326}" stroke="#BFDBFE" stroke-width="8" stroke-linecap="round"/><text x="{tx}" y="{ty}" text-anchor="middle" font-size="{co}">{i}</text></g>'
+        for i, x, mau, tx, ty, co in ((1, 4, "#60A5FA", 54, 172, 38), (2, 101, "#3B82F6", 151, 154, 56), (3, 198, "#2563EB", 264, 142, 80)))
+    buoc, *y, ket = S["dien"]
+    chu = "".join(f'<div class="y" data-y="{i}"><p class="y-so">{buoc} {i}</p><h2>{h}</h2><p>{c}</p></div>' for i, (h, c) in enumerate(y, 1))
+    return f'''<template id="dien-canh">
+<div class="sk-canh" aria-hidden="true"><div class="troi"></div><div class="troi dem"></div>{hinh("sao", "l sao")}<i class="mt"></i><i class="tr"></i>
+<div class="cam">{lop("p0")}{lop("p1")}{lop("p2")}
+<div class="v v-san">{hinh("san-chieu", "l chieu")}{hinh("san-toi", "l toi")}<b class="tham"></b><b class="bong"></b><svg class="bac" viewBox="0 0 340 180">{bac}</svg><canvas class="mk" width="440" height="664"></canvas><div class="bit">{hinh("bit-nguong")}{hinh("bit-cuoi-lon")}</div></div></div>{hinh("den", "l den")}</div>
+<div class="ys">{chu}<div class="y" data-y="4"><h2>{ket}</h2><p><a class="nut" data-tang="hero-cuoi" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a></p></div></div>
+</template>'''
 
 
 def trang(ng):
@@ -125,7 +145,7 @@ def trang(ng):
 <link rel="icon" type="image/svg+xml" href="{r}assets/logo.svg?v=dev">
 <link rel="manifest" href="{r}site.webmanifest">
 <script>/* WM3: trời trên sân thượng theo giờ của người xem; tải đúng một ảnh. ?gio=sang|chieu|toi để thử */
-(function(d){{var h=new Date(),t=h.getHours()+h.getMinutes()/60,g=(/[?&]gio=(sang|chieu|toi)/.exec(location.search)||[])[1]||(t>=5&&t<15?"sang":t>=15&&t<18.5?"chieu":"toi");d.documentElement.dataset.gio=g;
+(function(d){{var h=new Date(),t=h.getHours()+h.getMinutes()/60,g=(/[?&]gio=(sang|chieu|toi)/.exec(location.search)||[])[1]||(t>=5&&t<15?"sang":t>=15&&t<18.5?"chieu":"toi");d.documentElement.dataset.gio=g;if(!matchMedia("(prefers-reduced-motion: reduce)").matches)return;/* đầu trang diễn (dien-mo-dau.js) có ảnh riêng */
 var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.setAttribute("href","{r}assets/anh/nha/san-"+g+(matchMedia("(min-width:760px)").matches?"-ngang":"-doc")+".webp");d.head.appendChild(l)}})(document)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,6 +154,7 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
 <link rel="stylesheet" href="{r}assets/lo-trinh-tiep.css?v=dev">
 <link rel="stylesheet" href="{r}assets/toa-nha.css?v=dev">
 <link rel="stylesheet" href="{r}assets/cuon-nha.css?v=dev">
+<link rel="stylesheet" href="{r}assets/dien-mo-dau.css?v=dev">
 <script>try{{var t=localStorage.getItem("mhai-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script src="{r}trang-chu.js?v=dev"></script>
 <script src="{r}theo-doi.js?v=dev" defer></script>
@@ -143,6 +164,7 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
 <!-- Dựng bằng scripts/tao_trang_chu.py, đừng sửa tay -->
 <div class="band san">
 {header}
+<div class="sk">
 <div class="band-in san-chu">
   <h1>{S["loi"]}</h1>
   <p class="lead">{S["lead"]}</p>
@@ -150,6 +172,9 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
 <div class="san-canh" role="img" aria-label="{S["canh"]}"></div>
 <p class="san-nut"><a class="nut" id="nut-hoc" data-tang="hero" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a><a class="nut phu" href="{kenh["youtube"]}" target="_blank" rel="noopener">{S["yt"]}</a></p>
 </div>
+</div>
+{canh_dien(S, r)}
+<script src="{r}dien-mo-dau.js?v=dev"></script>
 
 <main class="nha">
   <nav class="thang-may" aria-label="{S["thang"][0]}">{"".join(f'<a href="#{i}">{c}</a>' for i, c in zip(("bat-dau", "lam-thu", "tra-cuu", "bang-tin", "sach"), S["thang"][1:]))}</nav>
