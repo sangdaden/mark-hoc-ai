@@ -32,7 +32,7 @@ TRANG = {
     "ung-ho": ("s-tr-ung-ho", "", ""), "hop-tac": ("s-tr-hop-tac", "", ""), "dich-vu": ("s-lam-app", "", ""),
     "ai-ban-hang": ("s-tr-ban-hang", "Cô Hạnh chủ tiệm, ôm giỏ rau quả", "Ms Hạnh the shop owner, holding a basket of vegetables"),
     "ai-giao-vien": ("s-tr-giao-vien", "Cô Hạnh, cô giáo, cầm cuốn sách", "Ms Hạnh the teacher, holding a book"),
-    "ai-van-phong": ("s-tr-van-phong", "Cô Hạnh ở phòng một cửa, cầm bìa hồ sơ", "Ms Hạnh at the public service desk, holding a folder"),
+    "ai-van-phong": ("s-tr-van-phong", "Anh cán bộ phường ở phòng một cửa, ôm bìa hồ sơ", "The ward officer at the public service desk, holding a folder"),
     "ai-y-te": ("s-tr-y-te", "Cô Hạnh mặc áo blouse, cầm bảng kẹp hồ sơ", "Ms Hạnh in a white coat, holding a clipboard"),
     "ai-gia-dinh": ("s-tr-gia-dinh", "Bé Na, em họ lớp 4 của Mark, cầm máy tính bảng", "Na, Mark's fourth-grade cousin, holding a tablet"),
     "ai-hoc-sinh": ("s-sinh-vien-ai", "", ""),

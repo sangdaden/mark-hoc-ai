@@ -24,6 +24,17 @@ def _nc_ngu(x, L):
     return x
 
 
+# id nghề: (tên hình, alt tiếng Việt, alt tiếng Anh). Ba nữ, ba nam (Sang 27/12/2026)
+_NC_NHAN_VAT = {
+    "giao-vien": ("co-hanh-giao-vien", "Cô Hạnh, giáo viên, cầm cuốn sách", "Ms. Hanh the teacher, holding a book"),
+    "van-phong": ("can-bo-van-phong", "Anh cán bộ phường ôm bìa hồ sơ", "The ward officer, holding a folder"),
+    "ban-hang": ("co-hanh-ban-hang", "Cô Hạnh chủ tiệm, ôm giỏ rau quả", "Ms. Hanh the shop owner, holding a basket of vegetables"),
+    "y-te": ("co-hanh-y-te", "Cô Hạnh mặc áo blouse, cầm bảng kẹp hồ sơ", "Ms. Hanh in a white coat, holding a clipboard"),
+    "hoc-sinh": ("be-tri-hoc-sinh", "Bé Trí đeo kính đỏ, ôm cuốn vở", "Tri in red glasses, holding a notebook"),
+    "gia-dinh": ("bo-mark-gia-dinh", "Bố Mark cầm điện thoại", "Mark's dad, holding a phone"),
+}
+
+
 @trang_rieng("nghe-cua-ban.html", "0.7")
 def tao_nghe_cua_ban():
     p = t("", "../")
@@ -53,9 +64,10 @@ def tao_nghe_cua_ban():
         y["trang_ten"] = tro.get(x["trang"], {}).get("ten", {}).get(L, "")
         tram = _tram_theo_trang(x["trang"])
         y["so_tram"], y["tram_ten"] = len(tram), {k: ten[L] for k, ten, _, _ in tram}
-        # Cô Hạnh (nhân vật phụ) mặc đồ theo nghề: assets/nhan-vat/co-hanh-<id>.webp
-        if (R / "assets" / "nhan-vat" / f'co-hanh-{x["id"]}.webp').exists():
-            y["hinh"] = f'{p}assets/nhan-vat/co-hanh-{x["id"]}.webp'
+        # nhân vật phụ mặc đồ theo nghề (assets/nhan-vat/): tên hình và alt ở _NC_NHAN_VAT
+        if x["id"] in _NC_NHAN_VAT:
+            hinh, alt_vi, alt_en = _NC_NHAN_VAT[x["id"]]
+            y["hinh"], y["hinh_alt"] = f"{p}assets/nhan-vat/{hinh}.webp", t(alt_vi, alt_en)
         nghe.append(y)
     # nghề người xem tự gõ mà chưa có mô phỏng: dẫn sang lộ trình theo ngành
     LT_EN = load("en/lo-trinh-nganh")["nganh"] if L == "en" else {}
@@ -67,7 +79,6 @@ def tao_nghe_cua_ban():
         "ai": t("AI làm", "AI does"), "ban": t("Bạn vẫn làm", "You still"), "thu_tram": t("Thử ở trạm", "Try it at"),
         "dau_viec": t("Đem việc này ra đấu với AI", "Take on AI at this task"),
         "dau_ngan": t("Đấu với AI", "Take on AI"),
-        "hanh_alt": t("Cô Hạnh trong trang phục nghề: {x}", "Ms. Hanh dressed for the job: {x}"),
         "chua_co": t("Nghề “{x}” chưa có mô phỏng. Mình mở lộ trình video sát nghề này cho bạn nhé.", "“{x}” has no simulation yet. Here's the video path closest to it."),
         "mo_lo_trinh": t("Mở lộ trình video", "Open the video path"),
         "gan_nghe": t("Gần nhất với nghề của bạn:", "Closest to your job:"),
