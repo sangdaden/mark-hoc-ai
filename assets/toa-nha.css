@@ -150,6 +150,16 @@
   .ve-kenh p { max-width: 68ch; }
   .pho img { height: auto; max-height: 520px; }
 }
+/* Máy tính bảng, cửa sổ hẹp: cảnh thấp lại và dịch sang trái để Mark đứng cạnh chữ (không đè nút), Bit không bị cắt */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .toa-nha .band.san { min-height: min(66vw, 640px, 92svh); }
+  .toa-nha .san::before { background-position: 0 0, 0 0, 56% 100%; }
+  .san-chu { padding-top: clamp(16px, 4vw, 44px); }
+  .toa-nha .san h1 { max-width: 42vw; font-size: clamp(42px, 5.4vw, 58px); }
+  .toa-nha:lang(en) .san h1 { font-size: clamp(34px, 4.4vw, 48px); }
+  .toa-nha .san .lead { max-width: 38vw; font-size: 17px; }
+}
+@media (min-width: 760px) and (max-width: 959px) { .san-nut .phu { display: none; } }
 @media (min-width: 900px) {
   .nha h2 { font-size: 30px; }
   .tang { padding: 28px 0 34px; }
