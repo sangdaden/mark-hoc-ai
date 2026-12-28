@@ -1507,6 +1507,15 @@ body.vtk-trang .band .eyebrow { color: #FBBF24; }
   :root:not([data-theme="light"]) .vtk-loc a[aria-current] { background: #FBBF24; border-color: #FBBF24; color: #0F172A; } }
 @media (max-width: 520px) { .vtk-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } .vtk-bia i { font-size: 15px; } .vtk-bia.dai i { font-size: 13px; }
   .vtk-loc a, .vtk-sap { padding: 7px 13px; font-size: 14px; } }
+/* Điện thoại: chip chủ đề thành một hàng vuốt ngang (trước chiếm 8 hàng, hơn 400px), bỏ lề trong thừa, số bài rơi xuống dưới tên mục */
+@media (max-width: 760px) {
+  .vtk { padding: 24px 0 40px; }
+  .vtk-loc { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px; }
+  .vtk-loc::-webkit-scrollbar { display: none; }
+  .vtk-loc a, .vtk-sap { flex: none; min-height: 44px; box-sizing: border-box; scroll-snap-align: center; }
+  .vtk-khoi-dau { flex-wrap: wrap; gap: 2px 12px; }
+  .vtk-khoi-dau span { white-space: nowrap; }
+}
 .vtk-ghi { margin-top: 20px; color: var(--muted); font-size: 14px; }
 
 /* Ẩn nút điều khiển nổi khi đang ở màn chọn ải, kết quả hoặc xem lại. */

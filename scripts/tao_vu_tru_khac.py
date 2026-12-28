@@ -26,6 +26,7 @@ Dùng: python3 scripts/tao_vu_tru_khac.py /mnt/project-files/books
 - Sách của tháng (Vũ Trụ Mark C1, Sang chọn 26/10): data/vu-tru-khac-sach-thang.json, mỗi tháng một mục (thang "YYYY-MM", slug bài, loi = một câu
   giới thiệu, lien_quan = slug bài cùng đọc kèm, tiếng Anh trong "en"). Mục có tháng mới nhất hiện thành một dải ở đầu trang chủ góc, trên hàng chip.
   Chỉ sửa trang chủ góc (không cần thư mục bài gốc): python3 scripts/tao_vu_tru_khac.py --chi-trang-chu
+  Chỉ làm lại khối "Đọc tiếp" và thứ tự tải CSS, phông của các bài đang có (không cần bài gốc): python3 scripts/tao_vu_tru_khac.py --cap-nhat-bai
 - Tạo lại sitemap.xml (scripts/tao_sitemap.py; file này không lưu trong git, pages.yml tạo khi đăng web).
 """
 import html
@@ -99,6 +100,43 @@ def chen_chia_se(bai, b, en, p):
     return bai[:i] + khoi + bai[i:] if i >= 0 else bai + "\n" + khoi
 
 
+PHONG_GOC = re.compile(r'(?:<link rel="preconnect" href="https://fonts\.[a-z]+\.com"(?: crossorigin)?>\s*)*<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Bricolage[^>]*>\s*')
+PHONG_DAU = ("&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap", "&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap")
+
+def xep_tai(s):
+    """Xếp lại thứ tự tải của một trang đọc (chạy lại nhiều lần không đổi gì thêm):
+    - bỏ link phông của Artifact gốc (Bricolage, Source Serif: doc.css đã thay hết, chỉ tổ tải thừa ~400 KB), giữ JetBrains Mono ở link phông đầu trang;
+    - đưa doc.css, tro-choi.css từ cuối trang lên ngay sau <style> cuối của bài gốc: vẫn phủ được CSS riêng của bài mà
+      mạng chậm không còn hiện trang trần (chữ có chân, hình xám) một hai giây trước khi có giao diện."""
+    i = s.index('<main id="noi-dung">')
+    dau, than = s[:i], s[i:]
+    than = PHONG_GOC.sub("", than, count=1)
+    if "JetBrains" not in dau:
+        dau = dau.replace(*PHONG_DAU)
+    css = re.findall(r'<link rel="stylesheet" href="[^"]*assets/vu-tru-khac/(?:doc|tro-choi)\.css[^"]*">', than)
+    for x in css:
+        than = than.replace("\n" + x, "", 1).replace(x, "", 1)
+    j = than.rfind("</style>") + len("</style>")
+    return dau + than[:j] + "\n" + "\n".join(css) + than[j:]
+
+
+def chen_doc_tiep(bai, b, en, cd, sau, p):
+    """Khối "Đọc tiếp" cuối bài, sau khối chia sẻ: bài kế cùng chủ đề và link về cả chủ đề. Cột tiện ích (chen_ray) chỉ hiện
+    từ 1280px nên trước đó người đọc trên điện thoại tới cuối bài là hết đường (28/12/2026)."""
+    bai = re.sub(r'<nav class="vtk-tiep".*?</nav>\n?', "", bai, flags=re.S)
+    if not sau:
+        return bai
+    es, ec = (sau.get("en", {}), (cd or {}).get("en", {})) if en else (sau, cd or {})
+    mark = sau.get("mark") if sau.get("mark") in TU_THE else TU_THE[(sau["so"] - 1) % len(TU_THE)]
+    khoi = (f'<nav class="vtk-tiep" aria-label="{"Read next" if en else "Đọc tiếp"}"><a class="vtk-tiep-bai" href="{esc(sau["slug"])}.html">'
+            f'<img src="{p}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340" loading="lazy">'
+            f'<span><small>{"Up next" if en else "Bài tiếp theo"} · {esc(ec.get("nhan", ""))} #{sau["so"]:03d}</small><b>{esc(es.get("ten", sau["ten"]))}</b>'
+            f'<em>{esc(es.get("mo_ta", sau["mo_ta"]))}</em></span></a>'
+            f'<a class="vtk-tiep-het" href="../vu-tru-khac.html#{esc(sau.get("loai", "sach"))}">{"See all in" if en else "Xem cả mục"} {esc(ec.get("ten", ""))} ›</a></nav>\n')
+    i = bai.rfind("<footer")
+    return bai[:i] + khoi + bai[i:] if i >= 0 else bai + "\n" + khoi
+
+
 def trang_sach(b, goc, en=False, cd=None, sau=None):
     e = b.get("en", {}) if en else b
     ten = (f'{e.get("ten", b["ten"])} ({e.get("tac_gia", b["tac_gia"])}): summary, review and lessons | Another Universe' if en
@@ -115,6 +153,7 @@ def trang_sach(b, goc, en=False, cd=None, sau=None):
     # Ô góc trống của bảng là ô thường, không phải tiêu đề cột (axe: empty-table-header)
     bai = bai.replace("<th></th>", "<td></td>")
     bai = chen_chia_se(bai, b, en, p)
+    bai = chen_doc_tiep(bai, b, en, cd, sau, p)
     bia = b.get("bia", {})
     mau_bia = "".join(f"--bia-{k}: {bia[v]}; " for k, v in (("1", "nen_1"), ("2", "nen_2"), ("nhan", "nhan")) if bia.get(v))
     mau_bia = f"\nbody, body header {{ {mau_bia}}}" if mau_bia else ""
@@ -125,7 +164,7 @@ def trang_sach(b, goc, en=False, cd=None, sau=None):
     if ho_so:
         mau_bia += "\nbody header { --ho-so: " + json.dumps(ho_so, ensure_ascii=False) + "; }"
     lop_bia = f' class="bia-{esc(bia["hoa_tiet"])}"' if bia.get("hoa_tiet") else ""
-    return f'''<!doctype html>
+    return xep_tai(f'''<!doctype html>
 <html lang="{"en" if en else "vi"}">
 <head>
 <meta charset="utf-8">
@@ -181,7 +220,7 @@ body {{ margin: 0; }}
 <script src="{p}assets/vu-tru-khac/doc.js?v=dev" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def the_og(b, en, ten):
@@ -409,6 +448,13 @@ def ghi_trang_chu(sach, chu_de, en):
     print(f"  {hub.relative_to(R)}: {tong} bài")
 
 
+def chu_de_va_sau(b, sach, chu_de):
+    """Chủ đề của bài và bài tiếp theo cùng chủ đề (số kế tiếp, hết thì quay về bài đầu)."""
+    cd = next((c for c in chu_de if c["ma"] == b.get("loai", "sach")), None)
+    cung = sorted((x for x in sach if x.get("loai", "sach") == b.get("loai", "sach")), key=lambda x: x["so"])
+    return cd, next((x for x in cung if x["so"] > b["so"]), cung[0]) if len(cung) > 1 else None
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -420,6 +466,15 @@ def main():
         loi = kiem_duong_dan([R / "vu-tru-khac.html", R / "en" / "vu-tru-khac.html"])
         if loi:
             sys.exit("Đường dẫn hỏng (file không tồn tại):\n  " + "\n  ".join(loi))
+        return
+    if sys.argv[1] == "--cap-nhat-bai":
+        for en in (False, True):
+            for b in sach:
+                ra = (R / "en" if en else R) / "vu-tru-khac" / f'{b["slug"]}.html'
+                if ra.exists():
+                    cd, sau = chu_de_va_sau(b, sach, chu_de)
+                    cu = ra.read_text(encoding="utf-8")
+                    ra.write_text(xep_tai(chen_doc_tiep(cu, b, en, cd, sau, "../../" if en else "../")), encoding="utf-8")
         return
     thu_muc = Path(sys.argv[1])
     for b in sach:
@@ -441,10 +496,7 @@ def main():
                 print(f"  bỏ qua {b['slug']}: không thấy {nguon}")
                 continue
             ra = goc_ra / "vu-tru-khac" / f'{b["slug"]}.html'
-            cd = next((c for c in chu_de if c["ma"] == b.get("loai", "sach")), None)
-            # Bài tiếp theo cùng chủ đề (số kế tiếp, hết thì quay về bài đầu) cho cột tiện ích
-            cung = sorted((x for x in sach if x.get("loai", "sach") == b.get("loai", "sach")), key=lambda x: x["so"])
-            sau = next((x for x in cung if x["so"] > b["so"]), cung[0]) if len(cung) > 1 else None
+            cd, sau = chu_de_va_sau(b, sach, chu_de)
             ra.write_text(trang_sach(b, nguon.read_text(encoding="utf-8"), en, cd, sau), encoding="utf-8")
             print(f"  {ra.relative_to(R)}")
         ghi_trang_chu(sach, chu_de, en)
