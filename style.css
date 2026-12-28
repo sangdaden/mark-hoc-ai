@@ -979,13 +979,19 @@ html:has(.series-hop[open]) { overflow: hidden; }
 .cert:not(.is-open) .cert-mau canvas { opacity: .92; }
 .cert-mau figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
 
-/* Thanh "Trang vừa có bản mới · Tải lại" (cai-dat.js) */
-.ban-moi { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 40;
-  display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); white-space: nowrap; padding: 8px 8px 8px 16px;
+/* Thanh "Trang vừa có bản mới · Tải lại" (cai-dat.js). Nằm góc trái dưới: mép trên là chỗ của thanh menu, nhất là lúc menu ghim
+   (Sang 28/12/2026: thanh này đè lên menu, chữ hai bên chồng nhau); giữa đáy là hàng rổ ghim của các trạm thực hành (.th-ro-hang).
+   Màn hẹp thì nằm giữa, trên hàng Bit, nút Đầu trang và hàng rổ, nhường chỗ khi Bit đang nói hay mở menu (bit-tro-ly.js gắn .bit-dang-noi). */
+.ban-moi { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 29;
+  display: flex; align-items: center; gap: 10px; width: max-content; max-width: 312px; padding: 8px 8px 8px 16px;
   background: var(--panel); color: var(--ink); border: 1px solid var(--edge); border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .18); font-size: .95rem; }
-.ban-moi-tai { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--blue); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.ban-moi-dong { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+.ban-moi-tai { flex: none; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--blue); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.ban-moi-dong { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
 .ban-moi-dong:hover { background: var(--bg2); }
+@media (max-width: 1000px) {
+  .ban-moi { left: 50%; bottom: calc(124px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100vw - 32px); }
+  .bit-dang-noi .ban-moi { visibility: hidden; }
+}
 
 /* Cuộn tới đâu hiện tới đó (cuon-hien.js) */
 /* Chỉ trượt nhẹ, không làm mờ: lướt nhanh trên điện thoại từng thấy cả màn hình trống (UX vòng 2, 27/12/2026) */
@@ -3284,9 +3290,9 @@ html body main { padding-bottom: 56px; }
 html body main > :nth-last-child(1 of :not(script, noscript, template, [hidden])) { margin-bottom: 0; }
 @media (max-width: 760px) { html body main { padding-bottom: 40px; } }
 /* Lỗi 2: nút nổi nhấc lên khi chân trang hiện ra (cai-dat.js đặt --nang-noi) */
-.to-top, .bit-tl { translate: 0 calc(-1 * var(--nang-noi, 0px)); transition: translate .12s linear, opacity .2s; }
-.noi-an .to-top, .noi-an .bit-tl { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .to-top, .bit-tl { transition: none; } }
+.to-top, .bit-tl, .ban-moi { translate: 0 calc(-1 * var(--nang-noi, 0px)); transition: translate .12s linear, opacity .2s; }
+.noi-an .to-top, .noi-an .bit-tl, .noi-an .ban-moi { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .to-top, .bit-tl, .ban-moi { transition: none; } }
 /* Lỗi 5: chữ nhạt dưới 4,5:1 */
 .chip small { opacity: 1; }
 .bn-nhan { color: #6D28D9; }
