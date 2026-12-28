@@ -1637,12 +1637,12 @@ def tao_bo_giao_vien():
     nut_mess, nut_mail = _nut_lien_he(p, "Mua bộ bài giảng Kiểm chứng thông tin với AI", "Buying the Fact-checking with AI lesson kit")
     desc = t(f"Bộ bài giảng 45 phút \"Kiểm chứng thông tin với AI\" cho giáo viên THCS, THPT: slide có ghi chú, phiếu bài tập, quiz 10 câu kèm đáp án, hướng dẫn tiết dạy và 5 video ngắn. Giá {GIA_BO_GV}, chuyển khoản QR, nhận file trong ngày.",
              f"A 45-minute \"Fact-checking with AI\" lesson kit for secondary teachers: slides with notes, worksheet, 10-question quiz with answers, lesson guide and 5 short videos. {GIA_BO_GV}, pay by QR transfer, files the same day. Materials are in Vietnamese.")
-    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Sản phẩm số · cho giáo viên", "Digital product · for teachers")}</p>\n'
+    band = (f'<div class="head-row co-canh"><div>\n<p class="eyebrow">{t("Sản phẩm số · cho giáo viên", "Digital product · for teachers")}</p>\n'
             f'<h1>{t("Bộ bài giảng: Kiểm chứng thông tin với AI", "Lesson kit: Fact-checking with AI")}</h1>\n'
             f'<p class="lead">{t("Một tiết 45 phút soạn sẵn từ series 5 video của kênh. Học sinh tập nhận ra tin sức khỏe lan truyền, ảnh cũ gán chuyện mới, nguồn do AI bịa, biểu đồ gây hiểu lầm, rồi nhớ 3 bước kiểm tra trước khi chia sẻ.", "A ready-to-teach 45-minute lesson built from the channel's 5-video series. Students practice spotting viral health claims, old photos with new stories, AI-invented sources and misleading charts, then learn 3 steps to check before sharing.")}</p>\n'
             f'<div class="cta"><a class="btn btn-yt" href="#mua">{t("Mua bộ bài giảng", "Buy the kit")} · {GIA_BO_GV}</a><a class="btn" href="#trong-bo">{t("Xem trong bộ có gì", "See what's inside")}</a></div>\n'
             f'<p class="lead-note">🆓 {t("Dạy 12 tiết AI theo Khung của Bộ GD&ĐT?", "Teaching the 12 core AI lessons?")} <a href="bo-hoc-lieu-ai.html">{t("Xem bộ học liệu miễn phí", "See the free kit")} ›</a></p>\n'
-            f'</div><img class="head-art sp-bia" src="{p}assets/san-pham/bo-giao-vien/bia.webp" alt="{t("Bìa bộ bài giảng Kiểm chứng thông tin với AI", "Cover of the Fact-checking with AI lesson kit")}" width="600" height="450"></div>')
+            f'</div><img class="head-canh" src="{p}assets/san-pham/bo-giao-vien/canh.webp" alt="{t("Cô Hạnh, cô giáo, đứng cạnh màn hình đang chiếu một slide của bộ bài giảng, bên phải là phiếu bài tập", "Ms Hạnh the teacher beside a screen showing a slide from the kit, with the worksheet on the right")}" width="1200" height="800" fetchpriority="high"></div>')
     so = [("45'", t("một tiết học trọn vẹn, có bảng thời gian", "one full lesson with a timeline")),
           ("16", t("slide trình chiếu kèm lời giảng", "slides with speaker notes")),
           ("10", t("câu quiz in được, có đáp án và giải thích", "printable quiz questions with answers")),
@@ -1714,11 +1714,11 @@ def tao_workshop():
     nut_mess, nut_mail = _nut_lien_he(p, "Đăng ký workshop Dùng AI cho công việc", "Workshop sign-up: Using AI at work")
     desc = t("Workshop 2 giờ \"Dùng AI cho công việc\" cho dân văn phòng, giáo viên và chủ shop: viết prompt cho ra kết quả, prompt mẫu theo nghề, an toàn và kiểm chứng. Học online hoặc mở lớp tại công ty.",
              "A 2-hour \"Using AI at work\" workshop for office workers, teachers and shop owners: prompts that get results, ready prompts by job, safety and fact-checking. Online or at your company. Taught in Vietnamese.")
-    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Workshop · online hoặc tại công ty", "Workshop · online or at your company")}</p>\n'
+    band = (f'<div class="head-row co-canh"><div>\n<p class="eyebrow">{t("Workshop · online hoặc tại công ty", "Workshop · online or at your company")}</p>\n'
             f'<h1>{t("Dùng AI cho công việc trong 2 giờ", "Using AI at work, in 2 hours")}</h1>\n'
             f'<p class="lead">{t("Buổi học thực hành cho người không làm kỹ thuật. Ra về với công thức viết prompt, bộ prompt mẫu cho đúng nghề của mình và thói quen kiểm tra lại trước khi dùng kết quả.", "A hands-on session for non-technical people. Leave with a prompt formula, ready prompts for your own job and the habit of checking AI output before you use it.")}</p>\n'
             f'<div class="cta"><a class="btn btn-yt" href="#dang-ky">{t("Đăng ký giữ chỗ", "Save a seat")}</a><a class="btn" href="#noi-dung">{t("Xem nội dung buổi học", "See the agenda")}</a></div>\n'
-            f'</div><img class="head-art sp-bia" src="{p}assets/san-pham/workshop/bia.jpg" alt="{t("Bìa workshop Dùng AI cho công việc", "Workshop cover: Using AI at work")}" width="600" height="450"></div>')
+            f'</div><img class="head-canh" src="{p}assets/san-pham/workshop/canh.webp" alt="{t("Mark vẫy tay cạnh màn hình đang chiếu một slide của workshop", "Mark waving beside a screen showing a workshop slide")}" width="1200" height="800" fetchpriority="high"></div>')
     so = [("2h", t("gồm 10 phút nghỉ giữa giờ", "including a 10-minute break")),
           ("3", t("nhóm nghề: văn phòng, giáo viên, bán hàng", "job tracks: office, teaching, sales")),
           ("9+", t("prompt mẫu theo nghề, chép về dùng ngay", "job-specific prompts to copy and use")),

@@ -1818,7 +1818,6 @@ html:has(.bt-hop[open]) { overflow: hidden; }
 
 }
 /* Sản phẩm số: bộ bài giảng (bo-giao-vien.html) và workshop (workshop.html) */
-.head-art.sp-bia { width: 340px; height: auto; border-radius: 20px; box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .45); }
 .stats-grid.sp-so-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sp-thes { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .sp-thes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1852,7 +1851,6 @@ html:has(.bt-hop[open]) { overflow: hidden; }
   .sp-thes, .stats-grid.sp-so-4 { grid-template-columns: 1fr 1fr; }
   .sp-thes-3, .ways.sp-lich { grid-template-columns: 1fr 1fr; }
   .sp-mua { grid-template-columns: 1fr; }
-  .head-art.sp-bia { width: 260px; }
 }
 @media (max-width: 560px) {
   .sp-thes, .sp-thes-3, .ways.sp-lich, .dv-gois.sp-gois-2 { grid-template-columns: 1fr; }
@@ -3671,12 +3669,13 @@ main.hl { background: none; }
 .head-row.co-canh > .hl-canh { width: 100%; margin: 0; display: block; }
 .hl-canh.co-loi .hl-canh-loi { position: static; display: block; max-width: none; margin: 7px 0 0; padding: 8px 12px; border: 3px solid #0F172A; border-radius: 0; background: #E0F2FE; color: #0F172A; font: 600 15px/1.4 var(--f-body); box-shadow: none; text-align: left; }
 .hl-canh.co-loi .hl-canh-loi::before, .hl-canh.co-loi .hl-canh-loi::after { content: none; }
-.head-art.sp-bia, .book-cover img { border: 3px solid #0F172A; outline: 5px solid #E0F2FE; outline-offset: -1px; border-radius: 2px; }
+.book-cover img { border: 3px solid #0F172A; outline: 5px solid #E0F2FE; outline-offset: -1px; border-radius: 2px; }
 @media (min-width: 761px) { .page-head { padding-block: 10px 34px; } }
 @media (max-width: 760px) { .canh-bai { display: none; }
   /* nhân vật thấp hơn Mark: khung hẹp trên điện thoại phải lấy phần dưới của cảnh */
   .head-canh:is([src*="s-tr-ba"], [src*="s-tr-giao"], [src*="s-tr-van"], [src*="s-tr-y-te"]) { object-position: 50% 58%; }
-  .head-canh:is([src*="s-tr-gia-dinh"], [src*="s-tr-rieng"], [src*="s-tr-nhai"]) { object-position: 50% 84%; } }
+  .head-canh:is([src*="s-tr-gia-dinh"], [src*="s-tr-rieng"], [src*="s-tr-nhai"]) { object-position: 50% 84%; }
+  .head-canh[src$="/canh.webp"] { aspect-ratio: 16/9; object-position: 50% 78%; } } /* trang sản phẩm: màn hình chiếu slide và người đứng cạnh phải thấy đủ */
 
 /* Thẻ, khung: nét mực, góc gần vuông, không còn bóng mờ */
 main :is(.tl-khoi, .bn-ngan, .bn-tram, .rules, .pdf-card, .stat, .way, .ld-vid, .next-step, .sp-the, .cc-ten-wrap, .cc-tao, .cc-the, .dv-goi, .tdai-hoi, .tdai-nay, .feat, .post, .ag-nut, .ag-tram,
@@ -3804,7 +3803,7 @@ html:root:not(:has(.vtk-trang)) .band .eyebrow { font: 600 var(--fs-than)/1.4 va
 html:root:not(:has(.vtk-trang)) .band .page-head h1 { letter-spacing: .005em; }
 html:root:not(:has(.vtk-trang)) .band .head-canh, html:root:not(:has(.vtk-trang)) .band .hl-canh .head-canh { border: 0; outline: 0; border-radius: var(--r-lon); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
 html:root:not(:has(.vtk-trang)) .hl-canh.co-loi .hl-canh-loi { border: 0; border-radius: var(--r-vua); background: var(--nut-sang); color: var(--chu-dam); margin-top: 14px; }
-html:root:not(:has(.vtk-trang)) .band :is(.head-art.sp-bia, .book-cover img) { border: 0; outline: 0; border-radius: var(--r-nho); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
+html:root:not(:has(.vtk-trang)) .band .book-cover img { border: 0; outline: 0; border-radius: var(--r-nho); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
 
 /* ---------- Tên mục ---------- */
 html:root:not(:has(.vtk-trang)) main * { text-transform: none; }
