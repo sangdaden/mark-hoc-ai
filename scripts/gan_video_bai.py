@@ -7,7 +7,8 @@ Sửa thẳng HTML (KHÔNG chạy tao_bai_viet.py). Mỗi bài có mã video:
 - nút "Theo dõi kênh YouTube" + ghi chú "sắp ra mắt" thành nút "Xem video" trỏ thẳng tới video;
 - nút "Xem video" đang mở trang tìm kiếm của kênh thì đổi link thành link video;
 - chèn khung phát (yt-lite) đầu bài nếu chưa có;
-- thêm dữ liệu VideoObject cho Google (giống video_object() trong tao_bai_viet.py) nếu video đã qua ngày đăng thật trong data/lich-ra-mat.json.
+- thêm dữ liệu VideoObject cho Google (giống video_object() trong tao_bai_viet.py) nếu video đã qua ngày đăng thật trong data/lich-ra-mat.json;
+- bài đang gắn mã khác với data/youtube-id.json (mã sai đã được sửa) thì đổi mọi chỗ sang mã mới.
 Bài không có mã thì giữ nguyên. Chạy lại nhiều lần không đổi gì thêm.
 Muốn gắn thêm: thêm "<số>": {"id": "<mã>", "loai": "short"|"dai"} vào data/youtube-id.json rồi chạy lại.
 """
@@ -17,6 +18,8 @@ R = pathlib.Path(__file__).resolve().parent.parent
 THU = "--thu" in sys.argv
 YT = json.loads((R / "data" / "youtube-id.json").read_text(encoding="utf-8"))
 LICH = json.loads((R / "data" / "lich-ra-mat.json").read_text(encoding="utf-8"))
+# Ngày đăng thật trên YouTube; lịch ra mắt ghi ngày của bản TikTok, có bài lệch cả chục ngày (#8, #11)
+NGAY_YT = {v["id"]: v["ngay"] for v in json.loads((R / "data" / "video-kenh.json").read_text(encoding="utf-8"))["video"]}
 HOM_NAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat()
 
 NUT = re.compile(r'(<a class="btn btn-yt" data-so="([\d.]+)"(?: data-ngay="[^"]*")? data-kenh="[^"]*" href=")[^"]*("[^>]*>)[^<]*</a><span class="soon-note">[^<]*</span>')
@@ -38,12 +41,27 @@ def video_object(s, so):
     og = lambda k: html.unescape(re.search(rf'<meta property="og:{k}" content="([^"]*)"', s)[1])
     ten = html.unescape(re.search(r"<h1>(.*?)</h1>", s, re.S)[1]).strip()
     vo = {"@context": "https://schema.org", "@type": "VideoObject", "name": ten[:100], "description": og("description"), "thumbnailUrl": [og("image")],
-          "uploadDate": ngay, "contentUrl": link(YT[so]), "embedUrl": f"https://www.youtube-nocookie.com/embed/{YT[so]['id']}", "inLanguage": "vi"}
+          "uploadDate": NGAY_YT.get(YT[so]["id"], ngay), "contentUrl": link(YT[so]), "embedUrl": f"https://www.youtube-nocookie.com/embed/{YT[so]['id']}", "inLanguage": "vi"}
     return '<script type="application/ld+json">' + json.dumps(vo, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+
+
+def doi_ma(s, so):
+    """Đổi mã video đang gắn trong bài sang mã ở data/youtube-id.json. Chỉ đổi mã của chính bài (nút, khung phát, VideoObject), không đụng video khác được nhắc tới."""
+    x = YT[so]
+    ma = r"https://www\.youtube\.com/(?:shorts/|watch\?v=)([\w-]{11})"
+    cu = set(re.findall(rf'<a class="btn btn-yt" data-so="{re.escape(so)}"[^>]*? href="{ma}"', s))
+    cu |= set(re.findall(r'<figure class="post-cover yt-lite" data-yt="([\w-]{11})"', s)) | set(re.findall(rf'"@type":"VideoObject".*?"contentUrl":"{ma}"', s))
+    for c in cu:
+        s = re.sub(rf"https://www\.youtube\.com/(?:shorts/|watch\?v=){re.escape(c)}(?![\w-])", lambda m: link(x), s)
+        s = re.sub(rf"(?<![\w-]){re.escape(c)}(?![\w-])", lambda m: x["id"], s)
+    if x["id"] in NGAY_YT:
+        s = re.sub(rf'("@type":"VideoObject".*?"uploadDate":")[^"]*("[^>]*?/embed/{re.escape(x["id"])}")', lambda m: m[1] + NGAY_YT[x["id"]] + m[2], s)
+    return s
 
 
 def sua(s, so, en):
     x = YT[so]
+    s = doi_ma(s, so)
     goc, chu = ("../../", "Watch video") if en else ("../", "Xem video")
     icon = f'<svg class="ic" aria-hidden="true"><use href="{goc}assets/icons.svg#i-play"/></svg>'
     s = NUT.sub(lambda m: f"{m[1]}{link(x)}{m[3]}{icon}{chu}</a>" if m[2] == so else m[0], s)

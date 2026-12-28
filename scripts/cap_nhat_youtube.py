@@ -12,6 +12,8 @@ Ghi mọi video đã đăng (Sang duyệt 16/10: cả 01-302, không theo ngư�
 Tập phụ ("05-1-radar-..." trong data/video-phu.json) ghi khóa "5.1"; bản ngang không có số ("lidar_ngang-16x9")
 ghép theo slug trong data/videos.json.
 Kết quả: {"<số>": {"id": "<mã 11 ký tự>", "loai": "dai" | "short"}}.
+Gộp vào file đang có: mã trong sổ cái thay mã cũ của cùng số, số không có trong sổ cái thì giữ nguyên (nhiều mã được thêm tay từ kênh).
+Không thấy sổ cái thì dừng, không ghi gì.
 """
 import json, pathlib, re, sys
 
@@ -62,9 +64,14 @@ def doc_so_cai():
 
 
 if __name__ == "__main__":
-    tat_ca = doc_so_cai() if SO_CAI.exists() else {}
-    if not SO_CAI.exists():
-        print("không thấy sổ cái", SO_CAI)
+    if not SO_CAI.exists() and "--thu" not in sys.argv:
+        sys.exit(f"không thấy sổ cái {SO_CAI}, giữ nguyên {OUT.relative_to(R)}")
+    cu = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    moi_doc = doc_so_cai() if SO_CAI.exists() else {}
+    for so in sorted(set(cu) & set(moi_doc)):
+        if cu[so] != moi_doc[so]:
+            print(f"#{so}: {cu[so]['id']} ({cu[so]['loai']}) đổi thành {moi_doc[so]['id']} ({moi_doc[so]['loai']})")
+    tat_ca = {**cu, **moi_doc}
     for a in [x for x in sys.argv[1:] if re.match(r"\d+(?:\.\d+)?=[A-Za-z0-9_-]{11}(:dai|:short)?$", x)] if "--thu" in sys.argv else []:
         so, ma = a.split("=")
         ma, _, loai = ma.partition(":")
@@ -72,4 +79,4 @@ if __name__ == "__main__":
     xep = lambda so: [int(x) for x in so.split(".")]
     moi = {so: tat_ca[so] for so in sorted(tat_ca, key=xep)}
     OUT.write_text(json.dumps(moi, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"YouTube đã đăng: ghi {len(moi)} video vào {OUT.relative_to(R)}")
+    print(f"YouTube đã đăng: ghi {len(moi)} video vào {OUT.relative_to(R)} (thêm {len(set(moi) - set(cu))})")
