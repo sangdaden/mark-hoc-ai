@@ -16,7 +16,7 @@
   const S = EN ? {
     nghePH: "Your job or field", ngheNhan: "Not listed? Type your job, for example “hairdresser”, “accountant”, “shrimp farmer”.", xem: "See my path ›",
     chao2: "Who are you?",
-    chaoTrang: "Pick one and I'll line up a path and videos that fit you.", ngheKhac: "Data and tech fields, or type your own job", nghe: n => "Job “" + n + "”", cuaBan: t => "Your path: " + t, cuaBan2: "Pick up the steps and the videos you've ticked.",
+    chaoTrang: "Pick one and I'll line up a path and videos that fit you.", ngheKhac: "Data and tech fields, or type your own job", ngheKhacGon: "Other jobs, or type your own", loTrinhBan: "Your path", nghe: n => "Job “" + n + "”", cuaBan: t => "Your path: " + t, cuaBan2: "Pick up the steps and the videos you've ticked.",
     tiep: "Continue ›", doi: "Change my choice", raMat: d => "Out " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)) + ", " + d.slice(0, 4),
     lamTheo: "Walkthrough", sapRa: "Coming soon", danhDau: "Mark as watched", daXemSo: so => "Watched video " + so,
     buoc: "Step ", series: (t, n) => " · series " + t + ", " + n + " parts", choBan: "Your path", note: "Tick the box next to each video once you've watched it. Progress is saved in this browser.",
@@ -38,7 +38,7 @@
   } : {
     nghePH: "Nghề hoặc ngành của bạn", ngheNhan: "Nghề của bạn không có ở trên? Gõ vào đây, ví dụ “tiệm tóc”, “kế toán”, “nuôi tôm”.", xem: "Xem lộ trình ›",
     chao2: "Bạn là ai?",
-    chaoTrang: "Chọn một ô, mình đưa lộ trình và video hợp với bạn.", ngheKhac: "Ngành dữ liệu, công nghệ, hoặc gõ nghề của bạn", nghe: n => "Nghề “" + n + "”", cuaBan: t => "Lộ trình của bạn: " + t, cuaBan2: "Xem tiếp các bước và video đã đánh dấu.",
+    chaoTrang: "Chọn một ô, mình đưa lộ trình và video hợp với bạn.", ngheKhac: "Ngành dữ liệu, công nghệ, hoặc gõ nghề của bạn", ngheKhacGon: "Nghề khác, hoặc gõ nghề của bạn", loTrinhBan: "Lộ trình của bạn", nghe: n => "Nghề “" + n + "”", cuaBan: t => "Lộ trình của bạn: " + t, cuaBan2: "Xem tiếp các bước và video đã đánh dấu.",
     tiep: "Xem tiếp ›", doi: "Đổi lựa chọn", raMat: d => "Ra mắt " + d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4),
     lamTheo: "Bài làm theo", sapRa: "Sắp ra mắt", danhDau: "Đánh dấu đã xem", daXemSo: so => "Đã xem video " + so,
     buoc: "Bước ", series: (t, n) => " · series " + t + ", " + n + " phần", choBan: "Lộ trình cho bạn", note: "Bấm ô vuông cạnh mỗi video để đánh dấu đã xem. Tiến độ lưu ngay trên trình duyệt này.",
@@ -152,6 +152,13 @@
     them.className = "bla-them";
     them.innerHTML = "<summary>" + S.ngheKhac + "</summary>";
     dau.remove();
+    // Điện thoại: sáu nhóm đầu hiện sẵn, phần còn lại gập chung để khối này không đẩy bài học xuống quá xa
+    if (matchMedia("(max-width: 759px)").matches && dau.children.length > 6) {
+      const con = dau.cloneNode(false);
+      Array.from(dau.children).slice(6).forEach(x => con.appendChild(x));
+      them.firstElementChild.textContent = S.ngheKhacGon;
+      them.appendChild(con);
+    }
     while (tam.firstChild) them.appendChild(tam.firstChild);
     o.innerHTML = '<h3 id="ban-la-ai-h">' + S.chao2 + '</h3><p>' + S.chaoTrang + "</p>";
     o.append(dau, them);
@@ -162,15 +169,20 @@
     }
 
     // Đã chọn trước đó: hiện dải "Lộ trình của bạn", ô chọn chỉ mở lại khi bấm "Đổi lựa chọn"
-    const dai = document.getElementById("cua-ban");
+    const dai = document.getElementById("cua-ban"), nutNghe = document.getElementById("nut-nghe");
     if (dai && chon && (chon.nghe || D.nganh[chon.ai])) {
       const ten = chon.ai ? D.nganh[chon.ai].ngan : S.nghe(chon.nghe);
       dai.innerHTML = '<span class="cua-ban-text"><b>' + esc(S.cuaBan(ten)) + '</b><span>' + S.cuaBan2 + '</span></span>' +
         '<a class="btn btn-yt" href="' + linkChon(chon) + '">' + S.tiep + '</a><button type="button" class="btn" data-doi>' + S.doi + '</button>' +
         '<a class="btn" href="ban-tin.html">' + S.banTin + '</a>';
       dai.hidden = false;
+      if (nutNghe) { nutNghe.href = linkChon(chon); nutNghe.textContent = S.loTrinhBan; }
       dai.querySelector("[data-doi]").addEventListener("click", e => { o.hidden = false; e.currentTarget.hidden = true; const n = o.querySelector("button"); if (n) n.focus(); });
-    } else o.hidden = false;
+    } else {
+      o.hidden = false;
+      // Khối đã hiện thì nút trắng ở đầu trang cuộn xuống khối; chưa tải được dữ liệu thì nút vẫn mở trang lộ trình theo ngành
+      if (nutNghe) nutNghe.href = "#ban-la-ai";
+    }
   }
 
   // ===== Trang lộ trình =====

@@ -30,6 +30,11 @@
 /* chừa chỗ cho nút Hỏi Bit nổi ở góc phải */
 .san-nut { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding-right: 68px; }
 .san-nut .phu { display: none; }
+@media (max-width: 759px) {
+  .san-nut:not(.mot-nut) { grid-template-columns: 1fr 1fr; gap: 8px; padding-right: 0; }
+  .san-nut:not(.mot-nut) .nut { display: inline-flex; padding-inline: 4px; font-size: clamp(13.5px, 3.9vw, 16px); white-space: nowrap; }
+  .o-dau .bit-tl { opacity: 0; pointer-events: none; visibility: hidden; }
+}
 
 /* Bảng nút thang máy (UX vòng 2): điện thoại, máy tính bảng nhảy thẳng tới tầng cần. Máy tính đã có thanh trên cùng */
 .thang-may { position: relative; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 10px 2px; }
@@ -78,7 +83,7 @@
 .hoi-bit button { flex: none; padding: 0 20px; border: 0; border-left: 2px solid #0F172A; background: #FACC15; color: #0F172A; font: 700 16px var(--f-body); cursor: pointer; }
 
 /* "Bạn là ai?" (WM4): hàng nút như bảng chuông cửa */
-.ban-la-ai { margin-top: 6px; padding: 14px; background: var(--tuong2); border: 3px solid var(--muc); }
+.ban-la-ai { scroll-margin-top: 84px; padding: 14px; background: var(--tuong2); border: 3px solid var(--muc); }
 .ban-la-ai h3 { margin: 0; font: 400 21px/1.35 var(--f-to); color: #fff; }
 .ban-la-ai > p { margin: 2px 0 12px; color: #DBEAFE; font-size: 15px; }
 .toa-nha .ltn-nuts { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -91,6 +96,7 @@
 .bla-them[open] > summary::after { content: "–"; }
 .bla-them .ltn-gap { border: 0; padding: 0; margin: 0 0 12px; }
 .bla-them .ltn-gap > summary { color: #DBEAFE; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.bla-them .ltn-nuts { margin-bottom: 12px; }
 .bla-them .ltn-nghe { margin-top: 6px; }
 .bla-them .ltn-nghe label { color: #DBEAFE; }
 .bla-them .ltn-nghe input { background: #fff; color: #0F172A; border: 2px solid #0F172A; }
@@ -160,6 +166,7 @@
   .toa-nha .san .lead { max-width: 38vw; font-size: 17px; }
 }
 @media (min-width: 760px) and (max-width: 959px) { .san-nut .phu { display: none; } }
+@media (min-width: 1000px) { .toa-nha .ban-la-ai > .ltn-nuts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 900px) {
   .nha h2 { font-size: 30px; }
   .tang { padding: 28px 0 34px; }

@@ -13,6 +13,7 @@
     // Bài đang đọc dở hoặc bài kế (bai-viet.js ghi)
     const hocDo = () => { try { const d = JSON.parse(localStorage.getItem("mhai-hoc-do")); return d && /^\d+-[\w-]+\.html$/.test(d.tep) ? d : null; } catch (e) { return null; } };
     if (!nut) return;
+    const goc = nut.textContent;
     const xong = doc("mhai-lo-trinh"), con = [1, 2, 3, 4, 5, 6, 7].find(n => xong.indexOf(n) < 0);
     if (xong.length && con) { nut.href = "lo-trinh-7-ngay.html#ngay-" + con; nut.textContent = (EN ? "Continue day " : "Học tiếp ngày ") + con; }
     else if (hocDo()) {
@@ -22,6 +23,14 @@
       if (!!d.en === EN) { ten.textContent = d.ten; nut.append(ten); }
     }
     else if (xong.length || doc("mhai-da-xem").length) { nut.href = "hoc.html"; nut.textContent = EN ? "Pick the next lesson" : "Chọn bài tiếp theo"; }
+    // Điện thoại: người mới thấy hai nút cạnh nhau, người đang học giữ một nút dài (chữ nút có tên bài)
+    if (nut.textContent !== goc) nut.parentElement.classList.add("mot-nut");
+    // Bit nổi ở góc phải nhường chỗ cho nút thứ hai khi còn ở màn hình đầu (chỉ điện thoại, xem toa-nha.css)
+    else {
+      const xet = () => document.documentElement.classList.toggle("o-dau", scrollY < innerHeight * .5);
+      xet();
+      addEventListener("scroll", xet, { passive: true });
+    }
   });
   // Đếm cửa sổ nào được bấm (DO1), để sau 30 ngày biết tầng nào có người ghé
   addEventListener("click", e => {
