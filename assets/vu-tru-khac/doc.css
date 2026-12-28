@@ -47,6 +47,8 @@ header > * { position: relative; z-index: 1; grid-column: 1; }
 header .label, header .meta span { color: var(--bia-nhan); }
 header h1 { font-size: clamp(2rem, 5vw, 3rem); color: #FFF7ED; }
 header .sub { color: #FDE6C8; font-size: 1rem; }
+/* Hộp nhắc trên bìa có nền --paper nên chữ theo --ink, không theo chữ kem của bìa */
+header .invite { color: var(--ink); }
 /* Nhãn "Mark ở vũ trụ khác" của bài thừa vì thanh trên cùng đã có logo, lại làm đầu bài lệch (Sang 13/10): ẩn đi,
    dòng chủ đề thành dòng mở đầu có chấm hành tinh */
 header .draft { display: none; }

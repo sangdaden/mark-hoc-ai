@@ -475,9 +475,16 @@
   }
 
   // ---------- Điều khiển ----------
+  // Nhãn đọc màn hình có cả nhiệt độ đang chọn: "Đổi nhiệt độ: 1,0"
+  function ghiNhiet() {
+    var n = $("#ddc-nhiet"), chu = so(nhiet.toFixed(1));
+    n.textContent = "🌡 " + chu;
+    if (!n.dataset.nhan) n.dataset.nhan = n.getAttribute("aria-label");
+    n.setAttribute("aria-label", n.dataset.nhan + ": " + chu);
+  }
   function doiNhiet() {
     nhiet = NHIET[(NHIET.indexOf(nhiet) + 1) % NHIET.length];
-    $("#ddc-nhiet").textContent = "🌡 " + so(nhiet.toFixed(1));
+    ghiNhiet();
     if (L && trangThai === "choi" && !L.xong && L.cho <= 0) {
       thaCa(false);
       L.bao = {chu: nhiet < 0.8 ? N.nhietThap : nhiet > 1.2 ? N.nhietCao : N.nhietVua, t: 2.4, mau: nhiet > 1.2 ? "#FDBA74" : "#BFDBFE"};
@@ -520,7 +527,7 @@
       var bat = !$("#ddc").classList.contains("is-toan");
       daThoat = !bat; toanMan(bat); cv.focus({preventScroll: true});
     });
-    $("#ddc-nhiet").textContent = "🌡 " + so(nhiet.toFixed(1));
+    ghiNhiet();
     manDau();
     // Móc kiểm thử: chỉ bật khi URL có ?thu=1
     if (/[?&]thu=1/.test(location.search)) window.__ddc = {L: function () { return L; }, batDauMan: batDauMan, thaCau: thaCau, doiNhiet: doiNhiet, nhiet: function () { return nhiet; }, trangThai: function () { return trangThai; }, rong: function () { return rongNhin; }};
