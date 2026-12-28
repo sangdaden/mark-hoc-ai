@@ -21,7 +21,7 @@
     a.onload = function () {
       var xong = function (hinh) {
         H[ten] = hinh || a;
-        if (can && !--con) cv.classList.add("du");
+        if (can && !--con) { cv.classList.add("du"); napLeo(); }
         if (ten === "leo" && scrollY < 9) vay = performance.now();
         goi();
       };
@@ -182,7 +182,10 @@
 
   ["p0-chieu", "p1-chieu", "p2-chieu", "san-chieu", "goc-chieu", "mark-chao"].forEach(function (t) { nap(t, "", 1); });
   ["den", "bit-gio-tay", "p0-toi", "p1-toi", "p2-toi", "san-toi", "goc-toi", "sao"].forEach(function (t) { nap(t); });
-  nap("leo", "mark-leo-bac" + (nho ? "-nho" : ""));
+  /* Bộ khung leo bậc nặng nhất (điện thoại ~620 KB): đợi nền và Mark đứng yên hiện xong mới tải, khỏi giành mạng với chữ và ảnh đầu trang */
+  var daLeo = 0;
+  function napLeo() { if (!daLeo) { daLeo = 1; nap("leo", "mark-leo-bac" + (nho ? "-nho" : "")); } }
+  addEventListener("load", napLeo); addEventListener("scroll", napLeo, { passive: true, once: true });
   if (document.fonts && document.fonts.load) document.fonts.load("56px Anton", "123").then(goi, goi);
   /* người đã học dở: nút cuối cảnh đi theo nút đầu trang (trang-chu.js đổi) */
   addEventListener("load", function () {
