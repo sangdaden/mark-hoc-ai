@@ -1,8 +1,8 @@
 // "Vừa xem video?": người tới từ mạng xã hội (hoặc link có utm_source / ?v=số) thấy ngay lối vào bài học của video vừa xem.
 // Link trong bình luận đầu: markhocai.com/?v=64 mở thẳng bài của video #64. Tách từ app.js ngày 27/12/2026 để trang chủ mới (toa nha) và hoc.html dùng chung.
-// Danh sách video (videos.json) chỉ tải khi có số video cần tra.
+// Danh sách video (videos.json) chỉ tải khi có số video cần tra. Bài làm từ video mới (#400 trở lên) không có trong đó mà nằm ở vua-xem.json.
 // 28/12/2026 (số liệu Umami 14/10–28/12): popup mở 340 lần, chỉ 16 lần có người gõ số. Nay mở đầu bằng 3 bài mới nhất có ảnh để bấm
-// (data/vua-xem.json, scripts/tao_video_moi.py ghi), ô gõ số xuống dưới, ba thẻ trò chơi gom thành một hàng nút.
+// (3 bài đầu của data/vua-xem.json, scripts/tao_video_moi.py ghi), ô gõ số xuống dưới, ba thẻ trò chơi gom thành một hàng nút.
 (async function () {
   const EN = document.documentElement.lang === "en";
   const goc = EN ? "../" : "";
@@ -27,12 +27,16 @@
   const ic = n => '<svg class="ic" aria-hidden="true"><use href="' + goc + 'assets/icons.svg#i-' + n + '"/></svg>';
   const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const load = ten => fetch(goc + "data/" + ten + ".json", { cache: "no-cache" }).then(r => r.json());
-  let bySo = null, kenh = {};
+  let bySo = null, kenh = {}, soLon = 0, henMoi = null;
+  const taiMoi = () => henMoi || (henMoi = load("vua-xem").then(d => d[EN ? "en" : "vi"] || []).catch(() => []));
   const taiVideo = async () => {
     if (bySo) return bySo;
-    const [videos, k, videosEn] = await Promise.all([load("videos"), load("kenh").catch(() => ({})), EN ? load("en/videos").catch(() => ({})) : {}]);
+    const [videos, k, videosEn, moi] = await Promise.all([load("videos"), load("kenh").catch(() => ({})), EN ? load("en/videos").catch(() => ({})) : {}, taiMoi()]);
     kenh = k; const bang = {};
     videos.forEach(v => { bang[v.so] = Object.assign({}, v, videosEn[v.so] || {}); });
+    // Tính trước khi thêm bài từ video mới: #485 chưa có bài thì vẫn phải sang trang Video mới, dù #487 đã có bài
+    soLon = Math.max(...Object.keys(bang).map(Number));
+    moi.forEach(m => { bang[m.so] = m; });
     return (bySo = bang);
   };
   const baiLink = v => "bai/" + String(v.so).padStart(2, "0") + "-" + v.slug + ".html";
@@ -46,9 +50,9 @@
   let anVx = false;
   try { anVx = sessionStorage.getItem("mhai-an-vua-xem") === "1"; } catch (e) {}
   if (!anVx && !document.querySelector("dialog[open]")) {
-    const moi = await load("vua-xem").then(d => d[EN ? "en" : "vi"] || []).catch(() => []);
+    const moi = (await taiMoi()).filter(m => m.anh).slice(0, 3);
     if (document.querySelector("dialog[open]")) return;
-    const theBai = m => '<li><a class="vx-the" href="' + esc(m.bai) + '" data-vx="bam-video" data-so="' + m.so + '"><img src="' + goc + esc(m.anh) + '" alt="" width="480" height="270" decoding="async"><span><small>#' + m.so + "</small><b>" + esc(m.ten) + "</b></span></a></li>";
+    const theBai = m => '<li><a class="vx-the" href="' + esc(baiLink(m)) + '" data-vx="bam-video" data-so="' + m.so + '"><img src="' + goc + esc(m.anh) + '" alt="" width="480" height="270" decoding="async"><span><small>#' + m.so + "</small><b>" + esc(m.ten) + "</b></span></a></li>";
     const vx = document.createElement("dialog");
     vx.className = "chao-hop vx-hop";
     vx.setAttribute("aria-labelledby", "vx-ten");
@@ -69,14 +73,14 @@
     const moSo = async so => {
       await taiVideo();
       if (bySo[so]) {
+        an();
         if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "go-so", so: String(so), nguon: nguon || "khac" });
         location.href = baiLink(bySo[so]);
       } else baoKhong(so);
     };
     // L4 (audit 10/12/2026): số lớn hơn mọi bài đang có là video mới của kênh (#400 trở lên): chỉ sang trang Video mới trên kênh (VK1, video-moi.html#v-N) thay vì báo cụt
-    const soLon = () => Math.max(...Object.keys(bySo).map(Number));
     const baoKhong = so => {
-      if (so > soLon() && kenh.youtube) {
+      if (so > soLon && kenh.youtube) {
         bao.innerHTML = esc(S.vxMoi(so)) + ' <a href="video-moi.html#v-' + so + '">' + S.vxXemKenh + "</a>";
         if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "so-moi", so: String(so), nguon: nguon || "khac" });
       } else bao.textContent = S.vxKhong(so);
@@ -91,7 +95,10 @@
       const l = e.target.closest("[data-vx]");
       if (l && window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: l.dataset.vx, so: l.dataset.so || "", nguon: nguon || "khac" });
       if (e.target === vx || e.target.closest(".vx-dong, .vx-xem-trang")) dong();
+      else if (e.target.closest("a")) an(); // đã chọn một lối đi: bấm Back về đây thì không hỏi lại
     });
+    // Back có thể trả lại nguyên trang cũ đang mở popup (bfcache)
+    addEventListener("pageshow", e => { if (e.persisted && vx.open) dong(); });
     vx.addEventListener("cancel", an);
     vx.showModal();
     vx.querySelector("#vx-ten").focus({ preventScroll: true });
