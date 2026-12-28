@@ -1,3 +1,4 @@
+/* Màu, bo góc, cỡ chữ, bậc nút của trang Mark Học AI: xem BẢNG TOKEN gần cuối file. Bảng :root ngay dưới đây chỉ còn là nền cho trang Vũ Trụ Khác và các khối cũ. */
 /* Bố cục: hero chữ bên trái + thẻ "khung video" bên phải; danh mục video nhóm theo series, mỗi dòng là một video đánh số. */
 /* UX12 (10/12/2026, skill design-system) bước 1: bộ biến chung. Cỡ chữ gom về số nguyên (bỏ các cỡ lẻ .5 px),
    bo góc bỏ các số lẻ gần nhau (24 còn 16 kiểu). Trang mới và nút mới dùng các biến này thay vì tự đặt số. Bước 2 (gom 19 kiểu nút còn 3) cần Sang duyệt hình trước. */
@@ -3730,3 +3731,312 @@ body.toa-nha .foot-band { box-shadow: none; margin-top: 0; }
 .sc-choi .ic { width: 15px; height: 15px; }
 .vach-doc { position: fixed; inset: 0 0 auto; z-index: 60; height: 5px; background: #FACC15; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
 @media print { .vach-doc { display: none; } }
+
+/* ===== Bộ component chung "Bậc thang trên mái" (Sang 28/12/2026: "các component còn lại của toàn bộ web tui vẫn không thấy ổn") =====
+   Lấy màu và khối từ cảnh sân thượng đầu trang chủ: trời chiều tím xanh, đèn vàng, ba bậc 1-2-3 có mặt trên sáng và mặt đứng sậm.
+   Luật: khối nào BẤM ĐƯỢC thì có mặt đứng ở dưới như một bậc, bấm thì lún xuống. Khối chỉ để đọc thì phẳng, không viền.
+   Tên mục nằm thẳng trên nền dùng Anton; tên thẻ, chữ trong thẻ dùng Be Vietnam Pro và Inter. Không còn chữ máy tính (JetBrains Mono) làm nhãn. */
+/* ===== BẢNG TOKEN (28/12/2026, Sang: "nhớ cẩn thận design token nhé") =====
+   Mọi màu, cỡ chữ, bo góc, độ cao bậc của trang Mark Học AI đọc từ bảng này. Muốn đổi màu thì đổi Ở ĐÂY, không viết mã màu vào từng khối.
+   scripts/kiem_token.py (chạy trong CI) báo đỏ khi phần component bên dưới có mã màu viết cứng, gọi token chưa khai, hoặc hai bảng tối lệch nhau.
+   Màu gốc theo bảng "Trời xanh" của thương hiệu. Không có màu tím cho nút (Sang 28/12). Cỡ chữ --fs-*, bo góc --r-* chung nằm ở đầu file.
+   Trang Vũ Trụ Khác (.vtk-trang) giữ bảng riêng nên không nhận bảng này. */
+
+/* 1. Không đổi theo nền sáng, tối */
+html:root:not(:has(.vtk-trang)) {
+  /* nút: vàng = việc chính, đỏ = chỉ YouTube, trắng = nút trên nền đậm */
+  --yellow: #FACC15; --yellow-re: #FFDD4A; --yellow-canh: #B97A00; --yt: #C81E1E; --yt-re: #DC2626; --yt-canh: #7F1010; --nut-sang: #FFFFFF;
+  /* chữ trên nền không đổi: --chu-dam trên vàng và trắng, --chu-sang trên nền đậm */
+  --chu-dam: #0F172A; --chu-sang: #FFFFFF; --chu-sang-phu: #DBEAFE; --den: #000000;
+  /* nền đậm: khối nổi bật, dải đầu trang, chân trang */
+  --nen-dam: #1E3A8A; --nen-dam-canh: #0C1E42; --dai: #172E70; --chan: #0C1E42; --canh-tren-dai: #93C5FD; --tuong: #1E3A8A;
+  /* trả lời đúng, sai */
+  --dung-nen: #D3F2E1; --dung-chu: #0B4A32; --dung-canh: #2F9E6E; --sai-nen: #FBDDE0; --sai-chu: #7F1D2B; --sai-canh: #D9485B;
+  /* màu của từng khu (vùng học, ngày, nghề, kệ từ), chữ trắng đọc được trên cả bảy màu */
+  --khu-1: #1D4ED8; --khu-2: #0E6F66; --khu-3: #B92748; --khu-4: #8A5A00; --khu-5: #0B6A94; --khu-6: #2F7420; --khu-7: #B2442A;
+  /* bậc: mặt đứng dưới khối bấm được. nhỏ < nút < thẻ < khi rê chuột; lun = khi đang bấm; go = gờ dưới dải đầu trang */
+  --bac-lun: 1px; --bac-nho: 3px; --bac: 4px; --bac-the: 5px; --bac-noi: 7px; --go: 8px; --nhanh: .12s;
+  /* thêm vào thang cỡ chữ và bo góc ở đầu file */
+  --r-nut: 12px; --fs-nut: 15px; --fs-bai: 24px; --fs-the-lon: clamp(20px, 2vw, 25px); --fs-muc: clamp(26px, 2.6vw, 34px); --fs-to: clamp(34px, 4.4vw, 56px);
+  --f-mono: "Inter", system-ui, sans-serif; --f-ma: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+
+/* 2. Nền sáng */
+html:root:not(:has(.vtk-trang)) { --bg: #E0F2FE; --bg2: #EFF6FF; --panel: #FFFFFF; --edge: #BFDBFE; --ink: #0F172A; --muted: #475569; --blue: #1D4ED8; --blue-chu: #1D4ED8;
+  --o: #DBEAFE; --o2: #BFDBFE; --canh: #A8C5F0; --canh-manh: #5F7FB3; --chon: #1D4ED8; --chon-canh: #1E3A8A; --chon-chu: #FFFFFF;
+  --muc: #1E3A8A; --nep: #60A5FA; --giay: var(--bg); --grad: linear-gradient(#1E3A8A, #1E3A8A); --khu-pha: 0%; --khu-dam: 11%; color-scheme: light; }
+
+/* 3. Nền tối: hai khối dưới phải giống hệt nhau (một theo máy, một theo nút đổi nền) */
+@media (prefers-color-scheme: dark) { html:root:not(:has(.vtk-trang)):not([data-theme="light"]) { --bg: #0B1836; --bg2: #11214A; --panel: #162A5C; --edge: #2F4A86; --ink: #F1F6FF; --muted: #B8CAE8; --blue: #93C5FD; --blue-chu: #93C5FD;
+  --o: #1F3A78; --o2: #294A94; --canh: #050D22; --canh-manh: #7C9BD0; --chon: #FACC15; --chon-canh: #B97A00; --chon-chu: #0F172A;
+  --muc: #2F4A86; --nep: #3B5B9A; --giay: var(--bg); --grad: linear-gradient(#93C5FD, #93C5FD); --on: #0B1836; --khu-pha: 58%; --khu-dam: 34%; color-scheme: dark; } }
+html:root:not(:has(.vtk-trang))[data-theme="dark"] { --bg: #0B1836; --bg2: #11214A; --panel: #162A5C; --edge: #2F4A86; --ink: #F1F6FF; --muted: #B8CAE8; --blue: #93C5FD; --blue-chu: #93C5FD;
+  --o: #1F3A78; --o2: #294A94; --canh: #050D22; --canh-manh: #7C9BD0; --chon: #FACC15; --chon-canh: #B97A00; --chon-chu: #0F172A;
+  --muc: #2F4A86; --nep: #3B5B9A; --giay: var(--bg); --grad: linear-gradient(#93C5FD, #93C5FD); --on: #0B1836; --khu-pha: 58%; --khu-dam: 34%; color-scheme: dark; }
+
+/* 4. Tường trang chủ: nối với cảnh hoàng hôn ở đầu trang */
+html:root:not(:has(.vtk-trang)) body.toa-nha { --tuong: #2F2C78; --tuong2: #24235F; --nep: #6C63C0; --bien: #FFFFFF; --bien-chu: var(--chu-dam); --bien-phu: #475569; --giay: #FFFFFF; --tiem: var(--bg);
+  --tuong-nen: linear-gradient(#24235F, #37317F 38%, #4C3A8C 70%, #6B4590); --tuong-o: #24235F; --tuong-canh: #14143F; --tuong-san: #1B1A4A;
+  --tuong-hoc: linear-gradient(#24235F, #35317F 40%); --tuong-thu: #6A2C66; --tuong-thu-canh: #3E173B; --tuong-tra: #175A75; --tuong-tra-canh: #0B3547; --tuong-tin: #4B2F8F; --tuong-tin-canh: #2A1759; }
+/* ===== HẾT BẢNG TOKEN ===== */
+
+html:root:not(:has(.vtk-trang)) :is(code, pre, kbd, samp, .gh-lenh pre) { font-family: var(--f-ma); }
+html:root:not(:has(.vtk-trang)) body { background: var(--bg); }
+
+/* ---------- Đầu trang, chân trang ---------- */
+html:root:not(:has(.vtk-trang)) .band { background: var(--dai); border-bottom: 0; box-shadow: 0 var(--go) 0 var(--nep); margin-bottom: 8px; }
+html:root:not(:has(.vtk-trang)) body:not(.toa-nha):not(.vtk-trang) .band::before { background: linear-gradient(90deg, color-mix(in srgb, var(--dai) 96%, transparent), color-mix(in srgb, var(--dai) 84%, transparent) 48%, color-mix(in srgb, var(--dai) 25%, transparent) 84%), url(assets/anh/nha/dai-pho.webp) 60% 100% / cover no-repeat; }
+@media (max-width: 1000px) { html:root:not(:has(.vtk-trang)) body:not(.toa-nha):not(.vtk-trang) .band::before { background: linear-gradient(color-mix(in srgb, var(--dai) 95%, transparent), color-mix(in srgb, var(--dai) 80%, transparent) 60%, color-mix(in srgb, var(--dai) 55%, transparent)), url(assets/anh/nha/dai-pho.webp) 78% 100% / cover no-repeat; } }
+html:root:not(:has(.vtk-trang)) .band > .top.ghim, html:root:not(:has(.vtk-trang)) .band > .top.ghim::before { background: var(--dai); }
+html:root:not(:has(.vtk-trang)) .foot-band { background: var(--chan); border-top: 0; box-shadow: 0 calc(-1 * var(--go)) 0 var(--nep); margin-top: 8px; }
+html:root:not(:has(.vtk-trang)) body.toa-nha .foot-band { box-shadow: none; margin-top: 0; }
+html:root:not(:has(.vtk-trang)) .band .eyebrow { font: 600 var(--fs-than)/1.4 var(--f-body); letter-spacing: 0; text-transform: none; }
+html:root:not(:has(.vtk-trang)) .band .page-head h1 { letter-spacing: .005em; }
+html:root:not(:has(.vtk-trang)) .band .head-canh, html:root:not(:has(.vtk-trang)) .band .hl-canh .head-canh { border: 0; outline: 0; border-radius: var(--r-lon); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
+html:root:not(:has(.vtk-trang)) .hl-canh.co-loi .hl-canh-loi { border: 0; border-radius: var(--r-vua); background: var(--nut-sang); color: var(--chu-dam); margin-top: 14px; }
+html:root:not(:has(.vtk-trang)) .band :is(.head-art.sp-bia, .book-cover img) { border: 0; outline: 0; border-radius: var(--r-nho); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
+
+/* ---------- Tên mục ---------- */
+html:root:not(:has(.vtk-trang)) main * { text-transform: none; }
+html:root:not(:has(.vtk-trang)) main :is(.eyebrow, .at-nhan, .region-num, .step-when, .q-num, .day-h, .kt-nhom, .cc-tt, .gh-lenh-nhan, .ben-h, .bn-nhan, .td-o-nhan, .hbai-nhan, .on-nhan, .hd-so, .th-van-nhan, .bb-meta dt, .bb-thu-eyebrow, .gm-nhan, .dt-kho-h, .nc-tien, .tl-nhan, .tl-kq-nhan, .tl-ct-nhan, .tdai-nhan, .try-label, .pl-de-dau, .foot-nghe-h, .toc-h) { letter-spacing: 0; }
+html:root:not(:has(.vtk-trang)) main :is(.eyebrow, .region-num, .tl-nhan, .bn-nhan, .at-nhan, .gm-nhan, .bb-thu-eyebrow, .hbai-nhan, .tdai-nhan, .try-label, .step-when, .kt-nhom) {
+  display: block; width: fit-content; margin: 0 0 4px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--blue); font: 600 var(--fs-nut)/1.4 var(--f-body); }
+html:root:not(:has(.vtk-trang)) main :is(.book-sec, .catalog-head, .vm-nhom, .gth-nhom, .gm-ke-khoi, .nc-khoi, .hd-tieu-de, .cc-nhom, .tdai-ke-dau, .kt-bo-dau, .ltn-chon-wrap, .hl-cuoi, .catalog) > h2,
+html:root:not(:has(.vtk-trang)) main > section:not([class]) > h2, html:root:not(:has(.vtk-trang)) main .catalog-head h2 { display: block; width: auto; margin: 0; padding: 0; background: none; color: var(--ink); font: 400 var(--fs-muc)/1.3 var(--f-to); letter-spacing: .01em; text-wrap: balance; }
+html:root:not(:has(.vtk-trang)) main .post h2 { font: 800 var(--fs-bai)/1.35 var(--f-display); text-wrap: balance; }
+
+/* ---------- Khối để đọc: phẳng, không viền ---------- */
+html:root:not(:has(.vtk-trang)) main :is(.tl-khoi, .bn-ngan, .bn-tram, .rules, .pdf-card, .stat, .way, .sp-the, .cc-ten-wrap, .cc-tao, .cc-the, .dv-goi, .tdai-hoi, .tdai-nay, .feat, .post, .ag-nut, .ag-tram,
+  .bb-the-bai, .bd-tranh, .bd-the, .bt-o, .bt-khoi, .bl-bo, .hl-can-cu, .hl-tiet, .hl-cuoi, .tv-phan, .cl-soat-the, .cl-chon, .cg-vai, .cg-mk, .dk-chat, .dx-lien, .dv-mau, .di-khu, .dt-kho, .lu-do, .lu-ban, .lu-the, .lu-rut, .lu-thu,
+  .hs-the, .region, .path, .an-toan, .kg-the, .fmt, .l4-xep, .l4-tuan, .lt-nhac, .day, .cert, .mt-khu, .chap, .gh-lenh, .tg-phan, .tg-rut, .tg-thu, .q, .kham-pha, .hbai-doan, .hbai-kiem, .hbai-bit, .try, .day-task, .ld-dem, .hl-so) {
+  border: 0; border-radius: var(--r-lon); background: var(--panel); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main :is(.gm-noi, .cl-khung) { border: 0; border-radius: var(--r-lon); background: var(--nen-dam); box-shadow: none; }
+/* khối con nằm trong khối trắng */
+html:root:not(:has(.vtk-trang)) main :is(.post, .tl-khoi, .bn-tram, .day, .hs-the, .bt-khoi) :is(.hbai-doan, .hbai-kiem, .hbai-bit, .try, .gh-lenh, .day-task, .hl-so, .hl-hoi, .cm-them, .th-bit, .tl-lu, .tv-hs, .tv-o, .bn-nap, .cm-manh, .hs-nl-o, .bn-cau, .kit-note, .td-co-ich, .l4-xep),
+html:root:not(:has(.vtk-trang)) main :is(.hl-hoi, .cm-them, .th-bit, .tl-lu, .tv-hs, .tv-o, .bn-nap, .cm-manh, .hs-nl-o, .kit-note, .nv-loi, .hbai-bit) { border: 0; border-radius: var(--r-vua); background: var(--bg2); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main .path { background: none; padding-inline: 0; }
+html:root:not(:has(.vtk-trang)) main :is(.chia-se, .post-end, .hbai-noi) { border: 0; border-top: 1.5px solid var(--edge); }
+
+/* ---------- Khối bấm được: một bậc thang ---------- */
+html:root:not(:has(.vtk-trang)) body :is(.series-card, .gm-the, .gm-sang, .gth-nghe, .gth-the, .gth-game, .kt-the, .ld-vid, .next-step, .ntk, .nv-the, .ben-choi, .at-the, .hl-the, a.tl-do, .tl-buoc-the, .tl-the, .tl-th, .path-course, .hs-tiep-the, .day-game, .ltn-nut, .l4-chon-nut, .cl-the, .th-tile, .hbai-nut, .day-opt, .bt-lai a, .nc-the),
+html:root:not(:has(.vtk-trang)) main :is(.vm-dong, .tdai-the, .bt-cac-so-the) > a:first-child {
+  border: 0; border-radius: var(--r-vua); background: var(--panel); color: var(--ink); box-shadow: 0 var(--bac) 0 var(--canh); transition: transform var(--nhanh) ease, box-shadow var(--nhanh) ease, background-color var(--nhanh) ease; }
+html:root:not(:has(.vtk-trang)) main :is(.tl-khoi, .bn-tram, .post, .day, .hs-the, .bt-khoi, .l4-xep, .hbai-doan, .hbai-kiem, .cl-chon, .an-toan, .ltn-chon-wrap) :is(.at-the, .hl-the, a.tl-do, .tl-buoc-the, .tl-the, .tl-th, .ltn-nut, .l4-chon-nut, .cl-the, .th-tile, .hbai-nut, .day-opt, .hs-tiep-the) { background: var(--o); }
+html:root:not(:has(.vtk-trang)) body :is(.series-card, .gm-the, .gth-the, .gth-nghe, .kt-the, .ld-vid, .ntk) { overflow: hidden; }
+@media (hover: hover) {
+  html:root:not(:has(.vtk-trang)) body :is(.series-card, .gm-the, .gm-sang, .gth-nghe, .gth-the, .kt-the, .ld-vid, .next-step, .ntk, .nv-the, .ben-choi, .at-the, .hl-the, a.tl-do, .tl-buoc-the, .tl-the, .tl-th, .path-course, .hs-tiep-the, .day-game, .ltn-nut, .l4-chon-nut, .cl-the, .th-tile, .hbai-nut, .day-opt):hover:not(:disabled),
+  html:root:not(:has(.vtk-trang)) main :is(.vm-dong, .tdai-the) > a:first-child:hover { transform: translateY(-2px); box-shadow: 0 var(--bac-noi) 0 var(--yellow); }
+}
+html:root:not(:has(.vtk-trang)) body :is(.series-card, .gm-the, .gm-sang, .gth-nghe, .gth-the, .kt-the, .ld-vid, .next-step, .ntk, .nv-the, .ben-choi, .at-the, .hl-the, a.tl-do, .tl-buoc-the, .tl-the, .tl-th, .path-course, .hs-tiep-the, .day-game, .ltn-nut, .l4-chon-nut, .cl-the, .th-tile, .hbai-nut, .day-opt):active,
+html:root:not(:has(.vtk-trang)) main :is(.vm-dong, .tdai-the) > a:first-child:active { transform: translateY(3px); box-shadow: 0 var(--bac-lun) 0 var(--canh); }
+html:root:not(:has(.vtk-trang)) main .gth-game { background: var(--nen-dam); color: var(--chu-sang); box-shadow: 0 var(--bac) 0 var(--nen-dam-canh); }
+/* đang chọn */
+html:root:not(:has(.vtk-trang)) body main :is(.th-tile, .hbai-nut, .l4-chon-nut, .ltn-nut, .tl-th, .day-opt, .cl-the):is([aria-pressed="true"], [aria-checked="true"], .is-chon, .is-on, .chon) { background: var(--chon); color: var(--chon-chu); box-shadow: 0 var(--bac) 0 var(--chon-canh); }
+
+/* ---------- Nút: vàng cho việc chính, trắng cho việc phụ, đỏ chỉ cho YouTube ---------- */
+html:root:not(:has(.vtk-trang)) :is(.btn, a.nut-dk, .bn-nut, .xem-them, .toa-nha .nut, .nav-start, .region-pick-nut, .lt-nhac-lich, .day-game-nut),
+html:root:not(:has(.vtk-trang)) body .band .top-links a.nav-start, html:root:not(:has(.vtk-trang)) body .top-tools a.nut-dk.nut-dk-dau {
+  border: 0; border-radius: var(--r-nut); font-family: var(--f-display); font-weight: 700; letter-spacing: 0; text-transform: none; text-decoration: none; }
+html:root:not(:has(.vtk-trang)) :is(.btn, a.nut-dk.btn, .bn-nut, .toa-nha .nut) { min-height: 46px; padding: 10px 18px; font-size: var(--fs-than); line-height: 1.3; background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--canh), 0 var(--bac) 0 var(--canh); transition: transform var(--nhanh) ease, box-shadow var(--nhanh) ease, background-color var(--nhanh) ease; }
+html:root:not(:has(.vtk-trang)) :is(.btn, a.nut-dk.btn, .bn-nut, .toa-nha .nut):hover { background: var(--bg2); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) :is(.btn, a.nut-dk, .bn-nut, .toa-nha .nut):not(:disabled):active { transform: translateY(3px); box-shadow: 0 var(--bac-lun) 0 var(--canh); }
+html:root:not(:has(.vtk-trang)) :is(.btn.btn-yt, .btn.btn-chinh, .hd-nut.hd-chinh, .band .btn.btn-yt, .toa-nha .nut:not(.phu), .hb-form button, .hoi-bit button, .nav-start, .day-game-nut),
+html:root:not(:has(.vtk-trang)) body .band .top-links a.nav-start { background: var(--yellow); color: var(--chu-dam); box-shadow: 0 var(--bac) 0 var(--yellow-canh); }
+html:root:not(:has(.vtk-trang)) :is(.btn.btn-yt, .btn.btn-chinh, .toa-nha .nut:not(.phu), .hb-form button, .hoi-bit button, .nav-start):hover { background: var(--yellow-re); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) :is(a.nut-dk, a.nut-dk.btn), html:root:not(:has(.vtk-trang)) body .top-tools a.nut-dk.nut-dk-dau { background: var(--yt); color: var(--chu-sang); box-shadow: 0 var(--bac) 0 var(--yt-canh); }
+html:root:not(:has(.vtk-trang)) :is(a.nut-dk, a.nut-dk.btn):hover { background: var(--yt-re); color: var(--chu-sang); }
+html:root:not(:has(.vtk-trang)) .band .btn:not(.btn-yt):not(.nut-dk) { background: var(--nut-sang); color: var(--chu-dam); box-shadow: 0 var(--bac) 0 var(--canh-tren-dai); }
+html:root:not(:has(.vtk-trang)) :is(.btn, .bn-nut):disabled { opacity: 1; background: var(--edge); color: var(--muted); box-shadow: none; }
+
+/* ---------- Nút nhỏ để lọc, chọn, gợi ý ---------- */
+html:root:not(:has(.vtk-trang)) main :is(.chip, .nc-chip, .tl-loc-nut, .hbai-chip, .hd-mo, .lt-nut, .l4-nghe, .tdai-het, .ntl, .th-lien-v, .th-lien-n, .day-thu-c),
+html:root:not(:has(.vtk-trang)) main :is(.hb-goi-y, .td-co-ich) button, html:root:not(:has(.vtk-trang)) main :is(.vm-nhay, .bt-cac-so) a:not(:has(img)) {
+  border: 0; border-radius: var(--r-nut); min-height: 40px; background: var(--panel); color: var(--ink); font: 600 var(--fs-nut)/1.3 var(--f-body); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main :is(.tl-khoi, .bn-tram, .post, .day, .hs-the, .bt-khoi, .region, .tdai-hoi, .cc-tao, .hbai-doan, .hbai-kiem) :is(.chip, .nc-chip, .tl-loc-nut, .hbai-chip, .hd-mo, .lt-nut, .l4-nghe, .th-lien-v, .th-lien-n, .day-thu-c, .hb-goi-y button, .td-co-ich button, a.nho),
+html:root:not(:has(.vtk-trang)) main :is(.hb-goi-y, .td-co-ich) button, html:root:not(:has(.vtk-trang)) main .region a:not(:has(img)) { border: 0; border-radius: var(--r-nut); min-height: 40px; background: var(--o); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) main :is(.chip, .nc-chip, .tl-loc-nut, .hbai-chip, .hd-mo, .lt-nut, .l4-nghe, .tdai-het, .ntl, .th-lien-v, .th-lien-n, .day-thu-c):hover,
+html:root:not(:has(.vtk-trang)) main :is(.hb-goi-y, .td-co-ich) button:hover, html:root:not(:has(.vtk-trang)) main :is(.vm-nhay, .bt-cac-so) a:not(:has(img)):hover { background: var(--o2); }
+html:root:not(:has(.vtk-trang)) main :is(.chip, .nc-chip, .tl-loc-nut, .hbai-chip, .l4-nghe, .lt-nut, .bt-cac-so a):is([aria-pressed="true"], [aria-selected="true"], [aria-current], .is-on, .is-chon, .on, .chon) { background: var(--chon); color: var(--chon-chu); }
+html:root:not(:has(.vtk-trang)) main :is(.chip, .nc-chip, .tl-loc-nut, .hbai-chip, .lt-nut):is([aria-pressed="true"], [aria-selected="true"], .is-on, .is-chon, .on, .chon) :is(small, b, span) { color: inherit; background: none; }
+
+html:root:not(:has(.vtk-trang)) main .region a:not(:has(img)):hover, html:root:not(:has(.vtk-trang)) main :is(.hb-goi-y, .td-co-ich) button:hover { background: var(--o2); }
+
+/* ---------- Ô nhập ---------- */
+html:root:not(:has(.vtk-trang)) main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { border: 2px solid var(--canh-manh); border-radius: var(--r-nut); background: var(--panel); color: var(--ink); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main .hoi-bit input { border: 0; border-radius: 0; }
+html:root:not(:has(.vtk-trang)) :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 5px var(--chon); }
+
+/* ---------- Ô biểu tượng, số thứ tự, nhãn nhỏ ---------- */
+html:root:not(:has(.vtk-trang)) main :is(.region-emoji, .feat-ic, .bt-so, .num, .opt-k, .tl-th-ic, .tl-do-ic, .hbai-chu, .way-no, .chap-no, .day-num, .l4-so, .tv-so, .bn-so, .cl-soat-so) { border: 0; border-radius: var(--r-nut); background: var(--o); color: var(--ink); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main :is(.way-no, .chap-no, .cl-soat-so, .l4-so) { background: var(--yellow); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) main :is(.region-pick, .soon, .dv-nhan, .tl-sap-nhan, .gm-chip, .bb-nhan, .hl-the-chu small, .tv-dau-moc, .icv) { border-radius: var(--r-nho); letter-spacing: 0; }
+
+/* ---------- Khoảng cách và chỗ riêng của từng trang ---------- */
+html:root:not(:has(.vtk-trang)) main :is(.gth-nhom, .gm-ke-khoi, .vm-nhom, .cc-nhom, .nc-khoi, .kt-bo-dau, .ltn-chon-wrap) > h2 { margin: 0 0 16px; }
+html:root:not(:has(.vtk-trang)) main .kt-bo-dau { margin-bottom: 14px; } html:root:not(:has(.vtk-trang)) main .kt-nhom:not(:first-child) { margin-top: 22px; } html:root:not(:has(.vtk-trang)) main .kt-nhom { margin-bottom: 10px; }
+html:root:not(:has(.vtk-trang)) main .post .sec-chip, html:root:not(:has(.vtk-trang)) .post :is(.hbai-doan, .hbai-kiem) + .sec-chip { display: none; }
+html:root:not(:has(.vtk-trang)) main .post section > h2 { margin-top: 28px; }
+html:root:not(:has(.vtk-trang)) main :is(.hbai-doan, .hbai-kiem, .try) { padding: 20px; }
+html:root:not(:has(.vtk-trang)) main :is(.hbai-doan, .hbai-kiem) .hbai-nut { margin-block: 5px 9px; } html:root:not(:has(.vtk-trang)) main .hbai-doan > p:last-child { margin-top: 14px; }
+html:root:not(:has(.vtk-trang)) main .regions .rg-bia { width: 100%; } html:root:not(:has(.vtk-trang)) main .regions .rg-bia img { width: 100%; object-fit: cover; }
+html:root:not(:has(.vtk-trang)) main .gth-the .ct-hinh { height: 132px; min-height: 0; overflow: hidden; border-radius: var(--r-nut); }
+html:root:not(:has(.vtk-trang)) main .td-co-ich { background: none; padding: 14px 0 0; border-top: 1.5px solid var(--edge); border-radius: 0; }
+html:root:not(:has(.vtk-trang)) main .gm-noi :is(.gm-nhan, .eyebrow) { color: var(--yellow); } html:root:not(:has(.vtk-trang)) main .gm-noi .gm-canh { border: 0; outline: 0; border-radius: var(--r-vua); }
+html:root:not(:has(.vtk-trang)) main .gm-noi h2 { font: 400 var(--fs-to)/1.2 var(--f-to); }
+html:root:not(:has(.vtk-trang)) main :is(.gm-nut, .path-course em, .day-game-nut) { border: 0; border-radius: var(--r-nut); padding: 9px 16px; background: var(--yellow); color: var(--chu-dam); font: 700 var(--fs-nut)/1.2 var(--f-display); box-shadow: 0 var(--bac-nho) 0 var(--yellow-canh); }
+html:root:not(:has(.vtk-trang)) main .bn-nut { border: 0; border-radius: var(--r-nut); background: var(--o); color: var(--ink); box-shadow: none; }
+html:root:not(:has(.vtk-trang)) main .bn-nut:hover:not(:disabled) { background: var(--o2); }
+html:root:not(:has(.vtk-trang)) main .bn-nut:is([aria-current="true"], [aria-pressed="true"], [aria-selected="true"], .is-on, .is-chon) { background: var(--chon); color: var(--chon-chu); box-shadow: 0 var(--bac-nho) 0 var(--chon-canh); }
+html:root:not(:has(.vtk-trang)) main .bn-nut:is([aria-current="true"], [aria-pressed="true"], [aria-selected="true"], .is-on, .is-chon) small { color: inherit; opacity: .85; }
+html:root:not(:has(.vtk-trang)) main .bn-nut.bn-sap, html:root:not(:has(.vtk-trang)) main .bn-nut:disabled { background: none; color: var(--muted); }
+html:root:not(:has(.vtk-trang)) main .gh-manh { border: 0; border-radius: var(--r-nut); background: var(--bg2); box-shadow: 0 var(--bac) 0 var(--canh); }
+html:root:not(:has(.vtk-trang)) main .gh-manh[aria-pressed="true"] { background: var(--o2); box-shadow: 0 var(--bac) 0 var(--mau); }
+html:root:not(:has(.vtk-trang)) main .gh-loai { border-radius: var(--r-nho); } html:root:not(:has(.vtk-trang)) main .gh-dong { border: 0; background: var(--panel); }
+html:root:not(:has(.vtk-trang)) main .ltn-tag { background: var(--o); color: var(--ink); box-shadow: none; border-radius: var(--r-nho); }
+html:root:not(:has(.vtk-trang)) main .ld-vid-so { background: var(--o); color: var(--ink); border-radius: var(--r-nho); }
+html:root:not(:has(.vtk-trang)) main .bb-nhan { border: 0; background: var(--o); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) main .day-task { background: var(--bg2); }
+html:root:not(:has(.vtk-trang)) main .tl-khoi.tl-kt { background: var(--panel); }
+html:root:not(:has(.vtk-trang)) main .tl-the-bia { background-image: none; background-color: color-mix(in srgb, var(--mc) 16%, var(--panel)); }
+html:root:not(:has(.vtk-trang)) main :is(.bt-khoi, .day, .hs-the) :is(li, a, .hs-ngay) { border-color: transparent; }
+html:root:not(:has(.vtk-trang)) main .hs-the .is-nay { background: var(--chon); color: var(--chon-chu); } html:root:not(:has(.vtk-trang)) main .hs-the .is-nay * { color: inherit; }
+html:root:not(:has(.vtk-trang)) main .tdai-the > a > img[src*="/series/"] { display: none; }
+html:root:not(:has(.vtk-trang)) main .region-emoji { display: none; } html:root:not(:has(.vtk-trang)) main .region-num { margin: 0; }
+@media (min-width: 1000px) { html:root:not(:has(.vtk-trang)) main .regions > .region:first-child:nth-last-child(4n + 3) { grid-column: span 2; }
+  html:root:not(:has(.vtk-trang)) main .gth-nghe-ds:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, 1fr); }
+  html:root:not(:has(.vtk-trang)) main .gth-luoi:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); } }
+html:root:not(:has(.vtk-trang)) :is(.hd-bong, .bit-menu) { border: 0; border-radius: var(--r-lon); }
+html:root:not(:has(.vtk-trang)) .hd-so, html:root:not(:has(.vtk-trang)) .foot-band * { text-transform: none; letter-spacing: 0; }
+@media (min-width: 1000px) { html:root:not(:has(.vtk-trang)) main .regions > .region:first-child:nth-last-child(4n + 3) { align-items: stretch; } html:root:not(:has(.vtk-trang)) main .regions > .region:first-child:nth-last-child(4n + 3) > .rg-bia { aspect-ratio: auto; flex: 1 1 200px; min-height: 180px; } html:root:not(:has(.vtk-trang)) main .regions > .region:first-child:nth-last-child(4n + 3) > .rg-bia img { object-position: 50% 30%; height: 100%; }
+  html:root:not(:has(.vtk-trang)) main .regions > .region:first-child:nth-last-child(4n + 3) .rg-mon { flex: none; } }
+html:root:not(:has(.vtk-trang)) main :is(.path-course, .try, .day-task, .hs-tiep-the) :is(p, h2, h3, li, b, strong, span:not(.day-game-nut)) { color: inherit; } html:root:not(:has(.vtk-trang)) main :is(.try, .day-task) { color: var(--ink); }
+html:root:not(:has(.vtk-trang)) .cs .be b { font: 800 var(--fs-lon)/1.3 var(--f-display); } html:root:not(:has(.vtk-trang)) .cs-lon .be b { font-size: var(--fs-the-lon); }
+@media (max-width: 999px) { html:root:not(:has(.vtk-trang)) main .gth-the .ct-hinh { height: auto; } html:root:not(:has(.vtk-trang)) main .start .regions > .region { border: 0; border-radius: var(--r-vua); } }
+html:root:not(:has(.vtk-trang)) main :is(.th-tile, .hbai-nut, .l4-chon-nut, .ltn-nut, .day-opt):is([aria-pressed="true"], [aria-checked="true"], .is-chon) * { color: inherit; }
+html:root:not(:has(.vtk-trang)) main .hl-tiet .hl-so { color: var(--blue); } html:root:not(:has(.vtk-trang)) main .l4-so * { color: inherit; } html:root:not(:has(.vtk-trang)) main .ag-o.is-cam > b { color: var(--ink); }
+html:root:not(:has(.vtk-trang)) main .hl-y { border-inline-start: 0; } html:root:not(:has(.vtk-trang)) main :is(.ag-o, .hl-so, .ltn-gap) { border: 0; } html:root:not(:has(.vtk-trang)) main .gh-dong-goc { border: 0; background: var(--panel); }
+html:root:not(:has(.vtk-trang)) main .th-dong, html:root:not(:has(.vtk-trang)) main .ltn-nhom { letter-spacing: 0; }
+/* đáp án đúng, sai: luôn giữ màu xanh, đỏ trên mọi loại nút trả lời */
+html:root:not(:has(.vtk-trang)) main .q-opt { border: 0; border-radius: var(--r-vua); background: var(--o); color: var(--ink); box-shadow: 0 var(--bac) 0 var(--canh); }
+html:root:not(:has(.vtk-trang)) body main :is(.q-opt, .day-opt, .hbai-nut, .on-nut, .l4-chon-nut, .hs-chon-nut, .tt-chon, .btn):is(.is-dung, .is-right, .right, .dung, .ok) { opacity: 1; background: var(--dung-nen); color: var(--dung-chu); box-shadow: 0 var(--bac) 0 var(--dung-canh); }
+html:root:not(:has(.vtk-trang)) body main :is(.q-opt, .day-opt, .hbai-nut, .on-nut, .l4-chon-nut, .hs-chon-nut, .tt-chon, .btn):is(.is-sai, .is-wrong, .wrong, .sai) { opacity: 1; background: var(--sai-nen); color: var(--sai-chu); box-shadow: 0 var(--bac) 0 var(--sai-canh); }
+html:root:not(:has(.vtk-trang)) .ban-la-ai .ltn-nut .ic { color: var(--chon); }
+html:root:not(:has(.vtk-trang)) main .lt-prompt { border: 0; border-radius: var(--r-lon); background: var(--bg2); color: var(--ink); box-shadow: none; padding: 20px; } html:root:not(:has(.vtk-trang)) main .lt-prompt :is(h2, h3, p, li, b, strong) { color: inherit; }
+html:root:not(:has(.vtk-trang)) main .try-prompt { border: 0; border-radius: var(--r-nut); background: var(--panel); color: var(--ink); } html:root:not(:has(.vtk-trang)) main .book-sec .lt-prompt { background: var(--panel); } html:root:not(:has(.vtk-trang)) main .book-sec .try-prompt { background: var(--bg2); }
+html:root:not(:has(.vtk-trang)) main .ltt { border: 0; border-radius: var(--r-lon); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); } html:root:not(:has(.vtk-trang)) main .post img { border-color: transparent; } html:root:not(:has(.vtk-trang)) main .post figure img { border: 0; border-radius: var(--r-vua); }
+html:root:not(:has(.vtk-trang)) main :is(.th-the, .di-cau) { border: 0; border-radius: var(--r-nut); background: var(--o); color: var(--ink); box-shadow: 0 var(--bac) 0 var(--canh); }
+html:root:not(:has(.vtk-trang)) main .bn-cau, html:root:not(:has(.vtk-trang)) main .bn-gap { border: 0; } html:root:not(:has(.vtk-trang)) main .day .day-head { background: var(--nen-dam); } html:root:not(:has(.vtk-trang)) main .gth-game img { border: 0; border-radius: var(--r-nut); }
+html:root:not(:has(.vtk-trang)) body :is(.xc-dau, .post-hai > h2) { font: 400 var(--fs-muc)/1.3 var(--f-to); }
+html:root:not(:has(.vtk-trang)) body .xc-o { border: 0; border-radius: var(--r-lon); box-shadow: none; padding: 20px; } html:root:not(:has(.vtk-trang)) body .cua-sau { border: 0; outline: 0; border-radius: var(--r-lon); background: var(--nen-dam); box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
+html:root:not(:has(.vtk-trang)) body .cua-sau:hover { box-shadow: 0 var(--bac-noi) 0 var(--yellow); } html:root:not(:has(.vtk-trang)) body .cua-vao, html:root:not(:has(.vtk-trang)) body .xc-o :is(.xc-nut, button.nut) { border: 0; border-radius: var(--r-nut); background: var(--yellow); color: var(--chu-dam); box-shadow: 0 var(--bac) 0 var(--yellow-canh); }
+html:root:not(:has(.vtk-trang)) main .hl-cuoi, html:root:not(:has(.vtk-trang)) main .hl-cuoi > p { color: var(--ink); }
+html:root:not(:has(.vtk-trang)) body .next-step.next-step-cta { border: 0; } html:root:not(:has(.vtk-trang)) body .xc-o > :is(button, a):not(.btn):not(.xc-x) { border: 0; border-radius: var(--r-nut); font-family: var(--f-display); font-weight: 700; box-shadow: 0 var(--bac) 0 var(--yellow-canh); }
+
+/* ---------- Trang chủ dưới cảnh cuộn: tường tím chiều, cửa sổ sáng đèn, không khung đen ---------- */
+html:root:not(:has(.vtk-trang)) body.toa-nha main.nha { border-top: 0; background: var(--tuong-nen); }
+html:root:not(:has(.vtk-trang)) .nha::before { height: 8px; background: var(--nep); border-bottom: 0; }
+html:root:not(:has(.vtk-trang)) .tang { border-bottom: 0; padding-block: clamp(26px, 4vw, 48px) clamp(20px, 3vw, 36px); }
+html:root:not(:has(.vtk-trang)) .toa-nha .nha h2 { font-size: var(--fs-muc); }
+html:root:not(:has(.vtk-trang)) .cs, html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit { border-radius: var(--r-lon); background: var(--bien); overflow: hidden; box-shadow: 0 var(--bac-the) 0 var(--tuong-canh); transition: transform var(--nhanh) ease, box-shadow var(--nhanh) ease; }
+html:root:not(:has(.vtk-trang)) .cs .k, html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit .k { margin: 0; border: 0; outline: 0; box-shadow: none; }
+html:root:not(:has(.vtk-trang)) .cs .be, html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit .be { margin: 0; border: 0; padding: 12px 16px 15px; background: none; }
+html:root:not(:has(.vtk-trang)) .cs:hover .be, html:root:not(:has(.vtk-trang)) .cs:focus-visible .be { background: none; color: var(--bien-chu); }
+html:root:not(:has(.vtk-trang)) .cs:hover .be small, html:root:not(:has(.vtk-trang)) .cs:focus-visible .be small { color: var(--bien-phu); }
+@media (hover: hover) { html:root:not(:has(.vtk-trang)) .cs:hover { transform: translateY(-3px); box-shadow: 0 var(--bac-noi) 0 var(--yellow); } }
+html:root:not(:has(.vtk-trang)) .cs:active { transform: translateY(3px); box-shadow: 0 var(--bac-lun) 0 var(--tuong-canh); }
+html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit .o { border: 0; background: none; gap: 8px; overflow: visible; }
+html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit input { border: 2px solid var(--canh-manh); border-radius: var(--r-nut); }
+html:root:not(:has(.vtk-trang)) .toa-nha .hoi-bit button { border: 0; border-radius: var(--r-nut); }
+html:root:not(:has(.vtk-trang)) :is(.bien-nghe a, .nghe-gon) { border: 0; border-radius: var(--r-nut); background: var(--nut-sang); color: var(--chu-dam); box-shadow: 0 var(--bac) 0 var(--tuong-canh); }
+html:root:not(:has(.vtk-trang)) :is(.bien-nghe a, .nghe-gon):hover { background: var(--yellow); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) .ban-la-ai { border: 0; border-radius: var(--r-lon); background: var(--tuong-o); padding: 20px; }
+html:root:not(:has(.vtk-trang)) .toa-nha .ban-la-ai .ltn-nut { border: 0; background: var(--nut-sang); color: var(--chu-dam); box-shadow: 0 var(--bac) 0 var(--tuong-canh); }
+html:root:not(:has(.vtk-trang)) .toa-nha .ban-la-ai .ltn-nut:hover { background: var(--yellow); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) .thang-may a { border: 0; border-radius: var(--r-nut); background: var(--nut-sang); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) .bang { background: none; border: 0; padding: 0; gap: 18px; }
+html:root:not(:has(.vtk-trang)) .bang li { border-radius: var(--r-lon); background: var(--bien); overflow: hidden; box-shadow: 0 var(--bac-the) 0 var(--tuong-canh); }
+html:root:not(:has(.vtk-trang)) .bang li > a:first-child { padding: 0 0 14px; }
+html:root:not(:has(.vtk-trang)) .bang li > a:first-child > span { padding: 0 14px; }
+html:root:not(:has(.vtk-trang)) .tiem { border-top: 0; background: var(--bg); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) .tiem img { border: 0; }
+html:root:not(:has(.vtk-trang)) .ve-kenh { border-top: 0; background: var(--bg2); }
+html:root:not(:has(.vtk-trang)) .pho { border-top: 0; }
+html:root:not(:has(.vtk-trang)) .toa-nha .foot-band { border-top: 0; background: var(--tuong-san); }
+@media (max-width: 759px) { html:root:not(:has(.vtk-trang)) .bang li > a:first-child { padding: 0; } html:root:not(:has(.vtk-trang)) .bang li > a:first-child > span { padding: 8px 12px 8px 0; } html:root:not(:has(.vtk-trang)) .ban-la-ai { padding: 16px; } }
+
+/* ===== Vòng 2 (28/12, Sang: "Thử lại đi"): mỗi khu một màu =====
+   Vòng 1 mọi thẻ đều trắng viền tím nhạt nên nhìn trang nào cũng giống trang nào. Vòng 2 cho mỗi khu (vùng học, ngày, nghề, kệ từ, tầng nhà) một màu riêng:
+   --khu là màu đậm (chữ trắng đọc được), --khu-chu là màu cho chữ trên nền trang, --khu-nen là nền nhạt cùng màu. */
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 1) { --khu: var(--khu-1); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 2) { --khu: var(--khu-2); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 3) { --khu: var(--khu-3); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 4) { --khu: var(--khu-4); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 5) { --khu: var(--khu-5); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n + 6) { --khu: var(--khu-6); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom):nth-of-type(7n) { --khu: var(--khu-7); }
+html:root:not(:has(.vtk-trang)) main :is(.hbai-doan) { --khu: var(--khu-5); } html:root:not(:has(.vtk-trang)) main .hbai-kiem { --khu: var(--khu-2); } html:root:not(:has(.vtk-trang)) main .try { --khu: var(--khu-4); }
+html:root:not(:has(.vtk-trang)) main :is(.regions > li, .days > li, .tdai-ke, .gth-nhom, .gth-nghe, .dv-buoc > li, .path-hai > a, .next-steps > a, .vm-nhom, .hbai-doan, .hbai-kiem, .try) {
+  --khu-chu: color-mix(in srgb, var(--khu) calc(100% - var(--khu-pha)), var(--chu-sang)); --khu-nen: color-mix(in srgb, var(--khu) var(--khu-dam), var(--panel)); --khu-nen2: color-mix(in srgb, var(--khu) calc(var(--khu-dam) + 9%), var(--panel)); }
+
+/* tên khu mang màu của khu, thẻ trong khu đứng trên bậc cùng màu */
+html:root:not(:has(.vtk-trang)) main :is(.gth-nhom, .tdai-ke-dau, .vm-nhom) > h2 { color: var(--khu-chu); }
+html:root:not(:has(.vtk-trang)) main :is(.gth-nhom .gth-the, .gth-nghe, .path-hai > a, .next-steps > a), html:root:not(:has(.vtk-trang)) main .tdai-the > a:first-child, html:root:not(:has(.vtk-trang)) main .vm-dong > a:first-child { box-shadow: 0 var(--bac-the) 0 var(--khu); }
+@media (hover: hover) { html:root:not(:has(.vtk-trang)) body main :is(.gth-the, .gth-nghe, .path-hai > a, .next-steps > a):hover, html:root:not(:has(.vtk-trang)) body main :is(.tdai-the, .vm-dong) > a:first-child:hover { box-shadow: 0 var(--bac-noi) 0 var(--khu); } }
+
+/* Học: bảy vùng, số vùng thành ô màu như số tầng */
+html:root:not(:has(.vtk-trang)) main .regions { counter-reset: vung; }
+html:root:not(:has(.vtk-trang)) main .regions > .region { counter-increment: vung; box-shadow: 0 var(--bac-the) 0 var(--khu); overflow: hidden; }
+html:root:not(:has(.vtk-trang)) main .regions .region-num { display: none; }
+html:root:not(:has(.vtk-trang)) main .regions .region-top::before { content: counter(vung); flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-nut); background: var(--khu); color: var(--chu-sang); font: 400 var(--fs-bai)/1 var(--f-to); }
+html:root:not(:has(.vtk-trang)) main .regions .region-top { align-items: center; gap: 12px; flex-wrap: nowrap; } html:root:not(:has(.vtk-trang)) main .regions .region-top > div { min-width: 0; } html:root:not(:has(.vtk-trang)) main .regions .region-pick { flex: none; }
+html:root:not(:has(.vtk-trang)) main .regions .rg-mon a:not(:has(img)) { background: var(--o); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) main .regions .rg-mon a:not(:has(img)):hover { background: var(--o2); }
+@media (max-width: 759px) { html:root:not(:has(.vtk-trang)) main .start .regions { gap: 13px; } html:root:not(:has(.vtk-trang)) main .start .region-top { min-height: 68px; } html:root:not(:has(.vtk-trang)) main .start .region-top::before { width: 48px; height: 48px; font-size: var(--fs-h2); } html:root:not(:has(.vtk-trang)) main .start .region-top::after { border-color: var(--khu-chu); } }
+
+/* Thực hành theo nghề: biểu tượng trong ô màu bên trái, số trạm cạnh tên, thanh tiến độ chỉ hiện khi đã chơi */
+html:root:not(:has(.vtk-trang)) main .gth-nghe { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-content: start; padding: 16px 16px 18px; }
+html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-bt { grid-row: 1 / span 2; display: grid; place-items: center; width: 60px; height: 60px; margin: 0; border-radius: var(--r-vua); background: var(--khu-nen2); }
+html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-bt :is(svg, .icv) { width: 34px; height: 34px; }
+html:root:not(:has(.vtk-trang)) main .gth-nghe > b { align-self: end; } html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-dem { grid-column: 2; grid-row: 2; margin: 0; display: flex; flex-direction: row; align-items: center; gap: 10px; }
+html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-so { font: 600 var(--fs-nhan)/1.4 var(--f-body); color: var(--khu-chu); } html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-moi { grid-column: 1 / -1; margin-top: 8px; }
+html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-thanh { flex: 1; background: var(--khu-nen2); } html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-thanh i { background: var(--khu); } html:root:not(:has(.vtk-trang)) main .gth-nghe .gth-thanh:not(:has(i[style*="width"])) { display: none; }
+html:root:not(:has(.vtk-trang)) main .gth-the .ct-hinh { background: var(--khu-nen); }
+
+/* Từ điển: bỏ hình Mark lặp lại, tên từ thành tấm biển màu của kệ */
+html:root:not(:has(.vtk-trang)) main .tdai-the > a > img { display: none; }
+html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-ten { display: flex; align-items: center; min-height: 62px; margin: 0; padding: 12px 14px; background: var(--khu); color: var(--chu-sang); font: 800 var(--fs-lon)/1.25 var(--f-display); }
+html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-chu { padding: 0 0 13px; } html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-chu > :not(.tdai-ten) { margin-inline: 14px; } html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-chu > .tdai-ten + * { margin-top: 10px; }
+html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-so { color: var(--khu-chu); } html:root:not(:has(.vtk-trang)) main .tdai-the .tdai-nv { background: var(--khu-nen); }
+
+/* Lộ trình 7 ngày: mỗi ngày một màu */
+html:root:not(:has(.vtk-trang)) main .days > .day { box-shadow: 0 var(--bac-the) 0 color-mix(in srgb, var(--khu) 62%, var(--den)); } html:root:not(:has(.vtk-trang)) body main .days > .day .day-head { background: var(--khu); color: var(--chu-sang); }
+html:root:not(:has(.vtk-trang)) main .day-num { background: var(--nut-sang); color: var(--khu); } html:root:not(:has(.vtk-trang)) main .day-num b { color: inherit; }
+html:root:not(:has(.vtk-trang)) main .days .day :is(.day-task, .day-body > ul a, .day-body > ol a) { background: var(--bg2); }
+
+/* Bài học: ba chỗ người đọc phải làm gì đó khác hẳn đoạn chữ */
+html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem, .try) { background: var(--khu-nen); border-top: 0; }
+html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem) .hbai-nut { background: var(--panel); box-shadow: 0 var(--bac) 0 color-mix(in srgb, var(--khu) 38%, var(--panel)); }
+html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem) :is(.hbai-chu) { background: var(--khu-nen2); color: var(--ink); }
+html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem) .hbai-nut[aria-pressed="true"]:not(.is-dung):not(.is-sai) { background: var(--chon); }
+html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem, .try) :is(.hbai-nhan, .try-label) { padding: 5px 12px; border-radius: var(--r-nho); background: var(--khu); color: var(--chu-sang); margin-bottom: 10px; }
+
+/* Dịch vụ: gói chính nổi hẳn, bốn bước bốn màu */
+html:root:not(:has(.vtk-trang)) main .dv-goi-chinh, html:root:not(:has(.vtk-trang)) main .dv-goi-chinh :is(h3, li, span) { background: var(--nen-dam); color: var(--chu-sang); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh { box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
+html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-gia b { color: var(--yellow); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-gia span { color: var(--chu-sang-phu); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh li svg { color: var(--yellow); filter: brightness(0) saturate(100%) invert(82%) sepia(60%) saturate(900%) hue-rotate(352deg); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-nhan { background: var(--yellow); color: var(--chu-dam); }
+html:root:not(:has(.vtk-trang)) main .dv-buoc .way-no { background: var(--khu); color: var(--chu-sang); }
+
+/* Trang chủ: mỗi tầng một màu tường, có gờ sàn ngăn tầng */
+html:root:not(:has(.vtk-trang)) body.toa-nha .tang { border-bottom: 10px solid var(--tuong-san); background: var(--tg, none); }
+html:root:not(:has(.vtk-trang)) body.toa-nha #bat-dau { --tg: var(--tuong-hoc); } html:root:not(:has(.vtk-trang)) body.toa-nha #lam-thu { --tg: var(--tuong-thu); } html:root:not(:has(.vtk-trang)) body.toa-nha #tra-cuu { --tg: var(--tuong-tra); } html:root:not(:has(.vtk-trang)) body.toa-nha #bang-tin { --tg: var(--tuong-tin); }
+html:root:not(:has(.vtk-trang)) body.toa-nha #lam-thu :is(.nghe-gon, .bien-nghe a) { box-shadow: 0 var(--bac) 0 var(--tuong-thu-canh); }
+html:root:not(:has(.vtk-trang)) body.toa-nha #lam-thu .cs { box-shadow: 0 var(--bac-the) 0 var(--tuong-thu-canh); } html:root:not(:has(.vtk-trang)) body.toa-nha #tra-cuu :is(.cs, .hoi-bit) { box-shadow: 0 var(--bac-the) 0 var(--tuong-tra-canh); } html:root:not(:has(.vtk-trang)) body.toa-nha #bang-tin .bang li { box-shadow: 0 var(--bac-the) 0 var(--tuong-tin-canh); }
+@media (hover: hover) { html:root:not(:has(.vtk-trang)) body.toa-nha .tang .cs:hover { box-shadow: 0 var(--bac-noi) 0 var(--yellow); } }
+
+/* Điện thoại: hàng gợi ý, hàng lọc cuộn ngang một dòng thay vì xếp bậc thang */
+@media (max-width: 759px) {
+  html:root:not(:has(.vtk-trang)) main .hb-goi-y { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } html:root:not(:has(.vtk-trang)) main .hb-goi-y button { flex: none; white-space: nowrap; }
+  html:root:not(:has(.vtk-trang)) .cs .be { padding: 11px 13px 14px; } html:root:not(:has(.vtk-trang)) .cs:not(.cs-lon) .be b { font-size: var(--fs-than); }
+}
+/* nút lên đầu trang là việc phụ: màu chàm, không tranh với nút vàng */
+html:root:not(:has(.vtk-trang)) body .to-top { background: var(--chon); color: var(--chon-chu); border: 0; }
+html:root:not(:has(.vtk-trang)) body main .vm-dong { border: 0; background: none; }
+/* ===== HẾT COMPONENT CHUNG ===== */

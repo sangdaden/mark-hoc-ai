@@ -89,7 +89,7 @@ def trang(ng):
         ten, phu = S[ma]
         a = anh(ma)
         return (f'<a class="cs{cls}" href="{link}" data-tang="{ma}"><span class="k"><img src="{a}.webp" srcset="{a}-nho.webp 420w, {a}.webp 760w" sizes="{sizes}" alt="" width="760" height="507"'
-                f'{" loading=lazy" if lazy else ""} decoding="async"></span><span class="be"><b>{ten} ›</b><small>{phu}</small></span></a>').replace("loading=lazy", 'loading="lazy"')
+                f'{" loading=lazy" if lazy else ""} decoding="async"></span><span class="be"><b>{ten}&nbsp;›</b><small>{phu}</small></span></a>').replace("loading=lazy", 'loading="lazy"')
 
     def tin(v):
         so = S["so"].format(v["so"]) if v.get("so") else S["khong_so"]
