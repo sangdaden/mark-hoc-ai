@@ -4,7 +4,7 @@
 data/video-kenh.json chỉ chứa video CÔNG KHAI đã lên YouTube (lấy từ Metricool, bỏ Short bài học không công khai).
 Cập nhật: sửa data/video-kenh.json rồi chạy  python3 scripts/tao_video_moi.py
 Video dài có ảnh bìa ở assets/anh/kenh/<mã YouTube>.webp; bìa thiếu thì script tự tải từ YouTube và thu nhỏ (cần mạng và Pillow).
-Script cũng ghi data/vua-xem.json (3 bài mới nhất cho popup "Vừa xem video?").
+Script cũng ghi data/vua-xem.json (bài làm từ video mới, cho popup "Vừa xem video?" và ô tìm ở trang Học).
 Chạy xong thì chạy tiếp  python3 scripts/tao_trang_chu.py  để bảng tin trang chủ có video mới.
 Khuôn trang lấy từ ban-tin.html / en/ban-tin.html (đầu trang, chân trang giữ nguyên).
 """
@@ -103,15 +103,18 @@ def trang(ngon):
     (GOC / ("en/video-moi.html" if en else "video-moi.html")).write_text(s, encoding="utf-8")
 
 
-def ba_bai_moi():
-    """data/vua-xem.json: 3 bài học mới nhất làm từ video trên kênh (có trang bài, có ảnh bìa), cho popup "Vừa xem video?" (vua-xem.js)."""
+def bai_moi():
+    """data/vua-xem.json: mọi bài học làm từ video mới trên kênh (#400 trở lên), mới nhất ở trên. Các bài này không có trong videos.json, nên
+    popup "Vừa xem video?" (vua-xem.js) và ô tìm ở trang Học (app.js) lấy từ đây. Popup bày 3 bài đầu có ảnh bìa; bài chưa có ảnh thì "anh" rỗng."""
     ds = json.loads((GOC / "data/bai-video-moi.json").read_text(encoding="utf-8"))["bai"]
-    ds = [b for b in sorted(ds, key=lambda b: b["ngay"], reverse=True) if (GOC / f'assets/anh/kenh/{b["yt"]}.webp').exists()][:3]
-    ra = {n: [{"so": int(b["so"]), "ten": b[n]["tieu_de"], "bai": f'bai/{b["so"]}-{b["slug"]}.html', "anh": f'assets/anh/kenh/{b["yt"]}.webp'} for b in ds] for n in ("vi", "en")}
+    ds = sorted(ds, key=lambda b: b["ngay"], reverse=True)
+    anh = lambda b: f'assets/anh/kenh/{b["yt"]}.webp' if (GOC / f'assets/anh/kenh/{b["yt"]}.webp').exists() else ""
+    ra = {n: [{"so": int(b["so"]), "slug": b["slug"], "ten": b[n]["tieu_de"], "ten_video": b[n]["video_ten"], "mo_ta": b[n]["lead"], "yt": b["yt"], "anh": anh(b)}
+              for b in ds] for n in ("vi", "en")}
     (GOC / "data/vua-xem.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 for n in ("vi", "en"):
     trang(n)
-ba_bai_moi()
+bai_moi()
 print("xong:", len(DATA["video"]), "video")

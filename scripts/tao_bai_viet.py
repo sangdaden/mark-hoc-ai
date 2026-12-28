@@ -48,6 +48,8 @@ import anh_chia_se
 import tro_choi
 # Trình phát YouTube: mọi video đã đăng YouTube, kể cả 01-302 và tập phụ ("5.1"), Sang duyệt 16/10 (scripts/cap_nhat_youtube.py)
 YT_ID = load("youtube-id") if (R / "data" / "youtube-id.json").exists() else {}
+# Ngày đăng thật trên YouTube cho VideoObject; lịch ra mắt ghi ngày của bản TikTok (scripts/gan_video_bai.py cũng dùng)
+NGAY_YT = {v["id"]: v["ngay"] for v in load("video-kenh")["video"]}
 # Ảnh riêng từng video (scripts/tao_anh.py) chỉ dành cho video mới, số >= VIDEO_MOI_TU (scripts/video_moi.py)
 ANH = {k: v for k, v in (load("anh") if (R / "data" / "anh.json").exists() else {}).items() if int(k) >= VIDEO_MOI_TU}
 esc = lambda s: html.escape(s or "", quote=True)
@@ -406,7 +408,7 @@ def video_object(so, ten, mo_ta, anh, ngay):
     if not yt or not ngay:
         return None
     return {"@context": "https://schema.org", "@type": "VideoObject", "name": ten[:100], "description": mo_ta, "thumbnailUrl": [anh],
-            "uploadDate": ngay, "contentUrl": yt_url(yt), "embedUrl": f"https://www.youtube-nocookie.com/embed/{yt['id']}", "inLanguage": "vi"}
+            "uploadDate": NGAY_YT.get(yt["id"], ngay), "contentUrl": yt_url(yt), "embedUrl": f"https://www.youtube-nocookie.com/embed/{yt['id']}", "inLanguage": "vi"}
 
 # Tối ưu chung cho mọi trang (thêm 18/10/2026, theo rà soát SEO và tốc độ):
 #  - tiêu đề dài hơn 60 ký tự thì bỏ đuôi " | Mark học AI" (Google cắt quanh 60 ký tự, tên trang quan trọng hơn tên web);

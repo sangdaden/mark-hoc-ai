@@ -12,7 +12,7 @@
     raMat: "Out ", goiY: "Tap a series to see its videos.", dong: "Close", xemYt: n => "Watch video #" + n + " on YouTube (in Vietnamese)", docBai: "Read the article ›",
     hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", coChoi: "Has games", dangDo: n => "Finish lesson #" + n, hocKe: n => "Next lesson: #" + n, xemThem: n => "Show more series (" + n + " left)",
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
-    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, best matches first ↓", soKqSeries: n => n + " series on this topic, listed below ↓", cungChuDe: "Series on this topic", themKq: n => "Show more videos (" + n + " left)", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
+    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, best matches first ↓", soKqSeries: n => n + " series on this topic, listed below ↓", cungChuDe: "Series on this topic", themKq: n => "Show more videos (" + n + " left)", nhomMoi: "New on the channel", soKqGan: n => "No exact match. Closest " + (n === 1 ? "video" : n + " videos") + " below ↓", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
     at: { nhan: "Online safety for the whole family", tieuDe: "AI scams: learn to spot them before you meet one", tram: "Open the AI scam help desk ›",
       dan: "Fake voices, fake video calls, fake texts. Three 2-minute games and short videos to watch with your family.",
       tro: [["Scam or real?", "13 situations on a phone screen", "Game"], ["The fake-voice call", "Pick up and choose what to say", "Game"],
@@ -26,7 +26,7 @@
     raMat: "Ra mắt ", goiY: "Bấm vào một series để xem danh sách video.", dong: "Đóng", xemYt: n => "Xem video #" + n + " trên YouTube", docBai: "Đọc bài viết ›",
     hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", coChoi: "Có trò chơi", dangDo: n => "Đọc nốt bài #" + n, hocKe: n => "Học tiếp bài #" + n, xemThem: n => "Xem thêm series (còn " + n + ")",
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
-    soKq: n => n === 1 ? "1 video khớp, xem ngay bên dưới ↓" : n + " video khớp, bài sát nhất ở trên cùng ↓", soKqSeries: n => n + " series cùng chủ đề, xem ngay bên dưới ↓", cungChuDe: "Series cùng chủ đề", themKq: n => "Xem thêm video (còn " + n + ")", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
+    soKq: n => n === 1 ? "1 video khớp, xem ngay bên dưới ↓" : n + " video khớp, bài sát nhất ở trên cùng ↓", soKqSeries: n => n + " series cùng chủ đề, xem ngay bên dưới ↓", cungChuDe: "Series cùng chủ đề", themKq: n => "Xem thêm video (còn " + n + ")", nhomMoi: "Video mới trên kênh", soKqGan: n => "Chưa có video khớp đủ các chữ, đây là " + n + " video gần nhất ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
     at: { nhan: "An toàn số cho cả nhà", tieuDe: "Lừa đảo bằng AI: tập nhận ra trước khi gặp thật", tram: "Vào Trạm chống lừa đảo AI ›",
       dan: "Giọng giả, video call giả, tin nhắn giả. Ba trò chơi 2 phút và các video ngắn để cả nhà cùng xem.",
       tro: [["Lừa đảo hay thật?", "13 tình huống trên màn hình điện thoại", "Trò chơi"], ["Cuộc gọi giả giọng", "Nghe máy và chọn cách trả lời", "Trò chơi"],
@@ -58,10 +58,10 @@
   // series-bia.json: ảnh bìa từng series (scripts/tao_anh.py) cho đầu series và nút chọn series
   // noi-bat.json: pho_bien = video được xem nhiều nhất (scripts/gom_video.py tính từ sổ cái), noi_bat = video Sang chọn tay
   // nhom-series.json: nhóm lớn cho hàng chọn chủ đề (Sang 15/10: 59 series xếp một hàng cuộn ngang quá dài)
-  const [kenh, seriesVi, videosVi, banDo, lich, seriesEn, videosEn, anh, biaSeries, noiBat, nhomData, soLieu, tuongTac, yt] = await Promise.all([load("kenh"), load("series"), load("videos"),
+  const [kenh, seriesVi, videosVi, banDo, lich, seriesEn, videosEn, anh, biaSeries, noiBat, nhomData, soLieu, tuongTac, yt, vuaXem] = await Promise.all([load("kenh"), load("series"), load("videos"),
     load(EN ? "en/ban-do" : "ban-do"), load("lich-ra-mat").catch(() => ({})),
     EN ? load("en/series") : null, EN ? load("en/videos") : null, load("anh").catch(() => ({})), load("series-bia").catch(() => ({})),
-    load("noi-bat").catch(() => ({})), load("nhom-series").catch(() => ({ nhom: [] })), load("so-lieu-kenh").catch(() => null), load("tuong-tac").catch(() => ({ video: [] })), load("youtube-id").catch(() => ({}))]);
+    load("noi-bat").catch(() => ({})), load("nhom-series").catch(() => ({ nhom: [] })), load("so-lieu-kenh").catch(() => null), load("tuong-tac").catch(() => ({ video: [] })), load("youtube-id").catch(() => ({})), load("vua-xem").catch(() => ({}))]);
   // Bản tiếng Anh: thay tên/mô tả bằng bản dịch, giữ tên tiếng Việt (ytTen) để tìm video trên YouTube
   const series = EN ? seriesVi.map(s => Object.assign({}, s, seriesEn[s.id] || {})) : seriesVi;
   const videos = videosVi.map(v => {
@@ -122,6 +122,8 @@
   }
 
   const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  const thuong = s => (s || "").normalize("NFC").toLowerCase(); // như norm nhưng giữ dấu
+  const oTim = ds => ({ tim: ds.map(norm), goc: ds.map(thuong) });
   const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const groups = series.map(s => {
@@ -131,10 +133,16 @@
       const title = m ? m[2] : v.chu_de;
       const part = m ? m[1] : "";
       const desc = v.mo_ta;
-      return { ...v, title, part, desc, ytTitle: mVi ? mVi[1] : v.ytTen, tim: [title, v.tieu_de, v.mo_ta, s.ten].map(norm) };
+      return { ...v, title, part, desc, ytTitle: mVi ? mVi[1] : v.ytTen, ...oTim([title, v.tieu_de, v.mo_ta, s.ten, s.tags.join(" ")]) };
     });
-    return { ...s, items, tim: norm([s.ten, s.tags.join(" ")].join(" ")) };
+    return { ...s, items, ...oTim([[s.ten, s.tags.join(" ")].join(" ")]) };
   }).filter(g => g.items.length);
+  // Bài làm từ video mới trên kênh (#400 trở lên, data/vua-xem.json do scripts/tao_video_moi.py ghi) chưa thuộc series nào, nên chỉ hiện khi tìm
+  const nhomMoi = { id: "", ten: S.nhomMoi, items: (vuaXem[EN ? "en" : "vi"] || []).map(m => {
+    yt[m.so] = yt[m.so] || { id: m.yt, loai: "dai" };
+    if (m.anh) anh[m.so] = anh[m.so] || { the: m.anh };
+    return { so: m.so, slug: m.slug, title: m.ten, part: "", desc: m.mo_ta, ...oTim([m.ten, m.ten_video, m.mo_ta, S.nhomMoi, ""]) };
+  }) };
 
   // Có mã video thì mở thẳng video, chưa có mới tìm theo tên trên kênh
   const ytLink = v => yt[v.so] ? "https://www.youtube.com/" + (yt[v.so].loai === "dai" ? "watch?v=" : "shorts/") + yt[v.so].id : kenh.youtube + "/search?query=" + encodeURIComponent(v.ytTitle);
@@ -304,26 +312,48 @@
   };
   const demPhan = g => (g.le ? S.le(g.items.length) : S.phan(g.items.length)) + " · " + range(g);
   // Kết quả tìm xếp theo độ khớp (Sang chọn 28/12/2026): trước đây xếp theo thứ tự series, gõ "prompt" ra 116 bài vì tính cả thẻ của series.
-  // Mỗi chữ lấy điểm ở chỗ khớp nhất (tên bài > tên video > mô tả > tên series); khớp từ đầu một từ hơn khớp giữa từ ("ai" trong "bài").
-  const DIEM = [12, 7, 4, 3];
-  const daiKy = /[a-z0-9]/;
+  // Mỗi chữ lấy điểm ở chỗ khớp nhất (tên bài > tên video > mô tả > tên series > thẻ của series); khớp từ đầu một từ hơn khớp giữa từ ("ai" trong "bài").
+  const DIEM = [12, 7, 4, 3, 2];
+  // Chữ hỏi và chữ nối không bắt buộc phải khớp, để "RAG là gì", "how to write a prompt" ra như gõ "RAG", "write prompt". Đi với một con số thì bỏ cả chữ "bài", "video".
+  const CHU_NOI = new Set((EN ? "what is are was how to do does did a an the of in on for and or with i my me can could should why when it its be this that you your about"
+    : "là gì thế nào như sao vì tại làm để cách có không và của cho những các một thì mà với bằng được về ở khi nên hay la gi the nao nhu lam de cach co khong va cua cho nhung cac mot thi voi bang duoc khi nen").split(" "));
+  const CHU_SO = new Set("bài bai video số so tập tap clip lesson episode number".split(" "));
+  const laSo = w => /^#?\d+$/.test(w);
+  const chuCan = tu => {
+    const coSo = tu.some(t => laSo(t[0])), con = tu.filter(t => !CHU_NOI.has(t[1]) && !(coSo && CHU_SO.has(t[1])));
+    return con.length ? con : tu;
+  };
+  const daiKy = /[\p{L}\p{N}]/u;
   const khopTu = (chu, w) => {
     let i = chu.indexOf(w), kq = 0;
     for (; i >= 0 && kq < 3; i = chu.indexOf(w, i + 1)) kq = Math.max(kq, i && daiKy.test(chu[i - 1]) ? 1 : daiKy.test(chu[i + w.length] || "") ? 2 : 3);
     return kq; // 3: đúng cả từ, 2: đầu từ, 1: giữa từ
   };
-  const diemTim = (v, tu, q) => {
-    let tong = 0, rieng = false;
-    for (const w of tu) {
-      if (w.replace("#", "") === String(+v.so)) { tong += 40; rieng = true; continue; }
+  // w: chữ đã bỏ dấu, g: chữ đúng như người ta gõ. Gõ có dấu thì chỗ khớp đúng dấu được đủ điểm, khác dấu được nửa điểm.
+  // Chữ 1–2 ký tự phải đúng cả từ và đúng dấu, không thì "y tế" ra bài có chữ "ý tên", "vẽ" ra mọi bài có chữ "về".
+  // Chữ dài hơn phải khớp từ đầu một từ, không thì "rag" ra bài có chữ "drag", "storage".
+  // noi (tìm nới, khi gõ một chữ mà không ra gì): chữ ngắn được khớp đầu từ, chữ dài được khớp giữa từ, để gõ dở "pr" vẫn thấy bài "prompt".
+  const khopChu = (o, i, w, g, noi) => {
+    const ngan = w.length <= 2, du = k => k >= (ngan ? 3 : 2) - (noi ? 1 : 0) ? k : 0;
+    if (g === w) return du(khopTu(o.tim[i], w));
+    return du(khopTu(o.goc[i], g)) || (ngan ? 0 : du(khopTu(o.tim[i], w)) / 2);
+  };
+  // thieu: không bài nào khớp đủ chữ thì nhận bài khớp ít nhất một nửa, trong đó có một chữ dài hơn 2 ký tự
+  const diemTim = (v, tu, q, noi, thieu) => {
+    let tong = 0, rieng = false, hut = 0, dai = false;
+    for (const [w, g] of tu) {
+      if (laSo(w) && +w.replace("#", "") === v.so) { tong += 40; rieng = dai = true; continue; }
       let cao = 0;
-      v.tim.forEach((chu, i) => { const k = khopTu(chu, w); if (k && i < 3) rieng = true; cao = Math.max(cao, DIEM[i] * k / 3); });
-      if (!cao) return 0;
+      DIEM.forEach((d, i) => { const k = khopChu(v, i, w, g, noi); if (k && i < 3) rieng = true; cao = Math.max(cao, d * k / 3); });
+      if (!cao && !thieu) return 0;
+      if (!cao) hut++;
+      else if (w.length > 2) dai = true;
       tong += cao;
     }
+    if (thieu && (hut * 2 > tu.length || !dai)) return 0;
     if (!rieng) return 0; // chỉ khớp tên series thì để thẻ series bên dưới lo
-    if (tu.length > 1) v.tim.forEach((chu, i) => { if (khopTu(chu, q) > 1) tong += DIEM[i]; });
-    return tong;
+    if (/ /.test(q[0])) DIEM.forEach((d, i) => { if (khopChu(v, i, q[0], q[1], noi) > 1) tong += d; });
+    return tong * (1 - hut / tu.length);
   };
   const rowHtml = (g, v, tim) => {
     const link = chuaRa(v.so)
@@ -390,7 +420,7 @@
     const nh = nhomDangMo();
     chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-selected", b.dataset.id === current || (!!nh && b.dataset.id === nh.id)));
     chipsCon.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-selected", b.dataset.id === current));
-    const q = norm(input.value.trim());
+    const go = thuong(input.value.trim().replace(/\s+/g, " ")), q = norm(go);
     if (dai) dai.classList.toggle("an-khi-tim", !!q);
     chips.classList.toggle("dang-tim", !!q && current === "tat-ca"); // điện thoại: giấu hàng nhóm lúc tìm để kết quả lên ngay dưới ô tìm
     if (!q) soKq.hidden = true;
@@ -429,15 +459,23 @@
     }
     const trongNhom = byNhom[current] ? new Set(byNhom[current].ds) : null;
     const dangLoc = groups.filter(g => current === "tat-ca" || g.id === current || (trongNhom && trongNhom.has(g.id)));
-    let shown = 0, dsSeries = [];
+    let shown = 0, dsSeries = [], ganDung = false;
     if (!q) {
       box.innerHTML = dangLoc.map(g => '<section class="series" data-id="' + g.id + '">' + khoi(g, g.items, "h3") + "</section>").join("");
       shown = dangLoc.length;
     } else {
-      const tu = q.split(/\s+/), kq = [];
-      dangLoc.forEach(g => g.items.forEach(v => { const d = diemTim(v, tu, q); if (d) kq.push([d, chuaRa(v.so) ? 1 : 0, g, v]); }));
+      const goTu = go.split(" "), tu = chuCan(q.split(" ").map((w, i) => [w, goTu[i] || w])), kq = [];
+      const nguon = current === "tat-ca" ? dangLoc.concat(nhomMoi) : dangLoc;
+      const loc = (noi, thieu) => {
+        nguon.forEach(g => g.items.forEach(v => { const d = diemTim(v, tu, [q, go], noi, thieu); if (d) kq.push([d, chuaRa(v.so) ? 1 : 0, g, v]); }));
+        dsSeries = dangLoc.filter(s => tu.every(([w, g]) => khopChu(s, 0, w, g, noi) > 1));
+        return kq.length || dsSeries.length;
+      };
+      if (!loc(false)) {
+        if (tu.length === 1) loc(true);
+        else ganDung = !!loc(false, true);
+      }
       kq.sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[3].so - b[3].so);
-      dsSeries = dangLoc.filter(g => tu.every(w => khopTu(g.tim, w) > 1));
       shown = kq.length;
       if (q !== qCu) { qCu = q; soDong = 12; }
       const con = shown - soDong;
@@ -456,7 +494,7 @@
     const coKq = shown || dsSeries.length;
     document.getElementById("rong").hidden = !!coKq;
     soKq.hidden = !q;
-    soKq.textContent = q ? (shown ? S.soKq(shown) : coKq ? S.soKqSeries(dsSeries.length) : S.kq0) : "";
+    soKq.textContent = q ? (shown ? (ganDung ? S.soKqGan(shown) : S.soKq(shown)) : coKq ? S.soKqSeries(dsSeries.length) : S.kq0) : "";
     // UX11 (10/12/2026): tìm không ra thì gợi 3 chữ hay tìm (bấm là tìm luôn) và đường sang Từ điển AI
     if (q && !coKq) {
       const goi = document.createElement("span"); goi.className = "so-kq-goi";

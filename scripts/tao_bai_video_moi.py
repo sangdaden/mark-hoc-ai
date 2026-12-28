@@ -42,6 +42,8 @@ def trang(b, lg):
     mo_ta = t["lead"]
     mau = (R / ("en/bai" if en else "bai") / "233-viec-giao-agent.html").read_text(encoding="utf-8")
     dau, _, sau = mau.partition("<body")
+    # Bài khuôn có thể đã khai video của chính nó với Google (gan_video_bai.py): bỏ đi, không thì bài mới khai nhầm video #233
+    dau = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"VideoObject".*?</script>\n?', "", dau, flags=re.S)
     # ---- head
     dau = re.sub(r"<title>.*?</title>", f"<title>{e(t['tieu_de'])} | Mark học AI</title>", dau)
     dau = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + e(mo_ta), dau)
