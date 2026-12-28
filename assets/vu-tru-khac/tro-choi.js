@@ -9885,6 +9885,28 @@
       if (hinh[i].querySelector('[tabindex], a[href], button, input, select, textarea, [role="button"], [role="slider"]')) hinh[i].setAttribute("role", "group");
     }
   }
+  // Nút có chữ hiện trên màn hình mà aria-label lại nói câu khác thì người dùng điều khiển giọng nói đọc chữ đang thấy sẽ không bấm được
+  // (WCAG 2.5.3): thêm chữ đang hiện vào đầu nhãn. Vòng quay, thước chỉ có số thì giữ nguyên nhãn.
+  function chuHien(e) {
+    var ra = [];
+    (function di(n) {
+      if (n.nodeType === 3) { if (n.nodeValue.trim()) ra.push(n.nodeValue.trim()); return; }
+      if (n.nodeType !== 1 || n.getAttribute("aria-hidden") === "true" || /^(title|desc|style)$/i.test(n.nodeName)) return;
+      for (var c = n.firstChild; c; c = c.nextSibling) di(c);
+    })(e);
+    return ra.join(" ").replace(/\s+/g, " ").trim();
+  }
+  function suaNhan() {
+    var nut = document.querySelectorAll('.tc-khoi [aria-label]:is(button, a, [role="button"], [role="slider"], [tabindex])');
+    var gon = function (s) { return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""); };
+    for (var i = 0; i < nut.length; i++) {
+      var chu = chuHien(nut[i]), nhan = nut[i].getAttribute("aria-label");
+      if (!chu || chu.length > 90 || !/\p{L}{2}/u.test(chu) || gon(nhan).indexOf(gon(chu)) >= 0) continue;
+      nut[i].setAttribute("aria-label", chu + (/[.!?:]$/.test(chu) ? " " : ". ") + nhan);
+    }
+  }
+  var henSua = 0;
+  function suaHet() { suaVaiTro(document); if (!henSua) henSua = requestAnimationFrame(function () { henSua = 0; suaNhan(); }); }
   ds.forEach(function (g) {
     var lam = KHUON[g.khuon], t = g[en ? "en" : "vi"];
     var moc = document.getElementById(g.truoc || g.sau);
@@ -9899,7 +9921,7 @@
     }
   });
   // Một bộ theo dõi cho cả trang, vì có cảnh dựng lại cả khối khi "Làm lại".
-  suaVaiTro(document);
-  if (ds.length && window.MutationObserver) new MutationObserver(function () { suaVaiTro(document); })
+  suaHet();
+  if (ds.length && window.MutationObserver) new MutationObserver(suaHet)
     .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["tabindex", "role"] });
 })();

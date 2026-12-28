@@ -58,8 +58,8 @@
   }
 
   // Gợi ý đổi ngôn ngữ (chạy cả khi không đo, nên đặt trước dòng dừng bên dưới): trình duyệt không có
-  // ngôn ngữ của trang, ở ngoài Việt Nam (đoán theo múi giờ), và trang có bản kia (link hreflang). Một dải nhỏ nằm trong trang, ngay dưới thanh menu
-  // (không nổi đè lên chữ hay nút Bit), bấm × thì không hiện lại. Trang không có thanh menu lẫn <main> thì mới nổi ở cuối màn hình.
+  // ngôn ngữ của trang, ở ngoài Việt Nam (đoán theo múi giờ), và trang có bản kia (link hreflang). Trang có nút đổi tiếng thì nút đó sáng lên; trang không có
+  // thì chèn một dải nhỏ, bấm × thì không hiện lại. Trang không có thanh menu lẫn <main> thì mới nổi ở cuối màn hình.
   function goiYNgonNgu() {
     try {
       var KHOA_TAT = "mhai-goi-y-ngon-ngu-tat";
@@ -78,6 +78,17 @@
       var den = lk.getAttribute("href").replace(/^https:\/\/markhocai\.com/, "");
       if (!den || den === duong) return;
       var chu = sang === "en" ? ["This page is also in English", "Read in English", "Close"] : ["Trang này có bản tiếng Việt", "Đọc bằng tiếng Việt", "Đóng"];
+      // 28/12/2026: dải cũ chèn dưới menu đẩy cả trang xuống 63–91 px sau khi trang đã hiện. Trang có nút đổi tiếng (cai-dat.js)
+      // thì chính nút đó sáng vàng và gọi đúng tên thứ tiếng của người xem, không chèn thêm gì.
+      var nut = document.querySelector(".top-tools .nut-lang");
+      if (nut) {
+        var ten = nut.querySelector("span") || nut;
+        ten.textContent = sang === "en" ? "English" : "Tiếng Việt";
+        nut.classList.add("is-goi-y"); nut.title = chu[0];
+        nut.addEventListener("click", function () { gui("doi-ngon-ngu", { sang: sang }); });
+        gui("goi-y-ngon-ngu", { sang: sang });
+        return;
+      }
       var bar = document.createElement("div");
       bar.id = "goi-y-ngon-ngu";
       bar.setAttribute("role", "region");
@@ -98,8 +109,9 @@
       gui("goi-y-ngon-ngu", { sang: sang });
     } catch (e) {}
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", goiYNgonNgu);
-  else goiYNgonNgu();
+  // File này là script defer: readyState đã là "interactive" nhưng cai-dat.js (tạo nút đổi tiếng) chạy sau, nên luôn chờ DOMContentLoaded
+  if (document.readyState === "complete") goiYNgonNgu();
+  else document.addEventListener("DOMContentLoaded", goiYNgonNgu);
 
   if (!bat && !thu) return;
 

@@ -28,17 +28,21 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
     return a;
   }
+  // Ca đã chơi trong lần mở trang này: "chơi ca khác" ưu tiên ca chưa gặp
+  var daGap = {};
+  function uuTienMoi(a) { a = tron(a); return a.filter(function (c) { return !daGap[c.id]; }).concat(a.filter(function (c) { return daGap[c.id]; })); }
   // Một lượt: D.luot ca ngẫu nhiên, khoảng 3/10 là ca thật để người chơi không bấm "Lừa đảo" cho mọi ca
   function chonLuot() {
     var n = Math.min(D.luot || TAT_CA.length, TAT_CA.length);
-    var that = tron(TAT_CA.filter(function (c) { return c.dap_an === "that"; }));
-    var lua = tron(TAT_CA.filter(function (c) { return c.dap_an !== "that"; }));
+    var that = uuTienMoi(TAT_CA.filter(function (c) { return c.dap_an === "that"; }));
+    var lua = uuTienMoi(TAT_CA.filter(function (c) { return c.dap_an !== "that"; }));
     var soThat = Math.min(that.length, Math.max(1, Math.round(n * 0.3)), n);
     return tron(that.slice(0, soThat).concat(lua.slice(0, n - soThat)));
   }
 
   function batDau() {
     CA = chonLuot();
+    CA.forEach(function (c) { daGap[c.id] = 1; });
     S = { i: 0, dung: 0, tim: 0, tong: 0, sai: [], xong: false, ca: CA };
     window.__ld = S;
     ket.hidden = true;

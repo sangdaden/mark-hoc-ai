@@ -169,6 +169,15 @@ def _th_hinh(D, p):
     return f'<img class="head-art" src="{p}assets/{hinh}" alt="" width="180" height="170">'
 
 
+def _th_moi(ten, p):
+    """Thẻ mời cuối trang thực hành (28/12/2026): trang giáo viên dẫn sang bộ bài giảng."""
+    if ten != "ai-giao-vien":
+        return ""
+    return (f'<a class="th-moi" href="bo-giao-vien.html" data-cta="giao-vien"><img src="{p}assets/san-pham/bo-giao-vien/canh.webp" alt="" width="1200" height="800" loading="lazy">'
+            f'<span class="th-moi-chu"><b>{t("Bộ bài giảng: Kiểm chứng thông tin với AI", "Lesson kit: Fact-checking with AI")}</b>'
+            f'<span>{t("Một tiết 45 phút soạn sẵn: slide, phiếu bài tập, quiz có đáp án và hướng dẫn dạy.", "A ready 45-minute lesson: slides, worksheet, quiz with answers and a teaching guide. In Vietnamese.")}</span>'
+            f'<em>{t("Xem bộ bài giảng", "See the lesson kit")} ›</em></span></a>\n')
+
 def _th_tao(ten_file):
     def tao():
         p = t("", "../")
@@ -184,7 +193,7 @@ def _th_tao(ten_file):
         band = (f'<div class="head-row"><div>\n<p class="eyebrow">{esc(D["eyebrow"])}</p>\n<h1>{esc(D["h1"])}</h1>\n<p class="lead">{esc(D["lead"])}</p>\n'
                 f'</div>{_th_hinh(D, p)}</div>')
         main = (f'<main class="bn th" id="th">\n<link rel="stylesheet" href="{p}assets/thuc-hanh.css?v=dev">\n'
-                f'{ngan}\n<div class="bn-ban">\n{tram_html}<p class="th-ghi">{esc(D["ghi"])}</p>\n'
+                f'{ngan}\n<div class="bn-ban">\n{tram_html}{_th_moi(trang_ten, p)}<p class="th-ghi">{esc(D["ghi"])}</p>\n'
                 f'{khoi_chia_se(BASE + GOC + trang_ten + ".html", D["tieu"], p)}\n</div>\n'
                 f'<noscript><p>{t("Trang cần JavaScript.", "This page needs JavaScript.")}</p></noscript>\n'
                 f'<script type="application/json" id="th-du-lieu">{du_lieu}</script>\n</main>')

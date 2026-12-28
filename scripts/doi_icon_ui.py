@@ -13,6 +13,8 @@ BANG = {  # id Lucide -> id icon tự vẽ
     "award": "huy-chuong", "users": "nhom-nguoi", "smartphone": "dien-thoai", "monitor": "may-tinh-ban",
     "images": "khung-tranh", "message-circle": "bong-thoai", "star": "ngoi-sao", "flame": "ngon-lua",
     "gamepad": "tay-cam-game", "link": "mat-xich", "sparkles": "ngoi-sao-bon-canh",
+    # 28/12/2026: thêm năm hình đã có bản tự vẽ, để hàng "Bạn là ai?" và các nút không còn lẫn icon nét mảnh với icon vẽ tay
+    "gift": "hop-qua", "lightbulb": "bong-den", "book-open": "sach", "file-text": "giay-ghim", "shield-check": "khien", "chong-lua-dao": "khien",
 }
 ve = (GOC / "assets/icon-ve.svg").read_text(encoding="utf-8")
 ui_p = GOC / "assets/icons.svg"

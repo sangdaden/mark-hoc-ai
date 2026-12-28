@@ -33,10 +33,3 @@
   .y p { max-width: min(30ch, 34vw); }
   .y .y-so { font-size: 26px; } .y p { font-size: 21px; }
 }
-/* Thanh "trang này có bản tiếng khác" (theo-doi.js) chèn ngay sau đầu trang: cho nằm nổi dưới menu, chữ lùi xuống */
-.dien .san > #goi-y-ngon-ngu { position: absolute !important; z-index: 4; top: 76px; left: 16px; right: 16px; width: auto !important; margin: 0 auto !important; max-width: 1240px; }
-.dien .san > #goi-y-ngon-ngu ~ .sk .san-chu { padding-top: 142px; }
-@media (min-width: 760px) {
-  .dien .san > #goi-y-ngon-ngu { top: 84px; }
-  .dien .san > #goi-y-ngon-ngu ~ .sk .san-chu { padding-top: clamp(160px, 21vh, 210px); }
-}

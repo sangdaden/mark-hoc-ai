@@ -73,9 +73,8 @@
     nut.addEventListener("click", () => { bao.textContent = nhac({ ngay: layNgay(), url, gio: chon.value, tu }); });
     khung.hidden = false;
   }
-  const nhacHTML = () => '<div class="lt-nhac" hidden><span class="lt-nhac-lich" aria-hidden="true"><i></i><b>7</b></span>' +
-    '<label>' + S.gio + ' <select class="lt-nhac-gio"></select></label><button type="button" class="btn lt-nhac-nut">' + S.nhac + '</button>' +
-    '<p class="lt-nhac-bao" role="status" aria-live="polite"></p></div>';
+  const nhacHTML = () => '<div class="lt-nhac" hidden><label>' + S.gio + ' <select class="lt-nhac-gio"></select></label>' +
+    '<button type="button" class="btn lt-nhac-nut">' + S.nhac + '</button><p class="lt-nhac-bao" role="status" aria-live="polite"></p></div>';
   window.mhaiNhacLT = { gan, nhacHTML };
 
   // ---------- Thẻ "Học tiếp ngày N" ở trang chủ ----------
@@ -92,14 +91,19 @@
     if (d.tro_choi) game = await lay("tro-choi/" + d.tro_choi).catch(() => null);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const link = "lo-trinh-7-ngay.html#ngay-" + d.n;
-    const cham = ngay.map(x => '<li class="' + (xong.indexOf(x.n) >= 0 ? "is-xong" : x.n === d.n ? "is-nay" : "") + '"><span>' + x.n + "</span></li>").join("");
+    // Bảy bậc thang: bậc nào cũng bấm được để mở đúng ngày đó
+    const cham = ngay.map(x => {
+      const x_ = xong.indexOf(x.n) >= 0, nay = x.n === d.n;
+      const ten = (EN ? "Day " : "Ngày ") + x.n + ": " + x.ten + (x_ ? (EN ? ", done" : ", đã xong") : "");
+      return '<li class="' + (x_ ? "is-xong" : nay ? "is-nay" : "") + '"><a href="lo-trinh-7-ngay.html#ngay-' + x.n + '"' + (nay ? ' aria-current="step"' : "") +
+        ' aria-label="' + esc(ten) + '" title="' + esc(ten) + '">' + x.n + "</a></li>";
+    }).join("");
     const nhan = EN ? ["3 videos", "1 game", "1 question"] : ["3 video", "1 trò chơi", "1 câu hỏi"];
-    o.innerHTML = '<div class="ltt-dau"><span class="ltt-so">' + (EN ? "Day" : "Ngày") + "<b>" + d.n + '</b></span><div class="ltt-chu">' +
-      '<p class="eyebrow">' + (EN ? "Your 7-day path · " + xong.length + "/7 days done" : "Lộ trình 7 ngày của bạn · đã xong " + xong.length + "/7") + "</p>" +
-      '<h2 id="ltt-h">' + esc((EN ? "Continue day " : "Học tiếp ngày ") + d.n + ": " + d.ten) + "</h2></div></div>" +
-      '<ol class="ltt-cham" aria-hidden="true">' + cham + "</ol>" +
-      '<div class="ltt-gom"><span>🎬 ' + nhan[0] + "</span>" + (game ? '<span>🧩 ' + esc(game.ten[EN ? "en" : "vi"]) + "</span>" : "") + "<span>❓ " + nhan[2] + "</span></div>" +
-      '<div class="ltt-nut"><a class="btn btn-yt" href="' + link + '">' + (EN ? "Continue day " : "Học tiếp ngày ") + d.n + " ›</a></div>" + nhacHTML();
+    o.innerHTML = '<div class="ltt-trai"><p class="eyebrow">' + (EN ? "Your 7-day path, " + xong.length + " of 7 days done" : "Lộ trình 7 ngày của bạn, đã xong " + xong.length + " trên 7 ngày") + "</p>" +
+      '<h2 id="ltt-h">' + esc((EN ? "Day " : "Ngày ") + d.n + ": " + d.ten) + "</h2>" +
+      '<p class="ltt-gom"><span>🎬 ' + nhan[0] + "</span>" + (game ? "<span>🧩 " + esc(game.ten[EN ? "en" : "vi"]) + "</span>" : "") + "<span>❓ " + nhan[2] + "</span></p></div>" +
+      '<ol class="ltt-cham" aria-label="' + (EN ? "The 7 days" : "Bảy ngày của lộ trình") + '">' + cham + "</ol>" +
+      '<div class="ltt-nut"><a class="btn btn-yt" href="' + link + '">' + (EN ? "Continue day " : "Học tiếp ngày ") + d.n + "</a>" + nhacHTML() + "</div>";
     o.setAttribute("aria-labelledby", "ltt-h");
     o.hidden = false;
     o.querySelector(".ltt-nut a").addEventListener("click", () => do_("lo-trinh-tiep", { ngay: d.n }));

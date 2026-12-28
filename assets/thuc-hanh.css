@@ -311,3 +311,11 @@
   .th-by-luoi { grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 1px; }
   .th-ct-o { width: 40px; height: 36px; }
 }
+
+/* Thẻ mời cuối trang (28/12/2026): trang giáo viên dẫn sang bộ bài giảng */
+.th-moi { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: center; margin: 24px 0; padding: 14px; border-radius: var(--r); background: var(--panel); color: var(--ink); text-decoration: none; box-shadow: 0 var(--bac) 0 var(--canh); }
+.th-moi img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-nho); display: block; }
+.th-moi-chu { display: grid; gap: 6px; justify-items: start; }
+.th-moi b { font: 700 19px/1.35 var(--f-display); }
+.th-moi em { margin-top: 6px; padding: 9px 16px; border-radius: var(--r-nut); background: var(--yellow); color: var(--chu-dam); font: 700 var(--fs-nut)/1.2 var(--f-display); box-shadow: 0 var(--bac-nho) 0 var(--yellow-canh); }
+@media (max-width: 560px) { .th-moi { grid-template-columns: minmax(0, 1fr); } }

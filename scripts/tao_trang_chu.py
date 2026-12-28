@@ -32,7 +32,7 @@ T = {
         title="Mark học AI: học AI dễ hiểu, dùng được ngay",
         desc="Học AI bằng tiếng Việt cho người không rành kỹ thuật: video ngắn, bài học, trò chơi thực hành, trạm chống lừa đảo và sách miễn phí.",
         loi="Học AI dễ hiểu, <span>dùng được ngay</span>", lead="Video ngắn và bài học bằng tiếng Việt, cho người không rành kỹ thuật.",
-        bat_dau="Học bài đầu tiên", thang=("Trong trang", "Học", "Làm thử", "Tra cứu", "Video mới", "Sách"), yt="Đăng ký kênh YouTube", canh="Mark và robot Bit trên sân thượng tòa nhà, phía sau là thành phố",
+        bat_dau="Học bài đầu tiên", thang=("Trong trang", "Học", "Làm thử", "Tra cứu", "Video mới", "Sách"), theo_nghe="Chọn theo nghề", canh="Mark và robot Bit trên sân thượng tòa nhà, phía sau là thành phố",
         dien=("Bước", ("Đọc trong một phút", "Mỗi bài chỉ nói một ý, bằng lời dễ hiểu."), ("Làm thử ngay", "Bấm, kéo, chọn ngay trên trang, không cần cài gì."), ("Trả lời vài câu", "Biết liền mình đã hiểu hay chưa."), "Xong một bài, <span>lên một bậc</span>"),
         t4="Tầng 4: Học", t3="Tầng 3: Làm thử", t2="Tầng 2: Tra cứu", t1="Tầng trệt: Tiệm sách", bang="Bảng tin: video mới", het="Xem hết",
         hoc=("Tất cả bài học", "Chia thành 7 vùng dễ chọn"), lich=("Lộ trình 7 ngày", "Mỗi ngày 3 video và 1 việc 10 phút"),
@@ -50,7 +50,7 @@ T = {
         title="Mark học AI: learn AI the easy way, use it right away",
         desc="Learn AI in plain words, made for people who are not technical: short lessons, hands-on games, a scam help desk and a glossary.",
         loi="Learn AI the easy way, <span>use it right away</span>", lead="Short lessons in plain words. The videos are in Vietnamese.",
-        bat_dau="Start lesson 1", thang=("On this page", "Learn", "Try it", "Look up", "New videos", "Books"), yt="Subscribe on YouTube", canh="Mark and Bit the robot on a rooftop, with the city behind them",
+        bat_dau="Start lesson 1", thang=("On this page", "Learn", "Try it", "Look up", "New videos", "Books"), theo_nghe="Find your path", canh="Mark and Bit the robot on a rooftop, with the city behind them",
         dien=("Step", ("Read for a minute", "Each lesson makes one point, in plain words."), ("Try it yourself", "Tap, drag and choose right on the page. Nothing to install."), ("Take a quick quiz", "See right away if you got it."), "Finish a lesson, <span>move up a step</span>"),
         t4="Floor 4: Learn", t3="Floor 3: Try it", t2="Floor 2: Look it up", t1="Ground floor: Bookshop", bang="Notice board: new videos", het="See all",
         hoc=("All lessons", "Sorted into 7 easy areas"), lich=("7-day path", "3 videos and one 10-minute task a day"),
@@ -162,7 +162,7 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
   <p class="lead">{S["lead"]}</p>
 </div>
 <div class="san-canh" role="img" aria-label="{S["canh"]}"></div>
-<p class="san-nut"><a class="nut" id="nut-hoc" data-tang="hero" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a><a class="nut phu" href="{kenh["youtube"]}" target="_blank" rel="noopener">{S["yt"]}</a></p>
+<p class="san-nut"><a class="nut" id="nut-hoc" data-tang="hero" href="bai/07-chatbot-doan-chu.html">{S["bat_dau"]}</a><a class="nut phu" id="nut-nghe" data-tang="hero-nghe" href="lo-trinh-nganh.html">{S["theo_nghe"]}</a></p>
 </div>
 </div>
 {canh_dien(S)}
@@ -174,12 +174,12 @@ var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high
     <h2 id="t4">{S["t4"]}</h2>
     <div class="ltt" id="hoc-tiep" hidden></div>
     <div class="cua-ban" id="cua-ban" hidden></div>
+    <div class="ban-la-ai" id="ban-la-ai" role="group" aria-labelledby="ban-la-ai-h" hidden></div>
     <div class="cac-cua cac-hoc">
       {cua("hoc", "hoc.html", " cs-lon", "(min-width:900px) 760px, 92vw", False)}
       {cua("lich", "lo-trinh-7-ngay.html")}
       {cua("kiemtra", "kiem-tra.html")}
     </div>
-    <div class="ban-la-ai" id="ban-la-ai" role="group" aria-labelledby="ban-la-ai-h" hidden></div>
   </div></section>
 
   <section class="tang" id="lam-thu" aria-labelledby="t3"><div class="trong">

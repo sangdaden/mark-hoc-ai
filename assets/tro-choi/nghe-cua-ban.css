@@ -1,8 +1,8 @@
 /* Mô phỏng "Nghề của bạn với AI" (nghe-cua-ban.html, nghe-cua-ban.js): chọn nghề, một ngày làm việc gắn nhãn AI, đấu 3 vòng với AI */
-.nc { max-width: 1240px; margin: 0 auto; padding: 20px 16px 56px; display: grid; gap: 28px; }
+.nc { max-width: 1240px; margin: 0 auto; padding: 20px 16px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .nc-dau { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .nc-tien { margin: 0; font: 700 13px/1.4 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--blue-chu); }
-.nc-khoi { display: grid; gap: 14px; }
+.nc-khoi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .nc-khoi[hidden] { display: none; }
 .nc-h { margin: 0; font: 800 clamp(21px, 3vw, 28px)/1.25 var(--f-display); }
 
@@ -13,7 +13,7 @@
 .nc-chip:has(.nc-chip-hinh) { padding-left: 6px; }
 .nc-chip-hinh { flex: none; display: block; width: 40px; height: 48px; }
 .nc-chip-hinh img { display: block; width: 40px; height: 48px; }
-.nc-go { display: grid; gap: 6px; max-width: 520px; font-size: 14px; color: var(--muted); }
+.nc-go { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; max-width: 520px; font-size: 14px; color: var(--muted); }
 .nc-go-hang { display: flex; gap: 8px; }
 .nc-go input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--panel); color: var(--ink); font: 400 16px var(--f-body); }
 .nc-bao { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1.5px dashed var(--edge); }
