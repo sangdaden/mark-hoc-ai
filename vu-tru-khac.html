@@ -725,7 +725,11 @@
   var loc = document.querySelector(".vtk-loc"); if (!loc) return;
   var chip = loc.querySelectorAll("a[data-loc]"), khoi = document.querySelectorAll(".vtk-khoi");
   function chon(ma) {
-    chip.forEach(function (a) { a.toggleAttribute("aria-current", a.dataset.loc === ma); });
+    chip.forEach(function (a) {
+      a.toggleAttribute("aria-current", a.dataset.loc === ma);
+      // Điện thoại: hàng chip cuộn ngang, đưa chip đang chọn vào giữa hàng (chỉ cuộn hàng chip, không cuộn trang)
+      if (a.dataset.loc === ma) loc.scrollLeft += a.getBoundingClientRect().left - loc.getBoundingClientRect().left - (loc.clientWidth - a.offsetWidth) / 2;
+    });
     khoi.forEach(function (k) { k.hidden = !!ma && k.dataset.loai !== ma; });
   }
   loc.addEventListener("click", function (e) {

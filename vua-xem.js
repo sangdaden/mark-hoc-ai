@@ -10,12 +10,12 @@
     vxTieuDe: "Just watched a Mark video?", vxDan: "Tap one to read its short lesson.", vxSoDan: "Watched another one? Type the number shown on the video:", vxO: "Video number",
     vxMo: "Open lesson", vxKhong: n => "Video #" + n + " has no lesson here yet. Try the quick quiz below.", vxMoi: n => "Video #" + n + " is a new channel video, its lesson is not on the site yet.", vxXemKenh: "See it in the new videos list ›",
     vxBai: n => "Lesson for video #" + n, vxDoc: "Read the 1-minute lesson ›", vxQuiz: "Quick quiz (2 min)", vxGame: "Play the AI game", vxDong: "Close",
-    vxNho: "Hi, I'm Mark!", vxTikTok: "Just watched Mark on TikTok?", vxLua: "Scam or real?", vxTrang: "Just look around the site ›"
+    vxNho: "Hi, I'm Mark!", vxTikTok: "Just watched Mark on TikTok?", vxLua: "Scam or real?", vxTrang: "Just look around the site ›", vxMang: "Could not load the video list. Check your connection and try again."
   } : {
     vxTieuDe: "Vừa xem video của Mark?", vxDan: "Bấm vào video để đọc bài học ngắn của nó.", vxSoDan: "Bạn xem video khác? Gõ số in trên video:", vxO: "Số video",
     vxMo: "Mở bài", vxKhong: n => "Video #" + n + " chưa có bài trên trang. Thử bài kiểm tra nhanh bên dưới nhé.", vxMoi: n => "Video #" + n + " là video mới trên kênh, bài trên trang chưa làm xong.", vxXemKenh: "Xem trong danh sách video mới ›",
     vxBai: n => "Bài của video #" + n, vxDoc: "Đọc bài 1 phút ›", vxQuiz: "Kiểm tra nhanh (2 phút)", vxGame: "Chơi game học AI", vxDong: "Đóng",
-    vxNho: "Chào bạn, mình là Mark!", vxTikTok: "Vừa xem Mark trên TikTok?", vxLua: "Lừa đảo hay thật?", vxTrang: "Mình chỉ muốn xem trang ›"
+    vxNho: "Chào bạn, mình là Mark!", vxTikTok: "Vừa xem Mark trên TikTok?", vxLua: "Lừa đảo hay thật?", vxTrang: "Mình chỉ muốn xem trang ›", vxMang: "Chưa tải được danh sách video. Bạn kiểm tra mạng rồi bấm lại nhé."
   };
   const thamSo = new URLSearchParams(location.search);
   const vSo = parseInt(thamSo.get("v"), 10);
@@ -28,7 +28,7 @@
   const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const load = ten => fetch(goc + "data/" + ten + ".json", { cache: "no-cache" }).then(r => r.json());
   let bySo = null, kenh = {}, soLon = 0, henMoi = null;
-  const taiMoi = () => henMoi || (henMoi = load("vua-xem").then(d => d[EN ? "en" : "vi"] || []).catch(() => []));
+  const taiMoi = () => henMoi || (henMoi = load("vua-xem").then(d => d[EN ? "en" : "vi"] || []).catch(() => { henMoi = null; return []; }));
   const taiVideo = async () => {
     if (bySo) return bySo;
     const [videos, k, videosEn, moi] = await Promise.all([load("videos"), load("kenh").catch(() => ({})), EN ? load("en/videos").catch(() => ({})) : {}, taiMoi()]);
@@ -71,7 +71,7 @@
     const an = () => { try { sessionStorage.setItem("mhai-an-vua-xem", "1"); } catch (e) {} };
     const dong = () => { an(); if (vx.open) vx.close(); };
     const moSo = async so => {
-      await taiVideo();
+      try { await taiVideo(); } catch (e) { bao.textContent = S.vxMang; return; }
       if (bySo[so]) {
         an();
         if (window.mhaiDo) window.mhaiDo("vua-xem-video", { hanh_dong: "go-so", so: String(so), nguon: nguon || "khac" });
