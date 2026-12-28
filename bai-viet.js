@@ -30,6 +30,8 @@
     // Ngày trên đầu bài: chưa tới ngày thì ghi "Ra mắt" thay cho "Lên kênh"
     // Video chưa có lịch đăng ("sap" trong lich-ra-mat.json, Sang chọn 24/11/2026): bỏ ngày cũ, ghi "Sắp ra mắt"
     var soBai = (location.pathname.match(/\/bai\/0*(\d+)-[^/]*$/) || [])[1], sap = !!soBai && lich[soBai] === "sap";
+    // Đã qua ngày ra mắt mà bài chưa gắn mã video: bỏ dòng "Video này sắp ra mắt" vì đầu bài đang ghi "Lên kênh dd/mm"
+    if (soBai && lich[soBai] && lich[soBai] <= homNay) document.querySelectorAll(".soon-note").forEach(function (el) { el.remove(); });
     document.querySelectorAll("time.ngay-dang").forEach(function (el) {
       if (sap) el.textContent = document.querySelector(".yt-lite") ? (EN ? "Lesson video" : "Có video bài học") : EN ? "Coming soon" : "Sắp ra mắt";
       else if (el.getAttribute("datetime") > homNay) el.textContent = el.textContent.replace(EN ? "Published" : "Lên kênh", EN ? "Coming" : "Ra mắt");

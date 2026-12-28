@@ -175,8 +175,8 @@
 
   // ===== Trang lộ trình =====
   async function trangLoTrinh() {
-    const [D, videosVi, nhanhV, lich, kenh, videosEn, nhanhEn] = await Promise.all([loadD(), load("videos"), load("video-nhanh").catch(() => ({})),
-      load("lich-ra-mat").catch(() => ({})), load("kenh").catch(() => ({})), EN ? load("en/videos") : null, EN ? load("en/video-nhanh").catch(() => ({})) : null]);
+    const [D, videosVi, nhanhV, lich, kenh, videosEn, nhanhEn, yt] = await Promise.all([loadD(), load("videos"), load("video-nhanh").catch(() => ({})),
+      load("lich-ra-mat").catch(() => ({})), load("kenh").catch(() => ({})), EN ? load("en/videos") : null, EN ? load("en/video-nhanh").catch(() => ({})) : null, load("youtube-id").catch(() => ({}))]);
     // Bản Anh: tên và mô tả video lấy từ data/en/videos.json (bài viết en/bai/ cùng tên file)
     const videos = EN ? videosVi.map(v => Object.assign({}, v, videosEn[v.so] || {})) : videosVi;
     const bySo = {};
@@ -194,7 +194,7 @@
         const v = bySo[so];
         ten = v.chu_de.replace(/^.*?\((?:Phần|Part) \d+\/\d+\):\s*/, "");
         link = "bai/" + pad(so) + "-" + v.slug + ".html";
-        if (lich[so] && lich[so] > homNay) ghi = /^\d{4}-/.test(lich[so]) ? S.raMat(lich[so]) : S.sapRa;
+        if (lich[so] && lich[so] > homNay && !(lich[so] === "sap" && yt[so])) ghi = /^\d{4}-/.test(lich[so]) ? S.raMat(lich[so]) : S.sapRa;
       } else if (LAM_THEO[so]) {
         ten = LAM_THEO_TEN[so]; link = LAM_THEO[so]; ghi = S.lamTheo;
       } else if (nhanhV[so]) {

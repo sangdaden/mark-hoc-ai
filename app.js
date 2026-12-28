@@ -58,10 +58,10 @@
   // series-bia.json: ảnh bìa từng series (scripts/tao_anh.py) cho đầu series và nút chọn series
   // noi-bat.json: pho_bien = video được xem nhiều nhất (scripts/gom_video.py tính từ sổ cái), noi_bat = video Sang chọn tay
   // nhom-series.json: nhóm lớn cho hàng chọn chủ đề (Sang 15/10: 59 series xếp một hàng cuộn ngang quá dài)
-  const [kenh, seriesVi, videosVi, banDo, lich, seriesEn, videosEn, anh, biaSeries, noiBat, nhomData, soLieu, tuongTac] = await Promise.all([load("kenh"), load("series"), load("videos"),
+  const [kenh, seriesVi, videosVi, banDo, lich, seriesEn, videosEn, anh, biaSeries, noiBat, nhomData, soLieu, tuongTac, yt] = await Promise.all([load("kenh"), load("series"), load("videos"),
     load(EN ? "en/ban-do" : "ban-do"), load("lich-ra-mat").catch(() => ({})),
     EN ? load("en/series") : null, EN ? load("en/videos") : null, load("anh").catch(() => ({})), load("series-bia").catch(() => ({})),
-    load("noi-bat").catch(() => ({})), load("nhom-series").catch(() => ({ nhom: [] })), load("so-lieu-kenh").catch(() => null), load("tuong-tac").catch(() => ({ video: [] }))]);
+    load("noi-bat").catch(() => ({})), load("nhom-series").catch(() => ({ nhom: [] })), load("so-lieu-kenh").catch(() => null), load("tuong-tac").catch(() => ({ video: [] })), load("youtube-id").catch(() => ({}))]);
   // Bản tiếng Anh: thay tên/mô tả bằng bản dịch, giữ tên tiếng Việt (ytTen) để tìm video trên YouTube
   const series = EN ? seriesVi.map(s => Object.assign({}, s, seriesEn[s.id] || {})) : seriesVi;
   const videos = videosVi.map(v => {
@@ -73,7 +73,8 @@
   const homNay = /^\d{4}-\d{2}-\d{2}$/.test(homNayQ || "") ? homNayQ
     : new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
   // "sap" trong lich-ra-mat.json: video chưa có lịch đăng (Sang chọn 24/11/2026), hiện "Sắp ra mắt" không ghi ngày
-  const chuaRa = so => !!lich[so] && lich[so] > homNay;
+  // Bài "sap" đã có video trên YouTube (youtube-id.json) thì xem được ngay trong bài, không ghi "Sắp ra mắt" (giống bai-viet.js)
+  const chuaRa = so => !!lich[so] && lich[so] > homNay && !(lich[so] === "sap" && yt[so]);
   const nhanRa = so => /^\d{4}-/.test(lich[so]) ? S.raMat + ngayThang(lich[so]) : S.sapRa;
   // Nhãn gây chú ý: Xem nhiều (pho_bien), Nổi bật (noi_bat), Mới (ra mắt trong 7 ngày gần nhất)
   const truoc7 = new Date(Date.parse(homNay) - 6 * 864e5).toISOString().slice(0, 10);
@@ -135,7 +136,8 @@
     return { ...s, items };
   }).filter(g => g.items.length);
 
-  const ytLink = v => kenh.youtube + "/search?query=" + encodeURIComponent(v.ytTitle);
+  // Có mã video thì mở thẳng video, chưa có mới tìm theo tên trên kênh
+  const ytLink = v => yt[v.so] ? "https://www.youtube.com/" + (yt[v.so].loai === "dai" ? "watch?v=" : "shorts/") + yt[v.so].id : kenh.youtube + "/search?query=" + encodeURIComponent(v.ytTitle);
   const pad = n => String(n).padStart(2, "0");
   // Mỗi video có một bài viết tĩnh (scripts/tao_bai_viet.py) để Google tìm thấy
   const baiLink = v => "bai/" + pad(v.so) + "-" + v.slug + ".html";

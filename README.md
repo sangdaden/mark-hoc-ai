@@ -70,4 +70,4 @@ Cũng do `scripts/tao_anh.py` tạo (mọi series, không theo ngưỡng video m
 ## Trình phát YouTube trong bài (video mới, từ 303)
 `python3 scripts/cap_nhat_youtube.py` (chạy mỗi tuần, sau khi cập nhật sổ cái) đọc `videos/so-cai/so-cai.json`, lấy mã các bài YouTube đã đăng (`PUBLISHED`, `publicUrl`), ưu tiên video dài rồi tới Short, ghi `data/youtube-id.json` cho video từ `VIDEO_MOI_TU`. Bài có mã thì đầu bài là ảnh bìa có nút phát, bấm mới tải trình phát `youtube-nocookie.com` (`bai-viet.js`); chưa có mã thì ảnh bìa kèm biểu tượng các nền tảng. Thử giao diện: `--thu 303=<mã 11 ký tự>` (đừng dùng khi đăng thật). Chạy xong thì chạy `scripts/tao_bai_viet.py`.
 
-Bài cũ còn ghi "Video này sắp ra mắt" dù video đã có trên kênh: thêm mã vào `data/youtube-id.json` rồi chạy `python3 scripts/gan_video_bai.py` (sửa thẳng nút và khung phát trong `bai/`, `en/bai/`, không cần `tao_bai_viet.py`).
+Bài cũ còn ghi "Video này sắp ra mắt", hoặc nút "Xem video" còn mở trang tìm kiếm của kênh, dù video đã có trên kênh: thêm mã vào `data/youtube-id.json` rồi chạy `python3 scripts/gan_video_bai.py` (sửa thẳng nút và khung phát trong `bai/`, `en/bai/`, không cần `tao_bai_viet.py`).

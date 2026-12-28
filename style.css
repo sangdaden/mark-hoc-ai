@@ -4023,6 +4023,9 @@ html:root:not(:has(.vtk-trang)) body main .post :is(.hbai-doan, .hbai-kiem, .try
 html:root:not(:has(.vtk-trang)) main .dv-goi-chinh, html:root:not(:has(.vtk-trang)) main .dv-goi-chinh :is(h3, li, span) { background: var(--nen-dam); color: var(--chu-sang); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh { box-shadow: 0 var(--bac-the) 0 var(--nen-dam-canh); }
 html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-gia b { color: var(--yellow); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-gia span { color: var(--chu-sang-phu); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh li svg { color: var(--yellow); filter: brightness(0) saturate(100%) invert(82%) sepia(60%) saturate(900%) hue-rotate(352deg); } html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .dv-nhan { background: var(--yellow); color: var(--chu-dam); }
 html:root:not(:has(.vtk-trang)) main .dv-buoc .way-no { background: var(--khu); color: var(--chu-sang); }
+/* Các bước mua nằm trong gói chính (trang Bộ giáo viên): chữ phụ sáng trên nền đậm, ô số giữ màu vàng */
+html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .way p { color: var(--chu-sang-phu); }
+html:root:not(:has(.vtk-trang)) main .dv-goi-chinh .way .way-no { background: var(--yellow); color: var(--chu-dam); }
 
 /* Trang chủ: mỗi tầng một màu tường, có gờ sàn ngăn tầng */
 html:root:not(:has(.vtk-trang)) body.toa-nha .tang { border-bottom: 10px solid var(--tuong-san); background: var(--tg, none); }
