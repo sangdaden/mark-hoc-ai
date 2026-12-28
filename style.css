@@ -4044,6 +4044,11 @@ html:root:not(:has(.vtk-trang)) body.toa-nha #lam-thu .cs { box-shadow: 0 var(--
 /* nút lên đầu trang là việc phụ: màu chàm, không tranh với nút vàng */
 html:root:not(:has(.vtk-trang)) body .to-top { background: var(--chon); color: var(--chon-chu); border: 0; }
 html:root:not(:has(.vtk-trang)) body main .vm-dong { border: 0; background: none; }
+/* Kết quả tìm ở trang Học xếp theo độ khớp: dòng tên series dưới tên bài, thẻ series cùng chủ đề ở cuối */
+.kq-tim .row-series { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.kq-series { margin: 32px 0 0; }
+@media (max-width: 760px) { #chips.dang-tim { display: none; } }
+
 /* Giữ chỗ cho ô nội dung còn trống trong lúc chờ JavaScript vẽ, để phần dưới không bị đẩy xuống (CLS) */
 body.sub main > :is(#tv-san, #cg-san, #dk-san, #di-khu, #dt-san, #ld-san, #mt-khu, #gh-san, .bd-khu):empty { min-height: 60vh; }
 body.sub main > #bt-trang { min-height: 60vh; }
