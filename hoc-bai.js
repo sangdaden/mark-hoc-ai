@@ -35,7 +35,7 @@
     thuDuocChu: "Nice. Save the prompt somewhere you can find it again.", thuSauChu: "No problem. The prompt stays here when you're ready.",
     thuLaChu: "What to look for:", thuChung: ["Did the AI do exactly what you asked?", "Not happy? Keep chatting and say what's wrong: shorter, simpler, add an example."],
     bitNhan: "Ask Bit about this lesson", bitMeo: "Bit answers with a passage from Mark's lessons, with a link.",
-    tienDo: "This lesson:", buoc: ["Read", "Try", "Check"], xongDem: function (n) { return n + "/3 done"; }, toi: "Go to",
+    tienDo: "This lesson:", buoc: ["Read", "Try", "Check"], xongDem: function (n) { return n + "/3 done"; }, toi: "go to this part", daXong: "done",
     choiDau: "Done reading? Now try it yourself", choiTieu: "Try it in 60 seconds", choiNut: "Play right here", choiMeo: "The game opens right on this page.", choiGon: "Collapse the game"
   } : {
     doanNhan: "Đoán trước", doanMeo: "Không chấm điểm. Đoán trước khi đọc giúp nhớ lâu hơn, kể cả khi đoán sai.",
@@ -52,7 +52,7 @@
     thuDuocChu: "Tốt quá. Lưu prompt này vào chỗ dễ tìm để dùng lại.", thuSauChu: "Không sao. Prompt vẫn nằm đây khi bạn sẵn sàng.",
     thuLaChu: "Nên để ý:", thuChung: ["AI có làm đúng việc bạn nhờ không?", "Chưa ưng thì nhắn tiếp và nói rõ chỗ chưa ưng: ngắn hơn, dễ hiểu hơn, thêm ví dụ."],
     bitNhan: "Hỏi Bit về bài này", bitMeo: "Bit trả lời bằng đúng đoạn trong bài của Mark, kèm link.",
-    tienDo: "Bài này:", buoc: ["Đọc", "Thử", "Kiểm"], xongDem: function (n) { return "xong " + n + "/3"; }, toi: "Tới phần",
+    tienDo: "Bài này:", buoc: ["Đọc", "Thử", "Kiểm"], xongDem: function (n) { return "xong " + n + "/3"; }, toi: "tới phần này", daXong: "đã xong",
     choiDau: "Đọc xong rồi? Giờ chơi thử", choiTieu: "Thử 60 giây", choiNut: "Chơi ngay ở đây", choiMeo: "Trò chơi mở ngay trong trang, không cần chuyển trang.", choiGon: "Thu gọn trò chơi"
   };
 
@@ -79,7 +79,7 @@
   function veDai() {
     if (!dai) return;
     var n = 0;
-    [].forEach.call(dai.querySelectorAll("li"), function (li) { var k = li.dataset.buoc, co = !!td[k]; if (co) n++; li.classList.toggle("is-xong", co); li.querySelector("i").textContent = co ? "✓" : String(["doc", "thu", "kiem"].indexOf(k) + 1); });
+    [].forEach.call(dai.querySelectorAll("li"), function (li) { var k = li.dataset.buoc, co = !!td[k]; if (co) n++; li.classList.toggle("is-xong", co); li.querySelector("i").textContent = co ? "✓" : String(["doc", "thu", "kiem"].indexOf(k) + 1); var b = li.querySelector("button"); b.setAttribute("aria-label", b.textContent + (co ? ", " + S.daXong : "") + ", " + S.toi); });
     var dem = dai.querySelector(".hbai-dai-dem"); if (dem) dem.textContent = S.xongDem(n);
   }
   function taoDai() {
@@ -91,8 +91,8 @@
     var DICH = { doc: function () { return docChinh.querySelector("section") || docChinh; }, thu: function () { return document.querySelector("aside.try, #thu-choi"); }, kiem: function () { var k = document.querySelector(".hbai-kiem-khung"); return k && (k.closest("section, aside, div.hbai-hop") || k); } };
     ["doc", "thu", "kiem"].forEach(function (k, i) {
       var li = el("li"); li.dataset.buoc = k;
-      var b = el("button"); b.type = "button"; b.setAttribute("aria-label", S.toi + " " + S.buoc[i]);
-      b.appendChild(el("i")); b.appendChild(document.createTextNode(S.buoc[i]));
+      var b = el("button"); b.type = "button";
+      b.appendChild(el("i")); b.appendChild(document.createTextNode(" " + S.buoc[i]));
       b.addEventListener("click", function () { var t = DICH[k](); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
       li.appendChild(b); ol.appendChild(li);
     });

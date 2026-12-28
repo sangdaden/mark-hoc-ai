@@ -25,8 +25,8 @@
 
 .hd { position: fixed; inset: 0; z-index: 100000; }
 .hd.hd-giua { background: rgba(15, 23, 42, .66); }
-.hd-soi { position: fixed; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 4px var(--yellow), 0 0 0 200vmax rgba(15, 23, 42, .66); }
-.hd-bong { position: fixed; display: grid; gap: 12px; padding: 16px 16px 12px; border-radius: 18px; background: var(--panel); color: var(--ink);
+.hd-soi { position: fixed; top: 0; left: 0; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 4px var(--yellow), 0 0 0 200vmax rgba(15, 23, 42, .66); }
+.hd-bong { position: fixed; top: 0; left: 0; display: grid; gap: 12px; padding: 16px 16px 12px; border-radius: 18px; background: var(--panel); color: var(--ink);
   border: 1px solid var(--edge); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 .hd-r { display: flex; gap: 12px; align-items: flex-start; padding-right: 26px; }
 .hd-bit { width: 52px; height: 52px; flex: none; }
@@ -52,6 +52,6 @@
 .hd-chinh { background: var(--blue); color: var(--on); padding-inline: 20px; }
 .hd-nut:focus-visible, .hd-x:focus-visible, .hd-mo:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
-  .hd-soi, .hd-bong { transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease; }
+  .hd-soi, .hd-bong { transition: transform .3s ease, width .3s ease, height .3s ease; }
 }
 @media print { .hd, .hd-mo, .hd-mo-hang { display: none !important; } }

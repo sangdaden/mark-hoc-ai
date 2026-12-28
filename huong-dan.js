@@ -209,7 +209,9 @@
       if (window.frameElement && window.parent !== window) { e.style.scrollMarginTop = "24px"; e.scrollIntoView({ behavior: kieu, block: hep ? "start" : "center" }); return; }
     } catch (x) {}
     var r = e.getBoundingClientRect(), h = window.innerHeight;
-    var dich = hep || r.height > h - 260 ? r.top - 24 : r.top - (h - r.height) / 2;
+    // Lướt qua đầu trang thì đầu trang ghim lại và che mất phần trên của chỗ được soi: chừa đúng khoảng scroll-padding-top trong style.css
+    var che = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 24;
+    var dich = hep || r.height > h - 260 ? r.top - che : r.top - (h - r.height) / 2;
     window.scrollTo({ top: Math.max(0, window.pageYOffset + dich), behavior: kieu });
   }
 
@@ -227,13 +229,6 @@
     } else {
       var r = chi.getBoundingClientRect();
       soi.hidden = false;
-      soi.style.left = (r.left - pad) + "px";
-      soi.style.top = (r.top - pad) + "px";
-      soi.style.width = (r.width + pad * 2) + "px";
-      soi.style.height = (r.height + pad * 2) + "px";
-      // Khoét lỗ đúng chỗ được soi để bấm xuyên qua được (evenodd: khung ngoài trừ khung trong)
-      var L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), R = r.right + pad, B = r.bottom + pad;
-      lop.style.clipPath = "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, " + L + "px " + T + "px, " + L + "px " + B + "px, " + R + "px " + B + "px, " + R + "px " + T + "px, " + L + "px " + T + "px)";
       if (hep) {
         // Điện thoại: lời Bit nằm dưới chỗ được soi nếu vừa, không thì sát đáy màn hình
         x = 12;
@@ -247,10 +242,20 @@
         else { x = (k.w - bw) / 2; y = k.top + k.h - bh - 16; }
         x = Math.max(12, Math.min(x, k.w - bw - 12));
       }
+      y = Math.max(k.top + 8, y);
+      // Chỗ được soi cao gần hết màn hình thì lời Bit phải nằm đè lên nó: cắt chỗ soi ngay trên lời Bit, không thì lỗ khoét ăn mất chữ và nút "Tiếp"
+      var L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), R = r.right + pad, B = r.bottom + pad;
+      if (B > y - 10 && T < y - 60 && L < x + bw && R > x) B = y - 10;
+      dat(soi, r.left - pad, r.top - pad);
+      soi.style.width = (r.width + pad * 2) + "px";
+      soi.style.height = (B - r.top + pad) + "px";
+      // Khoét lỗ đúng chỗ được soi để bấm xuyên qua được (evenodd: khung ngoài trừ khung trong)
+      lop.style.clipPath = "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, " + L + "px " + T + "px, " + L + "px " + B + "px, " + R + "px " + B + "px, " + R + "px " + T + "px, " + L + "px " + T + "px)";
     }
-    bong.style.left = Math.round(x) + "px";
-    bong.style.top = Math.round(Math.max(k.top + 8, y)) + "px";
+    dat(bong, Math.round(x), Math.round(Math.max(k.top + 8, y)));
   }
+  // Dời bằng transform, không bằng left/top: trình duyệt không tính là nhảy bố cục (CLS) và chuyển động mượt hơn
+  function dat(e, x, y) { e.style.transform = "translate(" + x + "px, " + y + "px)"; }
 
   // Nút "Cách chơi". Trang nhiều trạm (mỗi trạm có tiêu đề h2): mỗi trạm một nút nằm ngang hàng tiêu đề trạm,
   // mở đúng hướng dẫn của trạm đó (Sang 18/10, cho gọn đầu trang). Trang một trò: ở đầu màn chơi, không ở đầu trang
