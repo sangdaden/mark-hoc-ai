@@ -141,7 +141,7 @@ footer { margin-top: 28px; }
   section, footer { grid-column: 2; }
   section { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; margin-top: 16px; }
 }
-html[lang="en"] .toc::before { content: "In this article"; }
+@media (min-width: 1000px) { html[lang="en"] .toc::before { content: "In this article"; } } /* chỉ cột mục lục máy tính có dòng này; để ngoài thì chữ chen vào hàng chip điện thoại */
 
 /* Tiến độ đọc: vạch màu nhấn của bìa nằm ở mép dưới thanh trên cùng (doc.js gắn vào .mhai-thanh, không đè nút quay về), mục đang đọc sáng lên trong mục lục (assets/vu-tru-khac/doc.js) */
 .vtk-tien-do { position: fixed; top: var(--thanh-cao); left: 0; right: 0; height: 3px; z-index: 20; pointer-events: none; background: rgb(15 23 42 / .12); }
@@ -300,3 +300,17 @@ html[lang="en"] .toc::before { content: "In this article"; }
 
 /* Dòng nguồn và danh sách "Đọc tiếp": đường link dài (github.com/...) được ngắt dòng, không đẩy trang tràn ngang ở khổ 320px */
 .reads, .nguon { overflow-wrap: anywhere; }
+
+/* Khối "Đọc tiếp" cuối bài (scripts/tao_vu_tru_khac.py chen_doc_tiep): điện thoại, máy bảng không có cột tiện ích nên đây là đường sang bài kế */
+.vtk-tiep { margin-top: 16px; }
+.vtk-tiep-bai { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1.5px solid var(--rule); border-left: 4px solid var(--cam); border-radius: 16px;
+  background: var(--paper); color: var(--ink); text-decoration: none; }
+.vtk-tiep-bai:hover { border-color: var(--cam); }
+.vtk-tiep-bai img { flex: none; width: 76px; height: auto; }
+.vtk-tiep-bai span { min-width: 0; }
+.vtk-tiep-bai small { display: block; font: 600 .72rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cam); }
+.vtk-tiep-bai b { display: block; margin: 4px 0; font: 700 1.15rem/1.3 var(--font-display); }
+.vtk-tiep-bai em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 400 .92rem/1.5 var(--font-body); color: var(--muted); }
+.vtk-tiep-het { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (min-width: 1000px) { .vtk-tiep { grid-column: 2; } .vtk-tiep-het { color: var(--bia-nhan, #FBBF24); } } /* từ 1000px khối nằm trên nền màu bìa như footer */
+@media print { .vtk-tiep { display: none; } }

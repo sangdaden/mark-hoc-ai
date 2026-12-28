@@ -7,7 +7,7 @@
 Trang công cụ: ảnh theo bảng TRANG. Bài học (bai/): ảnh theo loạt bài, lấy id loạt từ đường dẫn "hoc.html#<id>".
 Chạy lại bao nhiêu lần cũng ra một kết quả. Chạy sau các script tạo trang khác.
 Ảnh: assets/anh/nha/s-<tên>.webp 800x533, xuất từ bộ dựng (brainstorm/web-phong-cach-moi/nguon/ban-lam-27-12/ser-ds.js).
-Bìa sách, bìa sản phẩm, trang Vũ Trụ Khác và các trang đã có cảnh (tu-dien, kiem-tra, lộ trình, trạm chống lừa đảo) giữ nguyên.
+Bìa sách, trang sản phẩm (cảnh riêng assets/san-pham/*/canh.webp), trang Vũ Trụ Khác và các trang đã có cảnh (tu-dien, kiem-tra, lộ trình, trạm chống lừa đảo) giữ nguyên.
 """
 import json, re, sys
 from pathlib import Path

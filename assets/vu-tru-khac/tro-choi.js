@@ -62,7 +62,13 @@
     s.appendChild(tao("p", "tc-hoi", t.hoi));
     return s;
   }
-  function chanNguon(s, t) { s.appendChild(tao("p", "tc-nguon", t.nguon)); }
+  // Nguồn của trò dài trung bình 500 chữ cái: gập lại để người đọc điện thoại không phải lướt qua cả màn hình chữ nhỏ mới tới bài
+  function chanNguon(s, t) {
+    var d = tao("details", "tc-nguon");
+    d.appendChild(tao("summary", "", en ? "Sources and notes" : "Nguồn và ghi chú"));
+    d.appendChild(tao("p", "", t.nguon));
+    s.appendChild(d);
+  }
 
   // ---------- Khuôn 1: bạn quyết định ----------
   function quyetDinh(g, t) {

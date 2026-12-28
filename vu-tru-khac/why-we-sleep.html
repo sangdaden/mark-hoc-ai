@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>try{var t=localStorage.getItem("mhai-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="../theo-doi.js?v=dev" defer></script>
 <style>
@@ -57,9 +57,6 @@ body header { --ho-so: "Thẻ sách"; }
 <body class="bia-trang">
 <nav class="mhai-thanh" aria-label="Điều hướng web"><a class="vtk-ve" href="../vu-tru-khac.html" aria-label="Về Mark ở vũ trụ khác"><i aria-hidden="true">‹</i><img src="../assets/vu-tru-khac/logo-ngang-toi.webp" alt="Mark ở vũ trụ khác" width="760" height="168"></a><span><button type="button" class="mhai-theme" hidden></button><a href="../en/vu-tru-khac/why-we-sleep.html" hreflang="en" lang="en">EN</a><a class="mhai" href="../" aria-label="Mark học AI"><img src="../assets/logo.svg" alt="" width="24" height="24"><b>Mark học AI</b></a></span></nav>
 <main id="noi-dung">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: visual-first sleep-lab report; every section leads with a figure or cards, prose kept to one line, depth folded into "Xem thêm". */
 :root {
@@ -243,6 +240,8 @@ details.more > div { padding: 0 14px 14px; display: grid; gap: 10px; font-size: 
 
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .84rem; color: var(--muted); }
 </style>
+<link rel="stylesheet" href="../assets/vu-tru-khac/doc.css?v=dev">
+<link rel="stylesheet" href="../assets/vu-tru-khac/tro-choi.css?v=dev">
 
 <div class="wrap">
 <aside class="vtk-ray" aria-label="Tiện ích đọc"><div class="vtk-ray-bia" aria-hidden="true"><i>Why We Sleep</i><span class="h"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -508,11 +507,10 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
 </section>
 
 <aside class="vtk-chia-se" aria-label="Chia sẻ bài này"><p>Thấy bài có ích? Gửi cho một người bạn</p><div><button type="button" data-chia-se data-url="https://markhocai.com/vu-tru-khac/why-we-sleep.html" data-tieu-de="Why We Sleep" hidden><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-share"/></svg>Chia sẻ</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkhocai.com%2Fvu-tru-khac%2Fwhy-we-sleep.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/nen-tang.svg#nt-facebook"/></svg>Facebook</a><button type="button" data-chep-link="https://markhocai.com/vu-tru-khac/why-we-sleep.html" hidden><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-link"/></svg>Chép link</button></div></aside>
+<nav class="vtk-tiep" aria-label="Đọc tiếp"><a class="vtk-tiep-bai" href="mindset.html"><img src="../assets/vu-tru-khac/mark/vui-mung.webp" alt="" width="300" height="340" loading="lazy"><span><small>Bài tiếp theo · Sách #002</small><b>Mindset</b><em>Tư duy cố định và tư duy phát triển: vì sao niềm tin về năng lực định cách ta học, và vì sao hiệu quả thực tế nhỏ hơn sách gợi ý.</em></span></a><a class="vtk-tiep-het" href="../vu-tru-khac.html#sach">Xem cả mục Sách ›</a></nav>
 <footer>Bài phân tích #001. Các hình là sơ đồ minh họa khái niệm, không phải số liệu đo.</footer>
 </div>
 </main>
-<link rel="stylesheet" href="../assets/vu-tru-khac/doc.css?v=dev">
-<link rel="stylesheet" href="../assets/vu-tru-khac/tro-choi.css?v=dev">
 <script type="application/json" id="vtk-tro-choi">[{"khuon": "ban-thai", "id": "choi-ca-phe", "truoc": "ap-dung", "ban_thai": 5.5, "ly": 14, "ngu": 23, "vi": {"muc": "Tính cho chính bạn", "nhan": "Ly cà phê cuối", "hoi": "Kéo giờ uống ly cuối và giờ đi ngủ của bạn. Lúc lên giường còn bao nhiêu caffeine?", "ly": "Ly cuối lúc", "ngu": "Đi ngủ lúc", "luc_ngu": "lúc ngủ", "mo_ta_bd": "Đường caffeine còn lại theo giờ", "ket": "Lúc {ngu} trong người bạn còn khoảng {p}% lượng caffeine của ly lúc {ly}.", "cao": "Thử dời ly cuối về trước 13:00 như lịch trong bài.", "thap": "Khá ổn; lịch trong bài gợi ý ly cuối trước 13:00.", "nguon": "Nguồn: bài tính với thời gian bán thải 5,5 giờ (sách Why We Sleep, Walker 2017, nêu khoảng 5–7 giờ; mỗi người khác nhau nhiều): ly 14:00 còn 60% lúc 18:00, 36% lúc 22:00. Đường cong do Mark tính bằng công thức bán thải."}, "en": {"muc": "Work it out for you", "nhan": "Your last coffee", "hoi": "Set when you have your last coffee and when you go to bed. How much caffeine is left at bedtime?", "ly": "Last cup at", "ngu": "Bedtime", "luc_ngu": "at bedtime", "mo_ta_bd": "Caffeine remaining by hour", "ket": "At {ngu} you still have about {p}% of the caffeine from your {ly} cup.", "cao": "Try moving your last cup before 13:00, as in the article's schedule.", "thap": "Not bad; the article's schedule suggests a last cup before 13:00.", "nguon": "Source: the article uses a 5.5-hour half-life (Why We Sleep, Walker 2017, gives about 5–7 hours; it varies a lot between people): a 14:00 cup is at 60% by 18:00 and 36% by 22:00. The curve is Mark's calculation from the half-life formula."}}]</script>
 <script src="../assets/vu-tru-khac/tro-choi.js?v=dev" defer></script>
 <script src="../assets/vu-tru-khac/doc.js?v=dev" defer></script>

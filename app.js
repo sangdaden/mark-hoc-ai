@@ -12,7 +12,7 @@
     raMat: "Out ", goiY: "Tap a series to see its videos.", dong: "Close", xemYt: n => "Watch video #" + n + " on YouTube (in Vietnamese)", docBai: "Read the article ›",
     hot: "Popular", noiBat: "Featured", moi: "New", choi: "Interactive", coChoi: "Has games", dangDo: n => "Finish lesson #" + n, hocKe: n => "Next lesson: #" + n, xemThem: n => "Show more series (" + n + " left)",
     hoiBit: q => "Ask Bit: “" + q + "”, Bit answers with the exact part of a video ›",
-    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, listed below ↓", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
+    soKq: n => n === 1 ? "1 video matches, listed below ↓" : n + " videos match, best matches first ↓", soKqSeries: n => n + " series on this topic, listed below ↓", cungChuDe: "Series on this topic", themKq: n => "Show more videos (" + n + " left)", kq0: "No video matches. Try a shorter word, or one of these:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "AI glossary ›",
     at: { nhan: "Online safety for the whole family", tieuDe: "AI scams: learn to spot them before you meet one", tram: "Open the AI scam help desk ›",
       dan: "Fake voices, fake video calls, fake texts. Three 2-minute games and short videos to watch with your family.",
       tro: [["Scam or real?", "13 situations on a phone screen", "Game"], ["The fake-voice call", "Pick up and choose what to say", "Game"],
@@ -26,7 +26,7 @@
     raMat: "Ra mắt ", goiY: "Bấm vào một series để xem danh sách video.", dong: "Đóng", xemYt: n => "Xem video #" + n + " trên YouTube", docBai: "Đọc bài viết ›",
     hot: "Xem nhiều", noiBat: "Nổi bật", moi: "Mới", choi: "Tương tác", coChoi: "Có trò chơi", dangDo: n => "Đọc nốt bài #" + n, hocKe: n => "Học tiếp bài #" + n, xemThem: n => "Xem thêm series (còn " + n + ")",
     hoiBit: q => "Hỏi Bit: “" + q + "”, Bit trả lời bằng đúng đoạn trong video ›",
-    soKq: n => n + " video khớp, xem ngay bên dưới ↓", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
+    soKq: n => n === 1 ? "1 video khớp, xem ngay bên dưới ↓" : n + " video khớp, bài sát nhất ở trên cùng ↓", soKqSeries: n => n + " series cùng chủ đề, xem ngay bên dưới ↓", cungChuDe: "Series cùng chủ đề", themKq: n => "Xem thêm video (còn " + n + ")", kq0: "Chưa có video nào khớp. Thử từ ngắn hơn, hoặc một chữ hay tìm:", goiYTim: ["token", "prompt", "deepfake"], tuDien: "Từ điển AI ›",
     at: { nhan: "An toàn số cho cả nhà", tieuDe: "Lừa đảo bằng AI: tập nhận ra trước khi gặp thật", tram: "Vào Trạm chống lừa đảo AI ›",
       dan: "Giọng giả, video call giả, tin nhắn giả. Ba trò chơi 2 phút và các video ngắn để cả nhà cùng xem.",
       tro: [["Lừa đảo hay thật?", "13 tình huống trên màn hình điện thoại", "Trò chơi"], ["Cuộc gọi giả giọng", "Nghe máy và chọn cách trả lời", "Trò chơi"],
@@ -131,9 +131,9 @@
       const title = m ? m[2] : v.chu_de;
       const part = m ? m[1] : "";
       const desc = v.mo_ta;
-      return { ...v, title, part, desc, ytTitle: mVi ? mVi[1] : v.ytTen, key: norm([v.so, title, v.tieu_de, v.mo_ta, s.ten, s.tags.join(" ")].join(" ")) };
+      return { ...v, title, part, desc, ytTitle: mVi ? mVi[1] : v.ytTen, tim: [title, v.tieu_de, v.mo_ta, s.ten].map(norm) };
     });
-    return { ...s, items };
+    return { ...s, items, tim: norm([s.ten, s.tags.join(" ")].join(" ")) };
   }).filter(g => g.items.length);
 
   // Có mã video thì mở thẳng video, chưa có mới tìm theo tên trên kênh
@@ -303,7 +303,29 @@
     return "#" + pad(a) + (b > a ? "–" + pad(b) : "");
   };
   const demPhan = g => (g.le ? S.le(g.items.length) : S.phan(g.items.length)) + " · " + range(g);
-  const rowHtml = (g, v) => {
+  // Kết quả tìm xếp theo độ khớp (Sang chọn 28/12/2026): trước đây xếp theo thứ tự series, gõ "prompt" ra 116 bài vì tính cả thẻ của series.
+  // Mỗi chữ lấy điểm ở chỗ khớp nhất (tên bài > tên video > mô tả > tên series); khớp từ đầu một từ hơn khớp giữa từ ("ai" trong "bài").
+  const DIEM = [12, 7, 4, 3];
+  const daiKy = /[a-z0-9]/;
+  const khopTu = (chu, w) => {
+    let i = chu.indexOf(w), kq = 0;
+    for (; i >= 0 && kq < 3; i = chu.indexOf(w, i + 1)) kq = Math.max(kq, i && daiKy.test(chu[i - 1]) ? 1 : daiKy.test(chu[i + w.length] || "") ? 2 : 3);
+    return kq; // 3: đúng cả từ, 2: đầu từ, 1: giữa từ
+  };
+  const diemTim = (v, tu, q) => {
+    let tong = 0, rieng = false;
+    for (const w of tu) {
+      if (w.replace("#", "") === String(+v.so)) { tong += 40; rieng = true; continue; }
+      let cao = 0;
+      v.tim.forEach((chu, i) => { const k = khopTu(chu, w); if (k && i < 3) rieng = true; cao = Math.max(cao, DIEM[i] * k / 3); });
+      if (!cao) return 0;
+      tong += cao;
+    }
+    if (!rieng) return 0; // chỉ khớp tên series thì để thẻ series bên dưới lo
+    if (tu.length > 1) v.tim.forEach((chu, i) => { if (khopTu(chu, q) > 1) tong += DIEM[i]; });
+    return tong;
+  };
+  const rowHtml = (g, v, tim) => {
     const link = chuaRa(v.so)
       ? '<span class="row-soon">' + nhanRa(v.so) + "</span>"
       : !lich[v.so] && g.sap_ra_mat
@@ -313,7 +335,7 @@
     const hinh = a && a.the ? '<a class="row-thumb" href="' + baiLink(v) + '" tabindex="-1"><img src="' + goc + a.the + '" alt="' + esc(v.title) +
       '" width="640" height="360" loading="lazy" decoding="async"></a>' : "";
     return '<li class="row' + (hinh ? " co-anh" : "") + '"><span class="num">#' + pad(v.so) + "</span>" + hinh + '<div class="row-main"><p class="row-title">' +
-      (v.part ? '<span class="row-part">' + v.part + "</span>" : "") + '<a href="' + baiLink(v) + '">' + esc(v.title) + '</a>' + nhanHtml([v.so]) + '</p><p class="row-desc">' + esc(v.desc) +
+      (v.part ? '<span class="row-part">' + v.part + "</span>" : "") + '<a href="' + baiLink(v) + '">' + esc(v.title) + '</a>' + nhanHtml([v.so]) + '</p>' + (tim ? '<p class="row-series">' + esc(g.ten) + "</p>" : "") + '<p class="row-desc">' + esc(v.desc) +
       '</p><a class="row-read" href="' + baiLink(v) + '">' + S.docBai + '</a></div>' + link + "</li>";
   };
   // Một series dạng danh sách: đầu thẻ (ảnh bìa, tên, mô tả, thẻ) + các video. Dùng cho kết quả tìm/lọc và hộp mở series
@@ -348,6 +370,7 @@
     return '<div class="loc-the" role="group" aria-label="' + S.locThe + '"><button type="button" class="lt-nut" data-the="" aria-pressed="' + !locThe + '">' + esc(S.tatCa) + "</button>" +
       nut.map(([k, ten, icon]) => '<button type="button" class="lt-nut lt-' + k + '" data-the="' + k + '" aria-pressed="' + (locThe === k) + '">' + (icon ? ic(icon) : "") + ten() + "<small>" + dem[k] + "</small></button>").join("") + "</div>";
   };
+  let qCu = "", soDong = 12; // kết quả tìm: từ khóa đang hiện và số dòng đã mở
   const ganLoc = () => box.querySelectorAll(".lt-nut").forEach(b => b.addEventListener("click", () => {
     locThe = b.dataset.the === locThe ? "" : b.dataset.the;
     render();
@@ -369,6 +392,7 @@
     chipsCon.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-selected", b.dataset.id === current));
     const q = norm(input.value.trim());
     if (dai) dai.classList.toggle("an-khi-tim", !!q);
+    chips.classList.toggle("dang-tim", !!q && current === "tat-ca"); // điện thoại: giấu hàng nhóm lúc tìm để kết quả lên ngay dưới ô tìm
     if (!q) soKq.hidden = true;
     if (hoiBit) {
       hoiBit.hidden = !q;
@@ -403,25 +427,44 @@
       document.getElementById("rong").hidden = true;
       return;
     }
-    let shown = 0;
     const trongNhom = byNhom[current] ? new Set(byNhom[current].ds) : null;
-    box.innerHTML = groups.filter(g => current === "tat-ca" || g.id === current || (trongNhom && trongNhom.has(g.id))).map(g => {
-      const items = g.items.filter(v => !q || q.split(/\s+/).every(w => v.key.includes(w)));
-      if (!items.length) return "";
-      shown += items.length;
-      return '<section class="series" data-id="' + g.id + '">' + khoi(g, items, "h3") + "</section>";
-    }).join("");
-    document.getElementById("rong").hidden = shown > 0;
+    const dangLoc = groups.filter(g => current === "tat-ca" || g.id === current || (trongNhom && trongNhom.has(g.id)));
+    let shown = 0, dsSeries = [];
+    if (!q) {
+      box.innerHTML = dangLoc.map(g => '<section class="series" data-id="' + g.id + '">' + khoi(g, g.items, "h3") + "</section>").join("");
+      shown = dangLoc.length;
+    } else {
+      const tu = q.split(/\s+/), kq = [];
+      dangLoc.forEach(g => g.items.forEach(v => { const d = diemTim(v, tu, q); if (d) kq.push([d, chuaRa(v.so) ? 1 : 0, g, v]); }));
+      kq.sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[3].so - b[3].so);
+      dsSeries = dangLoc.filter(g => tu.every(w => khopTu(g.tim, w) > 1));
+      shown = kq.length;
+      if (q !== qCu) { qCu = q; soDong = 12; }
+      const con = shown - soDong;
+      box.innerHTML = (shown ? '<section class="series kq-tim"><ol class="list">' + kq.slice(0, soDong).map(x => rowHtml(x[2], x[3], true)).join("") + "</ol></section>" : "") +
+        (con > 0 ? '<button type="button" class="btn xem-them">' + S.themKq(con) + "</button>" : "") +
+        (dsSeries.length ? '<h3 class="kq-series">' + S.cungChuDe + '</h3><ul class="series-grid">' + dsSeries.map(theHtml).join("") + "</ul>" : "");
+      const nut = box.querySelector(".xem-them");
+      if (nut) nut.addEventListener("click", () => {
+        const dau = soDong;
+        soDong += 24;
+        render();
+        const moi = box.querySelectorAll(".kq-tim .row-title a")[dau];
+        if (moi) moi.focus({ preventScroll: true });
+      });
+    }
+    const coKq = shown || dsSeries.length;
+    document.getElementById("rong").hidden = !!coKq;
     soKq.hidden = !q;
-    soKq.textContent = q ? (shown ? S.soKq(shown) : S.kq0) : "";
+    soKq.textContent = q ? (shown ? S.soKq(shown) : coKq ? S.soKqSeries(dsSeries.length) : S.kq0) : "";
     // UX11 (10/12/2026): tìm không ra thì gợi 3 chữ hay tìm (bấm là tìm luôn) và đường sang Từ điển AI
-    if (q && !shown) {
+    if (q && !coKq) {
       const goi = document.createElement("span"); goi.className = "so-kq-goi";
       S.goiYTim.forEach(w => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = w; b.addEventListener("click", () => { input.value = w; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); }); goi.appendChild(b); });
       const td = document.createElement("a"); td.href = goc + "tu-dien.html"; td.textContent = S.tuDien; goi.appendChild(td);
       soKq.appendChild(goi);
     }
-    soKq.classList.toggle("kq-rong", !!q && !shown);
+    soKq.classList.toggle("kq-rong", !!q && !coKq);
   }
   render();
 
