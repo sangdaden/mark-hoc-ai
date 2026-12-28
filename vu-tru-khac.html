@@ -739,11 +739,14 @@
 (function () {
   var khoi = document.querySelectorAll(".vtk-khoi");
   function gon() {
-    khoi.forEach(function (k) {
+    // Đo số cột của mọi khối trước, ẩn hiện thẻ sau, để trình duyệt chỉ tính lại trang một lần
+    [].map.call(khoi, function (k) {
       var ds = k.querySelector(".vtk-ds"), nut = k.querySelector(".vtk-them"); if (!ds || !nut) return;
-      var the = ds.querySelectorAll(".vtk-the"), cot = getComputedStyle(ds).gridTemplateColumns.split(" ").length, toi = Math.max(cot, 4);
-      the.forEach(function (t, i) { t.classList.toggle("an", i >= toi); });
-      nut.hidden = the.length <= toi;
+      return { the: ds.querySelectorAll(".vtk-the"), nut: nut, toi: Math.max(getComputedStyle(ds).gridTemplateColumns.split(" ").length, 4) };
+    }).forEach(function (o) {
+      if (!o) return;
+      o.the.forEach(function (t, i) { t.classList.toggle("an", i >= o.toi); });
+      o.nut.hidden = o.the.length <= o.toi;
     });
   }
   khoi.forEach(function (k) {
@@ -764,36 +767,38 @@
 // cùng thông tin đã in ngay dưới bìa. Tên bìa dài cũng vậy: thu nhỏ (tới 10px) cho đủ chữ trong 3 dòng, không chạm hình vẽ.
 (function () {
   if (!window.ResizeObserver) return;
-  function vuaTen(t) {
-    var hinh = t.parentNode.querySelector(".vtk-hinh"), co;
-    t.style.fontSize = "";
-    if (!t.clientWidth) return;
-    co = parseFloat(getComputedStyle(t).fontSize);
-    function tran() { return t.scrollHeight > t.clientHeight + 1 || (hinh && t.getBoundingClientRect().bottom > hinh.getBoundingClientRect().top + 2); }
-    while (tran() && co > 10) { co -= 0.5; t.style.fontSize = co + "px"; }
+  var hinhCua = function (e) { return e.parentNode.querySelector(".vtk-hinh"); };
+  function tranTen(o) { return o.e.scrollHeight > o.e.clientHeight + 1 || (o.hinh && o.e.getBoundingClientRect().bottom > o.hinh.getBoundingClientRect().top + 2); }
+  function tranTg(o) { return o.e.scrollWidth > o.e.clientWidth + 1 || (o.hinh && o.e.getBoundingClientRect().top < o.hinh.getBoundingClientRect().bottom - 4); }
+  // Đo hết các bìa rồi mới đổi cỡ chữ một lượt, lặp tới khi vừa. Đo và đổi xen kẽ từng bìa bắt trình duyệt tính lại cả trang mỗi lần (điện thoại khựng gần 3 giây)
+  function thuNho(ds, tran, san) {
+    while ((ds = ds.filter(function (o) { return o.co > san && tran(o); })).length) ds.forEach(function (o) { o.co -= 0.5; o.e.style.fontSize = o.co + "px"; });
   }
-  function vua(s) {
-    var bia = s.parentNode, hinh = bia.querySelector(".vtk-hinh"), co = 9;
-    if (s.dataset.goc) s.textContent = s.dataset.goc;
-    s.style.fontSize = ""; s.style.visibility = "";
-    if (!s.clientWidth) return;
-    function tran() {
-      if (s.scrollWidth > s.clientWidth + 1) return true;
-      return hinh && s.getBoundingClientRect().top < hinh.getBoundingClientRect().bottom - 4;
-    }
-    while (tran() && co > 8) { co -= 0.5; s.style.fontSize = co + "px"; }
+  function vuaTen(ds) {
+    ds.forEach(function (e) { e.style.fontSize = ""; });
+    thuNho(ds.filter(function (e) { return e.clientWidth; }).map(function (e) { return { e: e, hinh: hinhCua(e), co: parseFloat(getComputedStyle(e).fontSize) }; }), tranTen, 10);
+  }
+  function vua(ds) {
+    ds.forEach(function (e) { if (e.dataset.goc) e.textContent = e.dataset.goc; e.style.fontSize = e.style.visibility = ""; });
+    ds = ds.filter(function (e) { return e.clientWidth; }).map(function (e) { return { e: e, hinh: hinhCua(e), co: 9 }; });
+    thuNho(ds, tranTg, 8);
     // Một từ dài hơn cả cột (Csikszentmihalyi...): cho phép ngắt có gạch nối thay vì cắt ngang không dấu
-    if (s.scrollWidth > s.clientWidth + 1) {
-      s.dataset.goc = s.textContent;
-      s.textContent = s.textContent.replace(/[^\s\-–]{9,}/g, function (w) { return w.split("").join("\u00AD"); });
-      co = 9; s.style.fontSize = "";
-      while (tran() && co > 8) { co -= 0.5; s.style.fontSize = co + "px"; }
-    }
-    if (tran()) s.style.visibility = "hidden";
+    var dai = ds.filter(function (o) { return o.e.scrollWidth > o.e.clientWidth + 1; });
+    dai.forEach(function (o) {
+      o.e.dataset.goc = o.e.textContent;
+      o.e.textContent = o.e.textContent.replace(/[^\s\-–]{9,}/g, function (w) { return w.split("").join("\u00AD"); });
+      o.co = 9; o.e.style.fontSize = "";
+    });
+    thuNho(dai, tranTg, 8);
+    ds.filter(tranTg).forEach(function (o) { o.e.style.visibility = "hidden"; });
   }
-  var ro = new ResizeObserver(function (ds) { ds.forEach(function (d) { var t = d.target.querySelector("i"), s = d.target.querySelector("small"); if (t) vuaTen(t); if (s) vua(s); }); });
-  document.querySelectorAll(".vtk-bia").forEach(function (b) { ro.observe(b); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { document.querySelectorAll(".vtk-bia i").forEach(vuaTen); document.querySelectorAll(".vtk-bia small").forEach(vua); });
+  function lam(bia) {
+    var lay = function (the) { return bia.map(function (b) { return b.querySelector(the); }).filter(Boolean); };
+    vuaTen(lay("i")); vua(lay("small"));
+  }
+  var ro = new ResizeObserver(function (ds) { lam(ds.map(function (d) { return d.target; })); }), het = [].slice.call(document.querySelectorAll(".vtk-bia"));
+  het.forEach(function (b) { ro.observe(b); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lam(het); });
 })();
 </script>
 <footer class="foot-band">

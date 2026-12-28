@@ -15,14 +15,17 @@
   const quet = () => {
     const ds = main.querySelectorAll(SEL), cao = innerHeight;
     let tre = 0, dongTruoc = -1;
-    ds.forEach(el => {
-      if (daXet.has(el)) return;
+    // Ba lượt tách riêng (lọc, đo, đổi lớp): đo xen với đổi lớp bắt trình duyệt tính lại cả trang ở từng khối
+    const moi = [...ds].filter(el => {
+      if (daXet.has(el)) return false;
       daXet.add(el);
-      if (el.querySelector(SEL) || el.hidden) return;
+      if (el.querySelector(SEL) || el.hidden) return false;
       // Khung đã chờ hiện mà nay có khối con (app.js vẽ thêm) thì bỏ khung, để các khối con tự hiện
       const cha = el.parentElement.closest(".cho-hien");
       if (cha) { cha.classList.remove("cho-hien"); io.unobserve(cha); }
-      const r = el.getBoundingClientRect();
+      return true;
+    });
+    moi.map(el => [el, el.getBoundingClientRect()]).forEach(([el, r]) => {
       if (r.bottom <= 0 || r.top < cao) return; // đã ở trên hoặc trong màn hình
       // Khối cùng hàng (lưới thẻ) hiện so le một chút cho thấy thứ tự trái sang phải
       tre = Math.round(r.top) === dongTruoc ? Math.min(tre + 70, 280) : 0;

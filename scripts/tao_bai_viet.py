@@ -1642,7 +1642,7 @@ def tao_bo_giao_vien():
             f'<p class="lead">{t("Một tiết 45 phút soạn sẵn từ series 5 video của kênh. Học sinh tập nhận ra tin sức khỏe lan truyền, ảnh cũ gán chuyện mới, nguồn do AI bịa, biểu đồ gây hiểu lầm, rồi nhớ 3 bước kiểm tra trước khi chia sẻ.", "A ready-to-teach 45-minute lesson built from the channel's 5-video series. Students practice spotting viral health claims, old photos with new stories, AI-invented sources and misleading charts, then learn 3 steps to check before sharing.")}</p>\n'
             f'<div class="cta"><a class="btn btn-yt" href="#mua">{t("Mua bộ bài giảng", "Buy the kit")} · {GIA_BO_GV}</a><a class="btn" href="#trong-bo">{t("Xem trong bộ có gì", "See what's inside")}</a></div>\n'
             f'<p class="lead-note">🆓 {t("Dạy 12 tiết AI theo Khung của Bộ GD&ĐT?", "Teaching the 12 core AI lessons?")} <a href="bo-hoc-lieu-ai.html">{t("Xem bộ học liệu miễn phí", "See the free kit")} ›</a></p>\n'
-            f'</div><img class="head-art sp-bia" src="{p}assets/san-pham/bo-giao-vien/bia.jpg" alt="{t("Bìa bộ bài giảng Kiểm chứng thông tin với AI", "Cover of the Fact-checking with AI lesson kit")}" width="600" height="450"></div>')
+            f'</div><img class="head-art sp-bia" src="{p}assets/san-pham/bo-giao-vien/bia.webp" alt="{t("Bìa bộ bài giảng Kiểm chứng thông tin với AI", "Cover of the Fact-checking with AI lesson kit")}" width="600" height="450"></div>')
     so = [("45'", t("một tiết học trọn vẹn, có bảng thời gian", "one full lesson with a timeline")),
           ("16", t("slide trình chiếu kèm lời giảng", "slides with speaker notes")),
           ("10", t("câu quiz in được, có đáp án và giải thích", "printable quiz questions with answers")),

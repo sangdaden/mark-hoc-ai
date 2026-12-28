@@ -3,7 +3,7 @@
 
 Dùng: python3 scripts/tao_vu_tru_khac.py /mnt/project-files/books
 
-- Danh sách sách ở data/vu-tru-khac.json (mỗi mục một slug, chữ tiếng Anh trong "en", kể cả "ten" khi tên sách tiếng Việt khác tên tiếng Anh). Mục "bia" lấy màu từ bìa
+- Danh sách sách ở data/vu-tru-khac.json (mỗi mục một slug, chữ tiếng Anh trong "en", kể cả "ten", "tac_gia" khi tiếng Việt khác tiếng Anh). Mục "bia" lấy màu từ bìa
   sách cho nền đầu bài (chữ đầu bài luôn màu kem nên nền phải tối): nen_1 (màu nền chính), nen_2 (màu sáng hơn ở góc), nhan (màu nhấn: viền, nhãn, chip),
   hoa_tiet ("trang" = trăng khuyết, "but-chi" = dải bút chì, "song" = dải sóng nước, "hong-tam" = hồng tâm đỏ trắng, "bon-mau" = dải bốn màu xanh/đỏ/vàng/lục, bỏ trống = không có). Thiếu "bia" thì dùng navy/cam.
   Bìa thật: lấy màu và một hình đơn giản gợi nhớ bìa (Sang 13/10: hình phải nhận ra được cuốn sách), tự vẽ lại; không chép bố cục, chữ tựa hay tranh của bìa.
@@ -101,7 +101,7 @@ def chen_chia_se(bai, b, en, p):
 
 def trang_sach(b, goc, en=False, cd=None, sau=None):
     e = b.get("en", {}) if en else b
-    ten = (f'{e.get("ten", b["ten"])} ({b["tac_gia"]}): summary, review and lessons | Another Universe' if en
+    ten = (f'{e.get("ten", b["ten"])} ({e.get("tac_gia", b["tac_gia"])}): summary, review and lessons | Another Universe' if en
            else f'{b["ten"]} ({b["tac_gia"]}): tóm tắt, đánh giá và bài học | Mark ở vũ trụ khác')
     url = f'{BASE}{"en/" if en else ""}vu-tru-khac/{b["slug"]}.html'
     p = "../../" if en else "../"   # đường về thư mục gốc (assets)
@@ -303,7 +303,7 @@ def the_bai(b, cd, en=False):
     bia = b.get("bia") or {}
     mau = "".join(f"--{k}: {esc(bia[v])};" for k, v in (("bia-1", "nen_1"), ("bia-2", "nen_2"), ("bia-nhan", "nhan")) if bia.get(v))
     ten = e.get("ten", b["ten"])
-    tg = " · ".join(esc(x) for x in (b.get("tac_gia"), b.get("nam"), b.get("diem")) if x)
+    tg = " · ".join(esc(x) for x in (e.get("tac_gia", b.get("tac_gia")), b.get("nam"), b.get("diem")) if x)
     mark = b.get("mark") if b.get("mark") in TU_THE else TU_THE[(b["so"] - 1) % len(TU_THE)]
     lop = (" bia-" + esc(bia["hoa_tiet"]) if bia.get("hoa_tiet") else "") + (" dai" if max(map(len, str(ten).split())) > 8 else "")
     # Bìa tự vẽ cho bài không phải sách (thí nghiệm, thảm hoạ...): có assets/vu-tru-khac/bia/<slug>.svg thì chèn hình đó lên bìa thẻ
@@ -325,7 +325,7 @@ def the_bai(b, cd, en=False):
                  f'<svg viewBox="0 0 24 24" style="width:15px;height:15px;margin-left:2px;fill:currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>')
     return (f'<a class="vtk-the" href="vu-tru-khac/{esc(b["slug"])}.html" title="{esc(e.get("mo_ta", b.get("mo_ta")))}"{f" style={chr(34)}{mau}{chr(34)}" if mau else ""}>'
             f'{nhan}<span class="vtk-bia{lop}" aria-hidden="true"><i>{esc(ten)}</i>{hinh}'
-            f'<img src="{"../" if en else ""}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340" loading="lazy"><small>{esc(b.get("tac_gia"))}</small></span>'
+            f'<img src="{"../" if en else ""}assets/vu-tru-khac/mark/{mark}.webp" alt="" width="300" height="340" loading="lazy"><small>{esc(e.get("tac_gia", b.get("tac_gia")))}</small></span>'
             f'<span class="vtk-so">{esc(cd["nhan"])} #{b["so"]:03d}</span>'
             f'<b>{esc(ten)}</b><span class="vtk-tg">{tg}</span></a>')
 
