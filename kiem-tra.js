@@ -1,5 +1,7 @@
 // Trang kiểm tra (kiem-tra.html, en/kiem-tra.html): chọn một bộ câu hỏi, trả lời từng câu, xem giải thích ngay.
 // Dữ liệu nằm sẵn trong trang (<script id="du-lieu">, do scripts/tao_bai_viet.py ghi từ data/bo-kiem-tra.json).
+// Bản ngắn (Sang gửi 28/12/2026, đề xuất 6): mở bộ nào cũng làm NGAN câu trước, xem điểm tạm rồi bấm làm nốt để có điểm cả bộ.
+// Điểm lưu và giấy chứng nhận chỉ tính khi làm đủ bộ.
 // Câu "dung-sai" có hai nút Đúng/Sai; câu "chon" có 4 lựa chọn, xáo thứ tự mỗi lần làm. Điểm cao nhất lưu qua chung-nhan.js để mở khóa chứng nhận.
 (function () {
   const EN = document.documentElement.lang === "en", goc = EN ? "../" : "";
@@ -24,6 +26,8 @@
     tenNhan: "Name on your certificate", tenGoi: "Type your name", tenMau: "Your name here", fb: "Share on Facebook", guiAnh: "Send the image",
     taiAnh: "Download PNG", trangCc: "Print PDF or add to LinkedIn", canTen: "Type your name first, then press the button again.",
     anhCc: (t, n) => "Certificate “" + t + "” for " + n, ccMoi: "Your certificate is ready",
+    diemNgan: (d, n) => d + "/" + n + " correct so far", nganTxt: (c, k, n) => "That was the short version. Answer the other " + c + " to finish the set. Get " + k + "/" + n + " or more to earn a certificate with your name.",
+    lamNot: c => "Finish the last " + c + " questions",
     chiaSeCc: (t, s) => "I just got the “" + t + "” certificate from Mark học AI with " + s + " correct answers. How many can you get?"
   } : {
     cau: (i, n) => "Câu " + i + "/" + n, ketQua: "Kết quả", dung: n => "Đúng " + n, so: i => "Câu " + i,
@@ -44,6 +48,8 @@
     tenNhan: "Tên in trên giấy chứng nhận", tenGoi: "Gõ tên của bạn", tenMau: "Tên của bạn", fb: "Chia sẻ lên Facebook", guiAnh: "Gửi ảnh chứng nhận",
     taiAnh: "Tải ảnh PNG", trangCc: "In PDF hoặc thêm vào LinkedIn", canTen: "Bạn gõ tên trước rồi bấm lại nhé.",
     anhCc: (t, n) => "Giấy chứng nhận “" + t + "” của " + n, ccMoi: "Giấy chứng nhận của bạn đây",
+    diemNgan: (d, n) => "Đúng " + d + "/" + n + " câu đầu", nganTxt: (c, k, n) => "Bạn vừa xong bản ngắn. Làm nốt " + c + " câu còn lại là đủ bộ, đúng từ " + k + "/" + n + " câu có giấy chứng nhận tên bạn.",
+    lamNot: c => "Làm nốt " + c + " câu còn lại",
     chiaSeCc: (t, s) => "Mình vừa nhận giấy chứng nhận “" + t + "” của Mark học AI với " + s + " câu đúng. Bạn thử xem được mấy câu?"
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -70,22 +76,25 @@
     });
   }
 
-  let B, Q, i, dung, sai, ketCau;
+  const NGAN = 5; // số câu của bản ngắn; bộ chỉ hơn 1 câu thì làm luôn cả bộ
+  let B, Q, i, dung, sai, ketCau, chan; // chan: đang làm tới câu thứ mấy thì dừng xem điểm
   const do_ = (t, d) => window.mhaiDo && window.mhaiDo(t, d); // đếm tương tác, xem theo-doi.js
   function batDau(id, cuon) {
     B = byId[id] || D.bo[0];
     // Xáo câu và xáo lựa chọn; mỗi lựa chọn nhớ mình có phải đáp án không
     Q = xao(B.cau_hoi).map(c => c.loai === "chon" ? Object.assign({}, c, { opts: xao(c.lua_chon.map((x, k) => ({ x, ok: k === c.dap_an }))) }) : c);
     i = 0; dung = 0; sai = []; ketCau = [];
-    chang.innerHTML = Q.map(() => "<i></i>").join("");
+    chan = Q.length > NGAN + 1 ? NGAN : Q.length;
+    veChang();
     document.getElementById("kt-ten-bo").textContent = B.ten;
     chonEl.hidden = true; quiz.hidden = false;
     cauHoi();
     do_("kiem-tra-bat-dau", { bo: B.id });
     if (cuon) quiz.scrollIntoView({ behavior: mo, block: "start" });
   }
+  const veChang = () => { chang.innerHTML = Q.slice(0, chan).map(() => "<i></i>").join(""); };
   function capNhat(soHien) {
-    tienDo.textContent = soHien ? S.cau(soHien, Q.length) : S.ketQua;
+    tienDo.textContent = soHien ? S.cau(soHien, chan) : S.ketQua;
     tienDo.parentNode.parentNode.classList.toggle("is-xong", !soHien); // màn kết quả: dải tiến độ thôi dính đầu màn hình
     diemTam.textContent = S.dung(dung);
     // Mỗi câu một chặng: xanh là đúng, đỏ là sai, viền đậm là câu đang làm
@@ -114,7 +123,7 @@
     }
     ketCau[i] = ok;
     if (ok) dung++; else sai.push({ q, chon, dapAn });
-    const cuoi = i === Q.length - 1;
+    const cuoi = i === chan - 1;
     const loiPhan = q.loai === "chon" ? (ok ? "" : S.dapAn(esc(dapAn))) : S.cauNay(q.dung);
     // WM8 (Sang chọn 27/12/2026): đúng thì Mark vỗ tay, sai thì Mark bảo từ từ và Bit chỉ chỗ xem lại. Chạy một lần rồi đứng yên (mark-phan-ung.js)
     const hinh = window.mhaiMark ? '<span class="q-bit q-mascot">' + window.mhaiMark(ok ? "mark-chien-thang" : "mark-dau-dau") + "</span>" : "";
@@ -127,10 +136,29 @@
     i++;
     capNhat(i);
     const tiep = document.getElementById("tiep");
-    tiep.addEventListener("click", () => { if (i < Q.length) cauHoi(); else ketQua(); });
+    tiep.addEventListener("click", () => { if (i < chan) cauHoi(); else if (chan < Q.length) ketNgan(); else ketQua(); });
     tiep.focus({ preventScroll: true });
     tiep.scrollIntoView({ block: "nearest", behavior: mo });
   }
+  // Hết bản ngắn: điểm tạm và nút làm nốt. Chưa ghi điểm, chưa xét chứng nhận.
+  function ketNgan() {
+    capNhat();
+    const con = Q.length - chan, r = dung / chan;
+    do_("kiem-tra-ngan-xong", { bo: B.id, diem: dung + "/" + chan });
+    khung.innerHTML = '<div class="result"><img src="' + goc + 'assets/mark/' + (r >= .6 ? "a-ra-the" : "thac-mac") + '.webp" alt="" width="140" height="132"><div><p class="q-num">' + S.ketQua + '</p><h2 class="score" tabindex="-1">' +
+      S.diemNgan(dung, chan) + "</h2><p>" + S.nganTxt(con, canDat(Q.length), Q.length) + '</p></div></div><div class="q-actions"><button class="btn btn-yt" id="lam-not">' + S.lamNot(con) + ' ›</button><button class="btn" id="bo-khac">' + S.boKhac + "</button></div>" + xemLaiHtml();
+    khung.querySelector(".score").focus({ preventScroll: true });
+    quiz.scrollIntoView({ behavior: mo, block: "start" }); // câu trước dài hơn màn điểm: không cuộn lại thì người xem đứng ở chân trang
+    document.getElementById("bo-khac").addEventListener("click", doiBo);
+    document.getElementById("lam-not").addEventListener("click", () => {
+      do_("kiem-tra-lam-not", { bo: B.id });
+      chan = Q.length; veChang(); cauHoi();
+      quiz.scrollIntoView({ behavior: mo, block: "start" });
+    });
+  }
+  const xemLaiHtml = () => sai.length ? '<details class="kt-xem-lai"><summary>' + S.xemLai(sai.length) + "</summary><ol>" +
+      sai.map(s => "<li><p><b>" + esc(s.q.cau) + '</b></p><p class="kt-sai">' + S.banChon + esc(s.chon) + '</p><p class="kt-dung">' + S.dapAnDung + esc(s.dapAn) + "</p><p>" + esc(s.q.giai_thich) + "</p></li>").join("") +
+      "</ol></details>" : "";
   function ketQua() {
     capNhat();
     const n = Q.length, r = dung / n;
@@ -157,9 +185,7 @@
     } else {
       cc = '<div class="kt-cc">' + ic("award") + "<p>" + S.canDat(canDat(n), n) + "</p></div>";
     }
-    const xemLai = sai.length ? '<details class="kt-xem-lai"><summary>' + S.xemLai(sai.length) + "</summary><ol>" +
-      sai.map(s => "<li><p><b>" + esc(s.q.cau) + '</b></p><p class="kt-sai">' + S.banChon + esc(s.chon) + '</p><p class="kt-dung">' + S.dapAnDung + esc(s.dapAn) + "</p><p>" + esc(s.q.giai_thich) + "</p></li>").join("") +
-      "</ol></details>" : "";
+    const xemLai = xemLaiHtml();
     khung.innerHTML = '<div class="result"><img src="' + goc + 'assets/mark/a-ra-the.webp" alt="" width="140" height="132"><div><p class="q-num">' + S.ketQua + '</p><h2 class="score" tabindex="-1">' +
       S.diem(dung, n) + "</h2><p>" + loi + "</p></div></div>" +
       // UX7 (10/12/2026): nút Làm lại, Chia sẻ, Chọn bộ khác nằm ngay dưới điểm; video gợi ý còn 3 (trước đây nút nằm sau 6 video)
@@ -168,6 +194,7 @@
       '</button></div><p class="share-msg" id="bao" role="status"></p>' + xemLai + cc +
       '<h3 class="rec-h">' + (sai.length ? S.nenXem : S.diTiep) + '</h3><ul class="rec">' + ds.slice(0, 3).map(v => "<li>" + link(v) + "</li>").join("") + "</ul>";
     khung.querySelector(".score").focus({ preventScroll: true });
+    quiz.scrollIntoView({ behavior: mo, block: "start" }); // câu trước dài hơn màn điểm: không cuộn lại thì người xem đứng ở chân trang
     document.getElementById("lam-lai").addEventListener("click", () => batDau(B.id, true));
     document.getElementById("bo-khac").addEventListener("click", doiBo);
     document.getElementById("chia-se").addEventListener("click", () => chiaSe(dung, n));

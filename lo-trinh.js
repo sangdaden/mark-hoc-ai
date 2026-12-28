@@ -116,7 +116,13 @@
     document.getElementById("cn-form").hidden = !du;
     document.getElementById("chung-nhan").classList.toggle("is-open", du);
     const batDau = document.getElementById("nut-bat-dau"), sau = days.find(d => !nho.xong.includes(+d.dataset.ngay));
-    if (batDau && so) { batDau.href = sau ? "#" + sau.id : "#chung-nhan"; batDau.textContent = sau ? S.tiep(sau.dataset.ngay) : S.hetNgay; }
+    // Nút lớn đầu trang mở thẳng video chưa xem của ngày đang học (đề xuất 7, 28/12/2026); xem đủ rồi thì tới câu hỏi của ngày
+    if (batDau) {
+      const xem = window.mhaiTD ? window.mhaiTD.daXem() : [];
+      const bai = sau && [...sau.querySelectorAll(".day-videos li[data-so]")].find(li => !xem.includes(+li.dataset.so));
+      batDau.href = bai ? bai.querySelector("a").getAttribute("href") : sau ? "#" + sau.id : "#chung-nhan";
+      if (so) batDau.textContent = sau ? S.tiep(sau.dataset.ngay) : S.hetNgay;
+    }
     document.querySelectorAll(".day-tiep").forEach(a => { a.href = sau ? "#" + sau.id : "#chung-nhan"; a.textContent = sau ? S.tiep(sau.dataset.ngay) : S.hetNgay; });
     document.dispatchEvent(new Event("lo-trinh-doi"));  // giấy chứng nhận xem trước vẽ lại
   }

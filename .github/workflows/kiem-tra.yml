@@ -26,3 +26,8 @@ jobs:
         run: python3 scripts/kiem_tra_trang.py --goc "origin/${{ github.base_ref || 'main' }}"
       - name: Bảng token trong style.css đủ, không có màu viết cứng, tương phản đạt
         run: python3 scripts/kiem_token.py
+      - name: Tách được file trò chơi Vũ Trụ Khác theo bài (thử trên bản sao)
+        run: |
+          mkdir -p /tmp/tach/en/ && cp -r assets vu-tru-khac /tmp/tach/ && cp -r en/vu-tru-khac /tmp/tach/en/
+          python3 scripts/tach_tro_choi.py /tmp/tach
+          for f in /tmp/tach/assets/vu-tru-khac/tro/*.js; do node --check "$f"; done

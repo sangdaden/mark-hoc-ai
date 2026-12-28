@@ -25,7 +25,7 @@
     doanDaChon: function (c) { return "You picked " + c + ". Read on; the answer is in the section "; }, doanDen: "Jump there",
     lo: function (c, dung) { return dung ? "you guessed right: " + c + "." : "the answer is " + c + ". A wrong guess is fine; it helps you remember this part."; },
     loNhan: "Opening question",
-    kiemNhan: "Quick check", kiemTieu: "2 questions, about 1 minute", cau: function (i, n) { return "Question " + i + "/" + n; },
+    kiemNhan: "Quick check", kiemTieu: "1 question, 30 seconds", themCau: "One more question", cau: function (i, n) { return "Question " + i + "/" + n; },
     dung: "Right!", sai: "Not quite.", goiY: "Hint: ", thuLai: "Try another answer.", dapAn: "The answer is ", tiep: "Next question",
     xong: function (d, n) { return d === n ? "You got " + d + "/" + n + " on the first try. These questions will come back for a quick review later." : "You got " + d + "/" + n + " on the first try. The ones you missed come back tomorrow for a quick review."; },
     lamLai: "Do it again",
@@ -42,7 +42,7 @@
     doanDaChon: function (c) { return "Bạn chọn " + c + ". Đọc tiếp nhé, đáp án nằm ở đoạn "; }, doanDen: "Tới đoạn đó",
     lo: function (c, dung) { return dung ? "bạn đoán đúng, " + c + "." : "đáp án là " + c + ". Đoán sai cũng không sao, nó giúp bạn nhớ đoạn này lâu hơn."; },
     loNhan: "Câu đoán đầu bài",
-    kiemNhan: "Kiểm nhanh", kiemTieu: "2 câu, khoảng 1 phút", cau: function (i, n) { return "Câu " + i + "/" + n; },
+    kiemNhan: "Kiểm nhanh", kiemTieu: "1 câu, 30 giây", themCau: "Thử thêm 1 câu", cau: function (i, n) { return "Câu " + i + "/" + n; },
     dung: "Đúng rồi!", sai: "Chưa đúng.", goiY: "Gợi ý: ", thuLai: "Chọn lại nhé.", dapAn: "Đáp án là ", tiep: "Câu tiếp",
     xong: function (d, n) { return d === n ? "Bạn đúng " + d + "/" + n + " câu ngay lần đầu. Mấy câu này sẽ quay lại để ôn nhanh sau vài hôm." : "Bạn đúng " + d + "/" + n + " câu ngay lần đầu. Câu chưa đúng sẽ quay lại ngày mai để ôn nhanh."; },
     lamLai: "Làm lại",
@@ -183,6 +183,7 @@
   }
 
   // ---------- BH2 + GY1 + OT2: kiểm nhanh ----------
+  // Từ 28/12/2026 (đề xuất 8): 1 câu là xong phần Kiểm. Câu còn lại chỉ hiện khi người học bấm "Thử thêm 1 câu".
   function taoKiem(B, hop) {
     var ds = B.kiem;
     var khung = el("div", "hbai-kiem-khung"); hop.appendChild(khung);
@@ -198,7 +199,7 @@
       }
       var q = ds[i], lan = 0, id = "b:" + TEN + ":" + i;
       if (i === 0) do_("kiem-nhanh-bat-dau");
-      khung.appendChild(el("p", "hbai-so", S.cau(i + 1, ds.length)));
+      if (i) khung.appendChild(el("p", "hbai-so", S.cau(i + 1, ds.length)));
       var h = el("p", "hbai-cau", q.cau); h.id = "hbai-k" + i; khung.appendChild(h);
       var nhom = el("div", "hbai-chon"); nhom.setAttribute("role", "group"); nhom.setAttribute("aria-labelledby", h.id); khung.appendChild(nhom);
       var fb = el("div", "hbai-fb"); fb.setAttribute("aria-live", "polite"); khung.appendChild(fb);
@@ -207,10 +208,11 @@
         // Hộp ôn: lưu nội dung câu để Ôn nhanh và Hồ sơ học hiện lại được
         var rieng = doc("mhai-on-cau", {}); rieng[id] = { cau: q.cau, lua_chon: q.lua_chon, dung: q.dung, giai: q.giai, bai: TEN, lg: EN ? "en" : "vi" }; ghi("mhai-on-cau", rieng);
         if (window.mhaiChamOn) window.mhaiChamOn(id, dungLanDau);
-        var t = el("button", "btn btn-yt hbai-tiep", (i + 1 < ds.length ? S.tiep : (EN ? "See result" : "Xem kết quả")) + " ›"); t.type = "button";
+        if (i === 0) { danhDau("kiem"); do_("kiem-nhanh-xong", { diem: dungDau + "/1" }); if (window.mhaiTD) window.mhaiTD.xem(+((TEN.match(/^\d+/) || [0])[0])); }
+        if (ds.length < 2) return;
+        var t = el("button", i ? "btn btn-yt hbai-tiep" : "hbai-chip hbai-tiep", i + 1 < ds.length ? S.themCau : (EN ? "See result" : "Xem kết quả") + " ›"); t.type = "button";
         t.addEventListener("click", function () { i++; cau(); var x = khung.querySelector("button"); if (x) x.focus(); });
         khung.appendChild(t);
-        if (i + 1 >= ds.length) { danhDau("kiem"); do_("kiem-nhanh-xong", { diem: (dungDau) + "/" + ds.length }); if (window.mhaiTD) window.mhaiTD.xem(+((TEN.match(/^\d+/) || [0])[0])); }
       }
       q.lua_chon.forEach(function (c, k) {
         var b = el("button", "hbai-nut"); b.type = "button";

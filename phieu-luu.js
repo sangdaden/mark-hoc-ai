@@ -23,6 +23,7 @@
     chon: "Choose a level", chonTxt: "Run, jump and stomp monsters. Answer by standing on the right A, B, C or D tile (a wrong tile is a trap door) or by jumping into the right block (a wrong block lets a monster out).",
     khoa: "Clear the previous level first.", ai: "Level",
     qua: "Level cleared!", quaTxt: function (s, d, n, c) { return s + " of 3 stars · " + d + " points · " + n + " of " + c + " right on the first try"; },
+    choiTiep: "Keep going from the flag", thuaNhe: "No problem, this is the practice level. Your hearts are full again and Mark goes back to the last flag.",
     thua: "Out of hearts", thuaTxt: "Bit says: review the questions you just met, then try again. Cleared levels stay unlocked.", xemLai: "Review answers", xlTieuDe: "Questions in this level", quayLai: "← Back", dungNgayNhan: "Right first try", saiLan: function (n) { return "Missed " + n + (n > 1 ? " times" : " time"); }, chuaTL: "Not answered", banChon: "your pick", dapAn: "right answer",
     lai: "Try again", aiTiep: "Next level", veChon: "Levels",
     thang: "You beat the King of Hallucination!", thangTxt: function (s) { return "Total: " + s + " of 12 stars. Take the full quiz to earn your certificate."; },
@@ -38,6 +39,7 @@
     chon: "Chọn ải", chonTxt: "Chạy, nhảy, đạp quái. Trả lời bằng cách đứng vào ô A, B, C, D đúng (sai là sập bẫy) hoặc nhảy húc khối đúng (sai thì quái chui ra).",
     khoa: "Qua ải trước để mở ải này.", ai: "Ải",
     qua: "Qua ải!", quaTxt: function (s, d, n, c) { return s + " trên 3 sao · " + d + " điểm · đúng ngay " + n + "/" + c + " câu"; },
+    choiTiep: "Chơi tiếp từ cột cờ", thuaNhe: "Không sao, ải này để làm quen. Bạn được đầy tim lại và Mark đứng ở cột cờ gần nhất.",
     thua: "Hết tim rồi", thuaTxt: "Bit nhắn: xem lại các câu vừa làm rồi thử lại nhé. Các ải đã qua vẫn được giữ.", xemLai: "Xem lại câu đã làm", xlTieuDe: "Các câu trong ải này", quayLai: "← Quay lại", dungNgayNhan: "Đúng ngay", saiLan: function (n) { return "Sai " + n + " lần"; }, chuaTL: "Chưa trả lời", banChon: "bạn chọn", dapAn: "đáp án đúng",
     lai: "Chơi lại ải", aiTiep: "Ải tiếp theo", veChon: "Chọn ải",
     thang: "Bạn đã hạ Vua Ảo Giác!", thangTxt: function (s) { return "Tổng cộng " + s + " trên 12 sao. Làm bài kiểm tra đầy đủ để nhận giấy chứng nhận."; },
@@ -51,13 +53,15 @@
   // quaiX: quái đi bộ (cột x); bayX: quái bay [x, hàng]; gai: [x, dài]; bac: bậc [x, cao]; cp: cột hồi sinh;
   // tram: cột bắt đầu của trạm câu hỏi (dọn phẳng 11 cột từ tram-1). Khu trùm luôn là 24 ô cuối: cổng ở W-8, cờ đích ở W-4.
   // Tùy chọn cho ải dễ: tim (số tim, mặc định 3), tocTrum (tốc độ trùm, mặc định 75), nemTrum (giây giữa hai lần ném, mặc định 3.2).
-  // Ải 1 dễ hơn vì nhiều người bỏ ngay ải đầu: 4 tim, trùm 2 đòn, đi chậm, ném thưa; hố thứ hai hẹp lại, quái bay không lượn trên hố.
+  // nhe (ải tập): rơi hố không mất tim, quái đi chậm (tocQuai), hết tim thì được chơi tiếp từ cột cờ gần nhất.
+  // Ải 1 dễ hơn vì nhiều người bỏ ngay ải đầu: 5 tim, trùm 2 đòn, đi chậm, ném thưa; hố thứ hai hẹp lại, quái bay không lượn trên hố.
+  // 28/12/2026 (18/23 lần thua nằm ở ải 1): cái bẫy đầu tiên từng là con quái lao tới sau 2 giây rồi hố rộng 2 ô. Giờ gặp hộp thưởng trước, rồi hố 1 ô, rồi mới tới quái.
   var AI = [
     {id: "hieu-lam", ten: EN ? "Myth Village" : "Làng Hiểu Lầm", quai: EN ? "Rumor" : "Tin đồn", bay: EN ? "Hype" : "Thổi phồng",
-      trum: EN ? "King of Myths" : "Vua Hiểu Lầm", mau: "#22C55E", mauTrum: "#16A34A", troi: ["#7DD3FC", "#E0F2FE"], doi: "#86EFAC", W: 100, hp: 2, tim: 4, tocTrum: 55, nemTrum: 4.6,
-      ho: [[18, 2], [46, 2]], ben: [[9, 7, 4], [24, 7, 3], [29, 5, 3], [52, 7, 3], [57, 5, 3], [63, 7, 4]],
+      trum: EN ? "King of Myths" : "Vua Hiểu Lầm", mau: "#22C55E", mauTrum: "#16A34A", troi: ["#7DD3FC", "#E0F2FE"], doi: "#86EFAC", W: 100, hp: 2, tim: 5, nhe: true, tocQuai: 38, tocTrum: 50, nemTrum: 5.2,
+      ho: [[20, 1], [47, 1]], ben: [[9, 7, 4], [24, 7, 3], [29, 5, 3], [52, 7, 3], [57, 5, 3], [63, 7, 4]],
       hop: [[14, 6], [39, 6], [68, 4]], xu: [[24, 6, 3], [29, 4, 3], [57, 4, 3], [33, 8, 3]],
-      quaiX: [12, 27, 37, 54, 66], bayX: [[55, 5]], gai: [[34, 1]], bac: [[72, 1], [73, 2]], cp: [2, 50], tram: [34, 58]},
+      quaiX: [28, 54], bayX: [], gai: [], bac: [[72, 1], [73, 2]], cp: [2, 23, 50], tram: [34, 58]},
     {id: "prompt", ten: EN ? "Prompt Workshop" : "Xưởng Prompt", quai: EN ? "Lazy Prompt" : "Prompt cụt", bay: EN ? "Vague Ask" : "Hỏi mơ hồ",
       trum: EN ? "Lazy Prompt Lord" : "Prompt Lười", mau: "#F97316", mauTrum: "#EA580C", troi: ["#FDBA74", "#FEF3C7"], doi: "#FCD34D", W: 108, hp: 3,
       ho: [[15, 2], [31, 3], [55, 2], [70, 3]], ben: [[10, 7, 3], [20, 6, 4], [27, 4, 3], [36, 7, 3], [44, 5, 4], [58, 6, 3], [64, 4, 3], [73, 7, 3]],
@@ -131,7 +135,7 @@
     });
     var A = W - 24, G = W - 8;
     for (var y3 = 0; y3 < 10; y3++) dat(G, y3, 6);
-    var quai = a.quaiX.filter(function (x) { return !trongTram(x); }).map(function (x) { return taoQuai(x * O + 4, 10 * O - 32, false, a.quai); });
+    var quai = a.quaiX.filter(function (x) { return !trongTram(x); }).map(function (x) { var q = taoQuai(x * O + 4, 10 * O - 32, false, a.quai); if (a.tocQuai) q.vx = -a.tocQuai; return q; });
     a.bayX.forEach(function (b) { if (!trongTram(b[0])) quai.push(taoQuai(b[0] * O + 4, b[1] * O, true, a.bay)); });
     var xu = [];
     a.xu.forEach(function (c) { for (var k = 0; k < c[2]; k++) if (!trongTram(c[0] + k)) xu.push({x: (c[0] + k) * O + O / 2, y: c[1] * O + O / 2, an: false}); });
@@ -451,7 +455,8 @@
     if (L.tim <= 0) thuaAi();
   }
   function roiHo() {
-    L.tim--; L.combo = 0;
+    if (!L.a.nhe) L.tim--;
+    L.combo = 0;
     if (L.tim <= 0) { thuaAi(); return; }
     M.x = L.cp * O + 8; M.y = 10 * O - M.h; M.vx = 0; M.vy = 0; M.khien = 1.5;
   }
@@ -767,8 +772,8 @@
   function thangAi() {
     trangThai = "xong";
     var a = L.a, cuoi = L.i === AI.length - 1;
-    // Sao thứ hai: mất nhiều nhất 1 tim (ải 3 tim: còn 2; ải 1 có 4 tim: còn 3).
-    var sao = 1 + (L.tim >= L.timMax - 1 ? 1 : 0) + (L.dungNgay === L.soCau ? 1 : 0);
+    // Sao thứ hai: mất nhiều nhất 1 tim (ải 3 tim: còn 2; ải 1 có 5 tim: còn 4) và không phải chơi tiếp sau khi hết tim.
+    var sao = 1 + (L.tim >= L.timMax - 1 && !L.tiep ? 1 : 0) + (L.dungNgay === L.soCau ? 1 : 0);
     tienDo.sao[a.id] = Math.max(tienDo.sao[a.id] || 0, sao);
     if (window.mhaiDo) { window.mhaiDo("game-qua-man", {man: L.i + 1, sao: sao}); window.mhaiDo("hoc-xong", {loai: "game"}); }
     tienDo.mo = Math.max(tienDo.mo, Math.min(L.i + 2, AI.length));
@@ -799,13 +804,25 @@
     if (window.mhaiDo) window.mhaiDo("game-thua", {man: i + 1});
     var h = el("img"); h.alt = ""; h.width = 110; h.height = 110; h.src = GOC + "assets/mascot/mark-dau-dau.webp"; kq.appendChild(h);
     kq.appendChild(el("h3", null, T.thua));
-    kq.appendChild(el("p", null, T.thuaTxt));
+    kq.appendChild(el("p", null, L.a.nhe ? T.thuaNhe : T.thuaTxt));
     var hang = el("div", "pl-kq-nut");
-    var l = el("button", "btn btn-yt", T.lai); l.type = "button"; l.addEventListener("click", function () { batDauAi(i); }); hang.appendChild(l);
+    if (L.a.nhe) { var c = el("button", "btn btn-yt", T.choiTiep); c.type = "button"; c.addEventListener("click", choiTiep); hang.appendChild(c); }
+    var l = el("button", L.a.nhe ? "btn" : "btn btn-yt", T.lai); l.type = "button"; l.addEventListener("click", function () { batDauAi(i); }); hang.appendChild(l);
     var v = el("button", "btn", T.veChon); v.type = "button"; v.addEventListener("click", manChon); hang.appendChild(v);
     nutXemLai(hang, kq);
     kq.appendChild(hang);
     hienMan(kq);
+  }
+  // Ải tập: đầy tim lại, đứng ở cột cờ gần nhất, câu đã trả lời và quái đã hạ giữ nguyên.
+  function choiTiep() {
+    L.tim = L.timMax; L.tiep = true; L.combo = 0; L.bom.length = 0; L.dung = null;
+    M.x = L.cp * O + 8; M.y = 10 * O - M.h; M.vx = 0; M.vy = 0; M.khien = 2.5;
+    man.hidden = true; $("#pl-menu").hidden = false;
+    trangThai = "choi"; khung.classList.add("is-choi"); $("#pl").classList.remove("is-man");
+    phim.trai = phim.phai = phim.nhay = phim.ban = false; demNhay = 0;
+    if (window.mhaiDo) window.mhaiDo("game-choi-tiep", {man: L.i + 1});
+    if (DT.matches && !daThoat && !$("#pl").classList.contains("is-toan")) toanMan(true);
+    cv.focus({preventScroll: true});
   }
   // Xem lại từng câu đã gặp trong ải: đáp án đã chọn, đáp án đúng và lời giải thích.
   function nutXemLai(hang, kq) {

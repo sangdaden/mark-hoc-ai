@@ -1146,14 +1146,14 @@ def tao_kiem_tra():
     desc = t(f"{len(bo)} bộ câu hỏi kiểm tra kiến thức AI ({so_cau} câu): hiểu lầm về AI, viết prompt, dùng AI an toàn, AI trong công việc và 8 ngành dữ liệu, công nghệ. Có giải thích ngay, đạt 80% nhận giấy chứng nhận có tên bạn.",
              f"{len(bo)} AI quizzes ({so_cau} questions): AI misconceptions, prompting, staying safe, AI at work and 8 data and tech fields. Explanations right away, and score 80% to get a certificate with your name.")
     band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t(f"{len(bo)} bộ câu hỏi · miễn phí", f"{len(bo)} quizzes · free")}</p>\n<h1>{t("Bạn hiểu AI tới đâu?", "How well do you know AI?")}</h1>\n'
-            f'<p class="lead">{t("Chọn một bộ, trả lời và xem giải thích ngay. Đạt 80% là có giấy chứng nhận tên bạn.", "Pick a quiz and see each explanation right away. Score 80% to get a certificate with your name.")}</p>\n'
+            f'<p class="lead">{t("Làm thử 5 câu trong 2 phút, xem giải thích ngay. Làm nốt cả bộ, đúng 80% là có giấy chứng nhận tên bạn.", "Try 5 questions in 2 minutes, with each explanation right away. Finish the set and score 80% to get a certificate with your name.")}</p>\n'
             f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="{t("Mark đang thắc mắc", "Mark wondering")}" width="180" height="170"></div>')
 
     def the(b):
         nh = NHANH_KT.get(b.get("nhanh", ""))
         tag = (f'<span class="ltn-tag" style="--a:{nh["mau"][0]};--b:{nh["mau"][1]}' + (f';--c:{nh["chu"]}' if nh.get("chu") else "") + f'">{esc(nh["nhan"])}</span>') if nh else ""
         return (f'<li><a class="kt-the" href="?bo={b["id"]}" data-bo="{b["id"]}"><b>{tag}{esc(b["ten"])}</b><span>{esc(b["mo_ta"])}</span>'
-                f'<small class="kt-the-chan"><span>{t(f"{len(b["cau_hoi"])} câu · khoảng {round(len(b["cau_hoi"]) / 3)} phút", f"{len(b["cau_hoi"])} questions · about {round(len(b["cau_hoi"]) / 3)} min")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
+                f'<small class="kt-the-chan"><span>{t(f"Làm thử 5 câu · đủ bộ {len(b["cau_hoi"])} câu", f"Try 5 questions · full set {len(b["cau_hoi"])}")}</span><span class="kt-diem" data-diem="{b["id"]}"></span></small></a></li>')
     nhom = "".join(f'<h3 class="kt-nhom">{esc(n["ten"])}</h3><ul class="kt-ds">' + "".join(the(b) for b in bo if b["nhom"] == n["id"]) + "</ul>" for n in kiem_tra["nhom"])
     dau = bo[0]
     static = "\n".join(f'<li><p><b>{esc(c["cau"])}</b></p><p>{esc(dap_an_kt(c))}. {esc(c["giai_thich"])}</p></li>' for c in dau["cau_hoi"])
@@ -1312,7 +1312,7 @@ def tao_lo_trinh():
             f'<h1>{t("Lộ trình 7 ngày: Mark học AI cơ bản", "The 7-day path: Mark học AI basics")}</h1>\n'
             f'<p class="lead">{t(f"Mỗi ngày 3 video ngắn, 1 việc 10 phút, 1 câu hỏi. Xong 7 ngày có giấy chứng nhận tên bạn.", f"Each day: 3 short videos, a 10-minute task, 1 question. Finish all 7 for a certificate with your name.")}</p>\n'
             + t("", '<p class="lead book-lang">The videos are in Vietnamese; each one links to a full English article.</p>\n')
-            + f'<div class="cta"><a class="btn btn-yt" href="#ngay-1" id="nut-bat-dau">{t("Bắt đầu ngày 1", "Start day 1")} ›</a><a class="btn" href="#chung-nhan">{ic(p, "award")}{t("Giấy chứng nhận", "Certificate")}</a></div>\n'
+            + f'<div class="cta"><a class="btn btn-yt" href="bai/{ten_file(co_bai[ngay[0]["video"][0]])}.html" id="nut-bat-dau">{t("Bắt đầu ngày 1", "Start day 1")} ›</a><a class="btn" href="#chung-nhan">{ic(p, "award")}{t("Giấy chứng nhận", "Certificate")}</a></div>\n'
             f'</div><img class="head-art" src="{p}assets/mark/chao.webp" alt="{t("Mark vẫy tay chào", "Mark waving hello")}" width="180" height="170"></div>')
     the = []
     for i, d in enumerate(ngay, 1):
@@ -1706,7 +1706,7 @@ def tao_bo_giao_vien():
                "image": BASE + "assets/san-pham/bo-giao-vien/bia.jpg", "brand": {"@type": "Brand", "name": SITE},
                "offers": {"@type": "Offer", "price": 99000, "priceCurrency": "VND", "availability": "https://schema.org/InStock", "url": BASE + GOC + "bo-giao-vien.html"}}]
     return GOC + "bo-giao-vien.html", trang("bo-giao-vien.html", t(f"Bộ bài giảng Kiểm chứng thông tin với AI cho giáo viên | {SITE}", f"Fact-checking with AI lesson kit for teachers | {SITE}"),
-                                            desc, band, main, p, hien_tai="bo-giao-vien", og_type="website", jsonld=jsonld, q="")
+                                            desc, band, main, p, hien_tai="bo-giao-vien", anh=t("assets/san-pham/bo-giao-vien/chia-se.jpg", "assets/san-pham/bo-giao-vien/chia-se-en.jpg"), co_anh=(1200, 630), og_type="website", jsonld=jsonld, q="")
 
 @trang_rieng("workshop.html", "0.6")
 def tao_workshop():
@@ -1783,7 +1783,7 @@ def tao_workshop():
 </aside>
 </main>"""
     return GOC + "workshop.html", trang("workshop.html", t(f"Workshop Dùng AI cho công việc trong 2 giờ | {SITE}", f"Using AI at work: 2-hour workshop | {SITE}"),
-                                        desc, band, main, p, hien_tai="workshop", og_type="website", q="")
+                                        desc, band, main, p, hien_tai="workshop", anh=t("assets/san-pham/workshop/chia-se.jpg", "assets/san-pham/workshop/chia-se-en.jpg"), co_anh=(1200, 630), og_type="website", q="")
 
 # ---------- Phòng thí nghiệm cảm biến 3D (phong-thi-nghiem-cam-bien.html): LiDAR, camera, radar ----------
 # Dữ liệu và chữ ở data/cam-bien.json, cảnh 3D ở cam-bien.js (Three.js r160 để sẵn trong assets/vendor/three, không gọi CDN).
@@ -1870,7 +1870,7 @@ def tao_cam_bien():
                                                         cuoi=f'<script type="module" src="{p}cam-bien.js?v=dev"></script>\n')
 
 # ---------- trò chơi "Lừa đảo hay thật?" (lua-dao-hay-that.html): ca giả lập dựa trên video 14, 15, 108-112, 122, 214, 223, 266, 269 ----------
-LUOT_LUA_DAO = 10
+LUOT_LUA_DAO = 6
 # Nội dung ở data/lua-dao.json (cả hai ngôn ngữ), cách chơi ở lua-dao.js. Trang chỉ nhúng chữ của ngôn ngữ đang tạo.
 @trang_rieng("lua-dao-hay-that.html", "0.7")
 def tao_lua_dao():
@@ -1906,9 +1906,9 @@ def tao_lua_dao():
     so_ca, so_lua = len(ca), sum(c["dap_an"] == "lua" for c in ca)
     desc = t(f"Trò chơi miễn phí: {so_ca} tình huống giả lập trên điện thoại, cuộc gọi giả giọng người thân, gọi video deepfake, tin nhắn ngân hàng giả, quảng cáo đầu tư, ảnh tin nóng do AI tạo, cuộc họp video toàn người giả, quảng cáo thuốc deepfake, việc lương cao ở nước ngoài. Bạn nhận ra đâu là lừa đảo, đâu là thật?",
              f"Free game: {so_ca} simulated phone situations, cloned-voice calls, deepfake video calls, fake bank texts, investment ads, AI-made news photos, all-fake video meetings, deepfake medicine ads and too-good jobs abroad. Can you tell the fakes from the real ones?")
-    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 3 phút · chơi trên điện thoại", "Game · 3 minutes · works on your phone")}</p>\n'
+    band = (f'<div class="head-row"><div>\n<p class="eyebrow">{t("Trò chơi · 2 phút · chơi trên điện thoại", "Game · 2 minutes · works on your phone")}</p>\n'
             f'<h1>{t("Lừa đảo hay thật?", "Scam or real?")}</h1>\n'
-            f'<p class="lead">{t(f"{so_ca} tình huống trên điện thoại, mỗi lượt {luot} ca ngẫu nhiên. Chạm vào chỗ đáng ngờ, rồi chọn Lừa đảo hay Thật. Mỗi ca có Bit giải thích và video để xem lại.", f"{so_ca} situations on a phone screen, {luot} random ones per round. Tap what looks suspicious, then pick Scam or Real. Bit explains each case and links the video.")}</p>\n'
+            f'<p class="lead">{t(f"{so_ca} tình huống trên điện thoại, mỗi lượt {luot} ca, chơi lại ra ca khác. Chạm vào chỗ đáng ngờ, rồi chọn Lừa đảo hay Thật. Mỗi ca có Bit giải thích và video để xem lại.", f"{so_ca} situations on a phone screen, {luot} per round, new ones each time. Tap what looks suspicious, then pick Scam or Real. Bit explains each case and links the video.")}</p>\n'
             f'</div><img class="head-art" src="{p}assets/mark/thac-mac.webp" alt="" width="180" height="170"></div>')
     main = f"""<main class="ld" id="ld">
 <div class="ld-dau"><p class="ld-tien" id="ld-tien" aria-live="polite"></p><p class="ld-diem" id="ld-diem"></p></div>
@@ -1917,7 +1917,7 @@ def tao_lua_dao():
 <div class="ld-ket-the"><img src="{p}assets/bit-vui.svg" alt="" width="96" height="96"><div><p class="ld-ket-so" id="ld-ket-so"></p><p class="ld-ket-hang" id="ld-ket-hang"></p><p class="ld-ket-phu" id="ld-ket-phu"></p></div></div>
 <h2 class="ld-ket-h" id="ld-ket-h"></h2>
 <div class="ld-ket-video" id="ld-ket-video"></div>
-<div class="cta"><button type="button" class="btn" id="ld-lai">{t("Chơi lại", "Play again")}</button></div>
+<div class="cta"><button type="button" class="btn" id="ld-lai">{t(f"Chơi {luot} ca khác", f"Play {luot} more")}</button></div>
 {khoi_chia_se(BASE + GOC + "lua-dao-hay-that.html", t("Lừa đảo hay thật? Thử nhận ra chiêu lừa bằng AI", "Scam or real? Try spotting AI scams"), p)}
 </section>
 <p class="ld-ghi">{t("Mọi tên người, ngân hàng, trang, số điện thoại và đường link trong trò chơi đều là hư cấu để luyện tập.", "All names, banks, pages, phone numbers and links in this game are made up for practice.")}
