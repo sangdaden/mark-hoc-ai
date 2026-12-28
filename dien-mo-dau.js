@@ -14,7 +14,11 @@
   var kep = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, em = function (x) { return x * x * (3 - 2 * x); };
 
   /* Hình: tải song song, có hình nào vẽ hình đó; đủ nền và Mark thì cảnh hiện dần */
-  var nho = matchMedia("(max-width: 759px)").matches, RO = nho ? 352 : 440, CO = nho ? 532 : 664, H = {}, con = 0;
+  var nho = matchMedia("(max-width: 759px)").matches, H = {}, con = 0;
+  /* RO, CO, COT: cỡ một khung và số cột của tấm khung Mark; RB, CB: một khung của Bit.
+     Ba lần bước lên bậc (khung 10-19, 20-29, 30-39) là cùng một chu kỳ chân, nên tấm cho điện thoại chỉ giữ 26 khung: 0-9, 20-29, 40-45; O đổi số khung ra ô */
+  var RO = nho ? 352 : 440, CO = nho ? 532 : 664, COT = nho ? 7 : 8, RB = nho ? 216 : 360, CB = nho ? 240 : 400;
+  var O = function (k) { return !nho || k < 10 ? k : k < 38 ? 10 + k % 10 : k < 40 ? 17 : Math.min(k - 20, 25); };
   var nap = function (ten, tep, can) {
     var a = new Image();
     if (can) con++;
@@ -28,7 +32,10 @@
       /* giải nén sẵn một lần, để lúc cuộn không phải chờ */
       if (window.createImageBitmap) createImageBitmap(a).then(xong, function () { xong(); }); else xong();
     };
-    a.src = new URL((tep || ten) + ".webp", goc);
+    /* Điện thoại: tấm khung bản nhỏ có cả .avif (nhẹ hơn khoảng một phần ba), máy cũ không đọc được thì lấy .webp */
+    var nhe = nho && tep;
+    if (nhe) a.onerror = function () { a.onerror = null; a.src = new URL(tep + ".webp", goc); };
+    a.src = new URL((tep || ten) + (nhe ? ".avif" : ".webp"), goc);
   };
 
   /* DX: Mark lệch ngang, cao bao nhiêu ở từng khung. Khung 0 giữ tay chào, 1-4 vẫy, 5-9 hạ tay và nhấc chân, 10-47 lên bậc */
@@ -149,12 +156,12 @@
     });
     c.restore();
     var x = mx + (d[0] - 220) * .8, y = 846 - (642 + d[1]) * .8;
-    if (H.leo) c.drawImage(H.leo, RO * (k % 8), CO * Math.floor(k / 8), RO, CO, x, y, 352, 531.2); else hinh("mark-chao", mx - 176, 332.4, 352, 531.2, 1);
+    if (H.leo) c.drawImage(H.leo, RO * (O(k) % COT), CO * Math.floor(O(k) / COT), RO, CO, x, y, 352, 531.2); else hinh("mark-chao", mx - 176, 332.4, 352, 531.2, 1);
     /* Bit bay cạnh, cuối cảnh giơ tay mừng: 7 khung vẽ sẵn, không chồng hai hình lên nhau */
     if (H["bit-gio-tay"]) {
       var bx = mx + (hep ? 290 : vua ? 300 : 330) + len * (hep ? 100 : 130) - doan(.86, .97) * (hep ? 0 : 40), by = (hep ? 430 : 440) - len * 190 - 18 * Math.sin(p * 22), s = hep ? .64 : vua ? .85 : 1;
       c.save(); c.translate(bx + 130, by + 166.7); c.scale(s, s); c.rotate(6 * Math.sin(p * 16) * Math.PI / 180);
-      c.drawImage(H["bit-gio-tay"], 360 * Math.round(6 * kep((p - .86) / .08)), 0, 360, 400, -150, -166.7, 300, 333.3); c.restore();
+      c.drawImage(H["bit-gio-tay"], RB * Math.round(6 * kep((p - .86) / .08)), 0, RB, CB, -150, -166.7, 300, 333.3); c.restore();
     }
   }
   function veChu() {
@@ -181,10 +188,11 @@
   function goi() { if (!chay) { chay = 1; luc = performance.now() - 16; requestAnimationFrame(buoc); } }
 
   ["p0-chieu", "p1-chieu", "p2-chieu", "san-chieu", "goc-chieu", "mark-chao"].forEach(function (t) { nap(t, "", 1); });
-  ["den", "bit-gio-tay", "p0-toi", "p1-toi", "p2-toi", "san-toi", "goc-toi", "sao"].forEach(function (t) { nap(t); });
-  /* Bộ khung leo bậc nặng nhất (điện thoại ~620 KB): đợi nền và Mark đứng yên hiện xong mới tải, khỏi giành mạng với chữ và ảnh đầu trang */
+  ["den", "p0-toi", "p1-toi", "p2-toi", "san-toi", "goc-toi", "sao"].forEach(function (t) { nap(t); });
+  nap("bit-gio-tay", nho ? "bit-gio-tay-nho" : "");
+  /* Bộ khung leo bậc nặng nhất (máy tính ~1 MB): đợi nền và Mark đứng yên hiện xong mới tải, khỏi giành mạng với chữ và ảnh đầu trang */
   var daLeo = 0;
-  function napLeo() { if (!daLeo) { daLeo = 1; nap("leo", "mark-leo-bac" + (nho ? "-nho" : "")); } }
+  function napLeo() { if (!daLeo) { daLeo = 1; nap("leo", nho ? "mark-leo-bac-26" : "mark-leo-bac"); } }
   addEventListener("load", napLeo); addEventListener("scroll", napLeo, { passive: true, once: true });
   if (document.fonts && document.fonts.load) document.fonts.load("56px Anton", "123").then(goi, goi);
   /* người đã học dở: nút cuối cảnh đi theo nút đầu trang (trang-chu.js đổi) */
